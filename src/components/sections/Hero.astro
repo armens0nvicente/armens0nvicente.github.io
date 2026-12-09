@@ -1,0 +1,120 @@
+---
+import AnimatedButton from '../ui/AnimatedButton.astro';
+import { heroCopy } from '../../data/hero-copy';
+// Hero — referência 03. Coordenadas em --u (1 px da referência de 1306 px).
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__frame">
+    <div class="hero__inner">
+      <div class="hero__content">
+        <h1 id="hero-title" class="hero__title" data-hero-title>
+          {/* Leitores de tela leem a frase completa uma única vez; as palavras animadas ficam ocultas para eles */}
+          <span class="visually-hidden">{heroCopy.lead} {heroCopy.spoken}</span>
+          <span class="hero__l1" aria-hidden="true" data-m="fade-up" data-m-hero data-m-dist="14" data-m-dur="1.1">{heroCopy.lead}</span>
+          <span class="hero__l2" aria-hidden="true" data-m="fade-up" data-m-hero data-m-dist="10" data-m-dur="1.1"><span class="rot" data-rotator>{heroCopy.words.map((w, i) => <span class="rot__w" data-active={i === 0 ? '' : undefined}>{w}</span>)}</span></span>
+        </h1>
+        <AnimatedButton class="hero__btn" href="#projetos" label="Ver projetos" enter="manual" data-hero-btn />
+      </div>
+    </div>
+    <!-- Ondas animadas: o arquivo WebM original do autor (assets-recebidos/009), local, sem conversão.
+         Só a tag de vídeo nativa: sem script, sem imagem parada, sem pausas automáticas. -->
+    <div class="hero__waves" aria-hidden="true">
+      <video class="hero__waves-media hero__waves-video" src="assets/video/ondas_equilibrada.webm"
+        autoplay muted loop playsinline preload="auto" width="1920" height="816"></video>
+      <!-- Safari (Mac e iPhone) não mostra a transparência do WebM: ali entra o 1º quadro do próprio vídeo, parado
+           (decisão do Armenson). Nos outros navegadores esta imagem fica oculta e nem é baixada (loading lazy). -->
+      <img class="hero__waves-media hero__waves-still" src="assets/video/ondas_equilibrada-quadro1.webp" alt=""
+        width="1920" height="816" loading="lazy" decoding="async" />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; max-width: 1920px; margin-inline: auto;
+    /* a barra fixa ocupa o espaço do antigo menu: a moldura começa 28u abaixo dela (antes, 94u do topo da página) */
+    height: calc(564.3 * var(--u));
+  }
+  /* Moldura = área da arte dentro do vídeo (1079 × 459,5 px de 1280 × 544) */
+  .hero__frame {
+    position: absolute; left: calc(100 * var(--u)); top: calc(28 * var(--u));
+    width: calc(1103 * var(--u)); height: calc(469.7 * var(--u));
+  }
+  .hero__inner { position: absolute; z-index: auto; inset: calc(4 * var(--u)) calc(4.5 * var(--u)); }
+  .hero__waves {
+    /* caixa exatamente do tamanho da arte (linha externa da moldura); as margens transparentes do vídeo ficam fora */
+    position: absolute; z-index: 2; left: 0; top: 0; width: 100%; aspect-ratio: 1079 / 459.5;
+    pointer-events: none; user-select: none;
+  }
+  .hero__waves-media {
+    position: absolute; left: 0; top: 0; max-width: none; height: auto;
+    width: calc(100% * 1280 / 1079); translate: -7.656% -9.467%; /* (98 px, 51,5 px) do vídeo */
+  }
+  /* o vídeo (1920 × 816) tem a mesma proporção e enquadramento da imagem parada (1280 × 544 × 1,5) */
+  /* camada própria: o vídeo atualiza sem redesenhar o resto do topo */
+  .hero__waves-video { aspect-ratio: 1920 / 816; pointer-events: none; transform: translateZ(0); }
+  .hero__waves-still { display: none; aspect-ratio: 1920 / 816; pointer-events: none; }
+  /* Só motores WebKit (Safari no Mac, qualquer navegador no iPhone/iPad) reconhecem esta fonte do sistema */
+  @supports (font: -apple-system-body) and (-webkit-appearance: none) {
+    .hero__waves-video { display: none; }
+    .hero__waves-still { display: block; }
+  }
+
+  /* Palavras do título: todas na mesma célula da grade — a largura reservada é a da maior palavra,
+     cada uma centralizada; nada ao redor se move quando a palavra muda. */
+  .rot { display: inline-grid; justify-items: center; vertical-align: baseline; }
+  .rot__w { grid-area: 1 / 1; white-space: nowrap; opacity: 0; }
+  .rot__w[data-active] { opacity: 1; }
+
+  .hero__content {
+    position: absolute; z-index: 1; left: 0; right: 0; top: calc(46 * var(--u));
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .hero__title { margin: 0; text-align: center; font-weight: normal; line-height: 1; }
+  .hero__l1 {
+    display: block; margin-top: calc(7 * var(--u)); font-weight: var(--fw-light); font-size: calc(44 * var(--u));
+    letter-spacing: 0.005em; line-height: 1;
+  }
+  .hero__l2 {
+    display: block; font-family: var(--font-script); font-size: calc(116 * var(--u));
+    line-height: 0.6; margin-top: calc(-2 * var(--u)); position: relative; left: calc(-1 * var(--u));
+  }
+  /* TESTE (pedido 09/12): palavras em destaque com Metropolis ExtraBold no lugar da Hunters */
+  .hero__l2 {
+    font-family: var(--font-sans); font-weight: 800; font-size: calc(var(--l2-size, 76) * var(--u));
+    letter-spacing: -0.02em; line-height: 0.92; margin-top: calc(-2 * var(--u)); left: 0;
+  }
+  .hero__btn {
+    font-size: max(12px, calc(13 * var(--u)));
+    margin-top: calc(12 * var(--u)); left: calc(2 * var(--u));
+  }
+
+
+
+  /* Durante a abertura o título começa invisível (a timeline faz o fade in). */
+
+  /* ---------- Mobile (proposta para aprovação) ---------- */
+  @media (max-width: 767px) {
+    .hero { height: auto; padding: 18px 16px 52px; }
+    .hero__frame {
+      position: relative; left: auto; top: auto; width: 100%;
+      height: min(88vw, 390px);
+      /* Moldura estendida em CSS, alinhada às linhas laterais da arte */
+      border: 1px solid var(--color-line);
+      border-radius: calc((100vw - 32px) * 0.0804); /* mesmo raio da arte */
+    }
+    .hero__frame::before {
+      content: ''; position: absolute; inset: 1.5px; border: 1px solid var(--color-line-soft);
+      border-radius: calc((100vw - 32px) * 0.0804 - 1.5px); pointer-events: none;
+    }
+    .hero__inner { inset: 4px; }
+    .hero__waves { top: auto; bottom: -1px; left: -1px; width: calc(100% + 2px); clip-path: polygon(0 19.3%, 8.5% 1.9%, 91.5% 1.9%, 100% 19.3%, 100% 100%, 0 100%); /* remove a linha superior e os cantos de cima da arte, preservando a lua */ }
+    .hero__content { top: 11%; padding-inline: 16px; }
+    .hero__l1 { font-size: clamp(22px, 8.2vw, 38px); white-space: nowrap; }
+    .hero__l2 { font-size: clamp(46px, 16vw, 68px); margin-top: -4px; left: 0; }
+    .hero__l2 { font-size: clamp(30px, 10.5vw, 44px); margin-top: 4px; }
+    .hero__btn { font-size: 13px; left: 0; margin-top: 16px; }
+  }
+</style>

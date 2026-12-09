@@ -1,0 +1,52 @@
+---
+// Splash + split reveal. Só aparece quando <html> recebe .intro-play.
+---
+<div class="splash" data-splash>
+  <!-- Superfície branca temporária: abaixo dos painéis, acima do header (revelação luminosa) -->
+  <div class="splash__light" data-light aria-hidden="true"></div>
+  <div class="splash__panel splash__panel--top" data-panel-top aria-hidden="true"></div>
+  <div class="splash__panel splash__panel--bottom" data-panel-bottom aria-hidden="true"></div>
+  <div class="splash__moon-wrap" aria-hidden="true">
+    <img class="splash__moon" data-moon src="/assets/illustrations/splash-moon.png" alt="" width="186" height="182" decoding="async" fetchpriority="high" />
+  </div>
+  <button type="button" class="splash__skip" data-skip>Pular introdução</button>
+</div>
+
+<style>
+  .splash { display: none; }
+  :global(html.intro-play) .splash {
+    display: block; position: fixed; inset: 0; z-index: 900;
+  }
+  :global(html.intro-play.intro-done) .splash { display: none; }
+  :global(html.intro-play:not(.intro-done)) { overflow: hidden; }
+
+  .splash__light { position: absolute; inset: 0; background: #fff; will-change: opacity; }
+
+  .splash__panel {
+    position: absolute; left: 0; right: 0; height: calc(50% + 1px);
+    background: var(--color-ink);
+    will-change: transform;
+  }
+  .splash__panel--top { top: 0; }
+  .splash__panel--bottom { bottom: 0; }
+
+  .splash__moon-wrap {
+    position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  }
+  .splash__moon {
+    /* Proporção da referência 01: ~186 px em 1920 px */
+    width: clamp(112px, 9.7vw, 186px); height: auto;
+    opacity: 0; transform: scale(0.65);
+  }
+
+  .splash__skip {
+    position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px);
+    min-height: 44px; padding: 0 18px;
+    font: var(--fw-regular) 14px/1 var(--font-sans); letter-spacing: 0.02em;
+    color: rgb(255 255 255 / 0.72); background: transparent;
+    border: 1px solid rgb(255 255 255 / 0.28); border-radius: var(--radius-pill);
+    cursor: pointer; transition: color 200ms, border-color 200ms;
+  }
+  .splash__skip:hover { color: #fff; border-color: rgb(255 255 255 / 0.6); }
+  .splash__skip:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+</style>

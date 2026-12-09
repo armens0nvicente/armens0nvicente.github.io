@@ -1,0 +1,73 @@
+/* ===== Animações na rolagem (scripts/motion) ===== */
+@property --m-x { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
+@property --m-y { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
+@property --m-s { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --m-sx { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --m-r { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --m-is { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --lx { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --ly { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* Só com JS e movimento permitido: estados iniciais escondidos até cada animação assumir */
+html.motion-on [data-m]:not([data-m='card']) { opacity: 0; }
+/* card: anima o conteúdo (.work__link); o <li> fica livre para a transição dos filtros */
+html.motion-on [data-m='card'] > .work__link { opacity: 0; translate: var(--m-x) var(--m-y); }
+html.motion-on [data-m] {
+  translate: var(--m-x) var(--m-y);
+  scale: var(--m-s);
+  rotate: var(--m-r);
+}
+html.motion-on [data-m='line-expand'] { scale: var(--m-sx) 1; transform-origin: left center; }
+html.motion-on [data-m='line-expand'][data-m-origin='center'] { transform-origin: center; }
+/* camada própria só enquanto a animação está na faixa ativa (scripts/motion liga/desliga .m-live):
+   o navegador não redesenha a página em volta e não guarda dezenas de camadas ao mesmo tempo */
+html.motion-on .m-live, html.motion-on .m-live :is([data-m], .work__link, .m-in) {
+  will-change: translate, scale, opacity;
+}
+/* o desfoque da borda inferior só entra depois da abertura (não pesa durante a transição) */
+html.intro-play:not(.intro-done) .vfade { display: none; }
+
+/* Máscaras de texto (títulos e nome) */
+.m-clip {
+  display: inline-block; vertical-align: top; overflow: hidden;
+  /* espaço extra para acentos e descendentes não serem cortados */
+  padding: 0.12em 0.04em 0.2em; margin: -0.12em -0.04em -0.2em;
+}
+.m-in { display: inline-block; translate: var(--m-x) var(--m-y); }
+
+/* Se os scripts falharem, nada fica escondido */
+html.anim-failsafe [data-m], html.anim-failsafe [data-m] > .work__link { opacity: 1 !important; translate: none !important; scale: none !important; rotate: none !important; clip-path: none !important; }
+
+/* Desfoque progressivo na parte de baixo da janela (scripts/motion/viewport-fade.ts).
+   5 camadas: cada uma desfoca um pouco mais e cobre uma faixa mais baixa; as faixas se sobrepõem
+   em degradê, então a passagem do nítido para o desfocado não tem linha. */
+.vfade {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  height: 15vh; height: 15dvh;
+  pointer-events: none; user-select: none;
+  --b: 1;
+}
+.vfade[hidden] { display: none; }
+.vfade > i { position: absolute; inset: 0; pointer-events: none; }
+/* 3 camadas (antes 5): mesmo degradê de nitidez, com bem menos trabalho de desfoque a cada quadro */
+.vfade > i:nth-child(1) { -webkit-backdrop-filter: blur(calc(0.75px * var(--b))); backdrop-filter: blur(calc(0.75px * var(--b)));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 50%, transparent 75%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 50%, transparent 75%); }
+.vfade > i:nth-child(2) { -webkit-backdrop-filter: blur(calc(2.25px * var(--b))); backdrop-filter: blur(calc(2.25px * var(--b)));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 35%, #000 60%, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 35%, #000 60%, #000 80%, transparent 100%); }
+.vfade > i:nth-child(3) { -webkit-backdrop-filter: blur(calc(5.5px * var(--b))); backdrop-filter: blur(calc(5.5px * var(--b)));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000 100%); mask-image: linear-gradient(to bottom, transparent 65%, #000 100%); }
+.vfade > i:nth-child(n+4) { display: none; }
+.vfade { contain: strict; transform: translateZ(0); }
+html:not(.motion-on) .vfade { display: none; }
+@media (max-width: 767px) { .vfade { height: 10vh; height: 10dvh; --b: 0.7; } }
+
+/* Controle "Reduzir animações" */
+.motion-toggle {
+  background: none; border: 0; padding: 6px 2px; cursor: pointer;
+  font: var(--fw-medium) 12px/1 var(--font-sans); letter-spacing: 0.04em; color: inherit; opacity: 0.7;
+  text-decoration: underline; text-underline-offset: 3px; text-transform: none;
+}
+.motion-toggle:hover { opacity: 1; }
+
+/* Durante a abertura: título, menu e estrelas do topo animam em camadas próprias */
+html.intro-play:not(.intro-done) :is(.hero [data-m], .hero .m-in, .nav [data-m]) { will-change: translate, scale, opacity; }

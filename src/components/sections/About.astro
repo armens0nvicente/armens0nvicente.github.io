@@ -1,0 +1,113 @@
+---
+// Sobre mim — referência 04 / composição enviada em 08/12. Coordenadas em --u (px da referência 03).
+import { profile } from '../../data/profile';
+import StarGroup from '../ui/StarGroup.astro';
+---
+<section id="sobre" class="about" aria-labelledby="about-name">
+  <!-- Estrela grande cortada ao meio pela borda esquerda da página -->
+  <img class="about__bigstar" src="/assets/illustrations/star-large.webp" alt="" width="774" height="859" aria-hidden="true" decoding="async" />
+  <!-- estrelinhas paradas (menos animações ao mesmo tempo na passagem do topo para o Sobre) -->
+  <StarGroup group="horizontal" class="about__stars" piece="none" />
+
+  <img class="about__photo" src={profile.photo.src} alt={profile.photo.alt}
+    width={profile.photo.width} height={profile.photo.height} loading="lazy" decoding="async" />
+
+  <div class="about__text">
+    <p class="about__intro">{profile.intro}</p>
+    <h2 id="about-name" class="about__name">{profile.name}</h2>
+    <div class="about__rb">
+      <span class="about__lines" aria-hidden="true">
+        <img class="about__star" src="/assets/illustrations/star.png" alt="" width="96" height="107" loading="lazy" />
+      </span>
+      <p class="about__role">{profile.role}</p>
+      <div class="about__bio">
+        {profile.bio.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    position: relative; max-width: 1920px; margin-inline: auto; display: flow-root;
+    padding: 0 0 calc(72 * var(--u));
+  }
+  .about__bigstar {
+    position: absolute; z-index: 0; pointer-events: none;
+    /* eixo vertical na borda esquerda da janela; ponta direita encontra as estrelas */
+    left: calc(-230 * var(--u) - (100vw - min(100vw, 1920px)) / 2);
+    top: calc(-193 * var(--u));
+    width: calc(460 * var(--u)); height: auto;
+  }
+  .about__stars {
+    position: absolute; left: calc(250 * var(--u)); top: calc(27 * var(--u));
+    width: calc(184 * var(--u)); height: auto;
+  }
+  /* A foto oval (linhas 49–683 de 745 px no arquivo) acompanha a altura do bloco de texto,
+     de "Meu nome é" até a última linha. --text-top/--text-h vêm de scripts/about.ts;
+     os valores padrão em --u valem para a fonte carregada sem JS. */
+  .about__photo {
+    --th: var(--text-h, calc(470 * var(--u)));
+    --tt: var(--text-top, calc(172 * var(--u)));
+    position: absolute; left: var(--edge); /* borda esquerda na linha lateral do site */
+    top: calc(var(--tt) - var(--th) * 49 / 634);
+    height: calc(var(--th) * 745 / 634); width: auto;
+  }
+
+  .about__text {
+    /* sem a linha de categorias: o texto sobe só o necessário para a foto continuar livre das estrelas */
+    position: relative; margin: calc(150 * var(--u)) 0 0 calc(560 * var(--u));
+    width: calc(643 * var(--u)); /* termina na linha lateral direita (100u + 1103u) */
+  }
+  .about__intro {
+    margin: 0 0 0 calc(8 * var(--u));
+    font-weight: var(--fw-light); font-size: calc(24.5 * var(--u)); line-height: 1;
+  }
+  .about__name {
+    margin: calc(7.5 * var(--u)) 0 0;
+    font-family: var(--font-serif); font-weight: 400; font-size: calc(66 * var(--u)); line-height: 1;
+    white-space: nowrap;
+  }
+  .about__rb { position: relative; margin-top: calc(12 * var(--u)); }
+  .about__role {
+    --fs: calc(24 * var(--u));
+    margin: 0; text-align: right; font-weight: var(--fw-light); font-size: var(--fs); line-height: 1;
+    padding-right: calc(4 * var(--u));
+  }
+  /* Linha em "L": horizontal até a estrela e vertical acompanhando o texto */
+  .about__lines {
+    position: absolute; left: calc(-2 * var(--u)); top: calc(12 * var(--u)); bottom: 0;
+    width: calc(274 * var(--u));
+    pointer-events: none;
+  }
+  /* traços desenhados separadamente para a animação de desenho (--lx horizontal, --ly vertical) */
+  .about__lines::before, .about__lines::after { content: ''; position: absolute; left: 0; top: 0; background: var(--color-line-soft); }
+  .about__lines::before { right: 0; height: 1px; transform-origin: left center; scale: var(--lx) 1; }
+  .about__lines::after { bottom: 0; width: 1px; transform-origin: center top; scale: 1 var(--ly); }
+  .about__star {
+    position: absolute; right: calc(-15.5 * var(--u)); top: calc(-17.5 * var(--u));
+    width: calc(31 * var(--u)); height: auto;
+  }
+  .about__bio { margin: calc(27.3 * var(--u)) 0 0 calc(41 * var(--u)); }
+  .about__bio p {
+    margin: 0; font-size: max(15px, calc(20 * var(--u))); line-height: 1.28;
+  }
+  .about__bio p + p { margin-top: 0.75em; }
+
+  @media (max-width: 767px) {
+    .about { padding: 8px 16px 72px; display: flex; flex-direction: column; align-items: center; }
+    .about__bigstar { left: -66px; top: -40px; width: 132px; }
+    .about__stars { position: relative; left: auto; top: auto; order: 1; align-self: flex-start; width: 120px; margin: 1px 0 0 68px; }
+    .about__photo { position: static; order: 3; transform: none; height: auto; width: min(70vw, 300px); margin-top: 32px; }
+    .about__text { order: 4; margin: 32px 0 0; width: 100%; max-width: 480px; }
+    .about__intro { margin-left: 0; font-size: 18px; }
+    .about__name { font-size: clamp(28px, 9.4vw, 56px); margin-top: 6px; }
+    .about__rb { margin-top: 18px; }
+    .about__role { font-size: 16px; }
+    .about__lines { width: 28%; top: 8px; }
+    .about__star { width: 20px; right: -10px; top: -10px; }
+    .about__bio { margin: 18px 0 0 22px; }
+    .about__bio p { font-size: 16px; line-height: 1.5; }
+    .about__bio p + p { margin-top: 1em; }
+  }
+</style>

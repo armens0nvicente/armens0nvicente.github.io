@@ -1,0 +1,108 @@
+---
+/**
+ * Botão do portfólio — conversão em HTML/CSS do FlowButton (sem React/Tailwind/lucide).
+ * Hover: um círculo cresce do centro e preenche o botão, o texto desliza para a direita,
+ * a seta da direita sai e outra entra pela esquerda, e os cantos passam de cápsula para 12 px.
+ * Entrada (briefing 10.2): o botão se abre a partir do centro, com o texto deslizando para a direita.
+ */
+type Icon = 'arrow' | 'external' | 'download';
+interface Props {
+  href: string;
+  label: string;
+  icon?: Icon;
+  variant?: 'dark' | 'light';        // dark = para fundo claro; light = para fundo escuro
+  enter?: 'view' | 'manual' | false; // 'manual' = disparado por outra timeline (ex.: abertura)
+  download?: boolean;
+  external?: boolean;
+  class?: string;
+  [key: `data-${string}`]: unknown;
+}
+const { href, label, icon = 'arrow', variant = 'dark', enter = 'view', download = false, external = false, class: cls = '', ...rest } = Astro.props;
+const extra = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const srSuffix = external ? ' (abre em nova aba)' : download ? ' (PDF)' : '';
+const paths = {
+  arrow: 'M5 12h14M12 5l7 7-7 7',            // ArrowRight
+  external: 'M7 17 17 7M7 7h10v10',          // ArrowUpRight
+  download: 'M12 5v14M5 12l7 7 7-7',         // ArrowDown
+};
+---
+<a class:list={['fbtn', `fbtn--${variant}`, cls]} href={href} download={download || undefined}
+  data-enter={enter || undefined} {...extra} {...rest}>
+  <svg class="fbtn__arr fbtn__arr--in" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={paths[icon]} /></svg>
+  <span class="fbtn__lw"><span class="fbtn__label">{label}</span></span>
+  <span class="fbtn__circle" aria-hidden="true"></span>
+  <svg class="fbtn__arr fbtn__arr--out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={paths[icon]} /></svg>
+  {srSuffix && <span class="visually-hidden">{srSuffix}</span>}
+</a>
+
+<style is:global>
+  .fbtn {
+    --fg: var(--color-ink);          /* texto e setas em repouso */
+    --fg-hover: var(--color-white);  /* texto e setas no hover */
+    --fill: var(--color-ink);        /* círculo que preenche */
+    --line: rgb(51 51 51 / 0.4);     /* borda 1.5 px, #333 a 40% */
+    position: relative; display: inline-flex; align-items: center; gap: 4px;
+    overflow: hidden; isolation: isolate;
+    padding: 0.857em 2.286em;        /* py-3 px-8 sobre 14 px */
+    border: 1.5px solid var(--line); border-radius: 100px;
+    background: transparent; color: var(--fg); text-decoration: none; cursor: pointer;
+    font-family: var(--font-sans); font-weight: var(--fw-bold); font-size: 14px; line-height: 1.43;
+    white-space: nowrap; text-transform: none; letter-spacing: normal; -webkit-tap-highlight-color: transparent;
+    transition-property: border-color, color, border-radius, transform;
+    transition-duration: 220ms, 200ms, 380ms, 380ms;
+    transition-timing-function: ease, ease, cubic-bezier(0.23, 1, 0.32, 1), cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .fbtn--light {
+    --fg: var(--color-white); --fg-hover: var(--color-ink); --fill: var(--color-white);
+    --line: rgb(255 255 255 / 0.4);
+  }
+  .fbtn:hover, .fbtn:focus-visible {
+    border-color: transparent; color: var(--fg-hover); border-radius: 12px;
+    transition-delay: 0ms, 90ms, 200ms, 0ms; /* borda, cor, cantos (depois do preenchimento), escala */
+  }
+  .fbtn:active { transform: scale(0.95); }
+  .fbtn:focus-visible { outline: 2px solid var(--fill); outline-offset: 4px; }
+
+  .fbtn__label {
+    position: relative; z-index: 1; display: block; transform: translateX(-0.857em);
+    transition: transform 480ms cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+  }
+  .fbtn:hover .fbtn__label, .fbtn:focus-visible .fbtn__label { transform: translateX(0.857em); }
+
+  /* Círculo: nasce no centro e cresce até cobrir todo o shape (scale em vez de width = mais fluido) */
+  .fbtn__circle {
+    position: absolute; top: 50%; left: 50%; z-index: 0;
+    width: max(220px, 125%); aspect-ratio: 1; border-radius: 50%;
+    background: var(--fill); opacity: 0;
+    transform: translate(-50%, -50%) scale(0.05);
+    transition: transform 460ms cubic-bezier(0.33, 0, 0.15, 1), opacity 100ms linear;
+    will-change: transform;
+  }
+  .fbtn:hover .fbtn__circle, .fbtn:focus-visible .fbtn__circle { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+  .fbtn__arr {
+    position: absolute; z-index: 9; width: 1.143em; height: 1.143em;
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    /* move só com transform (não recalcula o layout a cada quadro) */
+    transition: transform 520ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    will-change: transform;
+  }
+  .fbtn__arr--in { left: 1.143em; transform: translateX(-3.2em); }
+  .fbtn__arr--out { right: 1.143em; transform: translateX(0); }
+  .fbtn:hover .fbtn__arr--in, .fbtn:focus-visible .fbtn__arr--in { transform: translateX(0); }
+  .fbtn:hover .fbtn__arr--out, .fbtn:focus-visible .fbtn__arr--out { transform: translateX(3.2em); }
+
+  /* ---------- Entrada (só com JS; sem JS o botão já aparece pronto) ---------- */
+  .fbtn[data-enter]:not(.is-done) { transition: clip-path 750ms cubic-bezier(0.65, 0, 0.35, 1); }
+  .fbtn[data-enter]:not(.is-done) { clip-path: inset(-2px round 100px); }
+  .fbtn__lw { transition: transform 750ms cubic-bezier(0.65, 0, 0.35, 1); }
+  html.js .fbtn[data-enter]:not(.is-in) { clip-path: inset(0 50% 0 50% round 100px); pointer-events: none; }
+  html.js .fbtn[data-enter]:not(.is-in) .fbtn__lw { transform: translateX(-45%); }
+  html.anim-failsafe .fbtn[data-enter] { clip-path: none; pointer-events: auto; }
+  html.anim-failsafe .fbtn[data-enter] .fbtn__lw { transform: none; }
+
+  /* sem transições só quando o visitante desliga as animações no próprio site */
+  html:not(.motion-on) .fbtn, html:not(.motion-on) .fbtn__label, html:not(.motion-on) .fbtn__circle,
+  html:not(.motion-on) .fbtn__arr, html:not(.motion-on) .fbtn__lw { transition: none; }
+</style>

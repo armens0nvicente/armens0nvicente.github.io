@@ -1,0 +1,411 @@
+---
+/**
+ * Página Currículo (briefing de 09/12). Releitura fiel do currículo antigo em HTML/CSS/SVG:
+ * fundo de papel, monocromático, foto oval, linhas finas com estrelas, formas pretas nas bordas,
+ * duas colunas. Textos em src/data/curriculo.ts. Coordenadas em --u (mesma prancheta do site).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/sections/SiteNav.astro';
+import Footer from '../components/sections/Footer.astro';
+import ProjectModal from '../components/sections/ProjectModal.astro';
+import AnimatedButton from '../components/ui/AnimatedButton.astro';
+import ToolIcon from '../components/cv/ToolIcon.astro';
+import { cv } from '../data/curriculo';
+import { contact } from '../config/contact';
+import { profile } from '../data/profile';
+
+const toolNames: Record<string, string> = {
+  photoshop: 'Photoshop', illustrator: 'Illustrator', aftereffects: 'After Effects', procreate: 'Procreate',
+  powerpoint: 'Microsoft PowerPoint', slides: 'Google Apresentações', chatgpt: 'ChatGPT', claude: 'Claude',
+};
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const star = '/assets/illustrations/star.png';
+const sep = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(' | ');
+
+// Habilidades: a ordem vem de src/data/curriculo.ts; as linhas do caminho são montadas pela largura estimada
+// de cada pílula (em "em"), para que cada linha caiba na coluna — uma versão para computador e outra para celular.
+const flat = cv.skills;
+const pillW = (s: string) => s.length * 0.47 + 2.3; // texto + respiro interno
+const rowsFor = (avail: number, max: number) => {
+  const rows: string[][] = [];
+  for (const s of flat) {
+    const row = rows[rows.length - 1];
+    const w = row ? row.reduce((t, x) => t + pillW(x) + 2.6, 0) + pillW(s) : Infinity;
+    if (row && row.length < max && w <= avail) row.push(s);
+    else rows.push([s]);
+  }
+  return rows;
+};
+const deskRows = rowsFor(28, 2);
+const mobileRows = rowsFor(20.5, 2);
+---
+<BaseLayout title={cv.pageTitle} description={cv.description}>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <SiteNav page="curriculo" />
+  <main id="conteudo" tabindex="-1" class="cv">
+    <!-- Formas pretas das bordas (decorativas), como no currículo antigo -->
+    <svg class="cv-edge cv-edge--tl" viewBox="0 0 150 330" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H150C108 18 84 48 68 96C52 146 34 236 0 330Z" /></svg>
+    <svg class="cv-edge cv-edge--r" viewBox="0 0 420 700" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M420 0C419 190 404 360 372 460C332 590 222 672 0 700H420Z" /></svg>
+    <svg class="cv-edge cv-edge--bl" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0C8 64 46 110 120 120H0Z" /></svg>
+
+    <!-- ===== Apresentação ===== -->
+    <section class="cv-intro" aria-labelledby="cv-name">
+      <img class="cv-intro__photo" src={profile.photo.src} alt={profile.photo.alt} width={profile.photo.width} height={profile.photo.height}
+        decoding="async" fetchpriority="high" />
+      <div class="cv-intro__text">
+        <p class="cv-intro__over">{cv.intro.over}</p>
+        <h1 id="cv-name" class="cv-intro__name">{cv.intro.name}</h1>
+        <div class="cv-intro__rb">
+          <span class="cv-intro__lines" aria-hidden="true">
+            <img class="cv-intro__star" src={star} alt="" width="96" height="107" />
+          </span>
+          <p class="cv-intro__role">{cv.intro.role}</p>
+          <div class="cv-intro__bio">
+            {cv.intro.bio.map((p, i) => <p>{p}</p>)}
+          </div>
+          {cv.pdf && (
+            <div class="cv-intro__dl">
+              <AnimatedButton href={cv.pdf} label="Baixar currículo ↓" icon="download" download enter="view" />
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Duas colunas ===== -->
+    <div class="cv-cols">
+      <div class="cv-col">
+        <section class="cv-sec" aria-labelledby="cv-contatos">
+          <h2 id="cv-contatos" class="cv-sec__title">Contatos</h2>
+          <span class="cv-sec__line" aria-hidden="true"></span>
+          <ul class="cv-contacts">
+            <li><a class="cv-contacts__a" href={contact.mailto}>
+              <span class="cv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></span>
+              <span class="cv-contacts__t">E-mail</span><span class="visually-hidden"> (abre as opções de contato)</span></a></li>
+            <li><a class="cv-contacts__a" href={contact.linkedin} {...ext}>
+              <span class="cv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></span>
+              <span class="cv-contacts__t">LinkedIn</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a class="cv-contacts__a" href={contact.behance} {...ext}>
+              <span class="cv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 6h5.25a2.75 2.75 0 0 1 0 5.5H2.5zM2.5 11.5h6a3.25 3.25 0 0 1 0 6.5h-6z" /><path d="M14 14.25h7.25a3.6 3.6 0 1 0-1.05 2.55" /><path d="M15.25 7.5h4.5" /></svg></span>
+              <span class="cv-contacts__t">Behance</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><span class="cv-contacts__a">
+              <span class="cv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></span>
+              <span class="cv-contacts__t">{contact.location}</span></span></li>
+          </ul>
+        </section>
+
+        <section class="cv-sec" aria-labelledby="cv-edu">
+          <h2 id="cv-edu" class="cv-sec__title">Educação</h2>
+          <span class="cv-sec__line" aria-hidden="true"></span>
+          <ul class="cv-list">
+            {cv.education.map((e) => (
+              <li class="cv-item">
+                <img class="cv-item__star" src={star} alt="" width="96" height="107" loading="lazy" />
+                <div>
+                  <p class="cv-item__meta">{sep(e.status, e.place)}</p>
+                  <h3 class="cv-item__name">{e.name}</h3>
+                  <p class="cv-item__detail">{e.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="cv-sec" aria-labelledby="cv-idiomas">
+          <h2 id="cv-idiomas" class="cv-sec__title">Idiomas</h2>
+          <span class="cv-sec__line" aria-hidden="true"></span>
+          <ul class="cv-list">
+            {cv.languages.map((l) => (
+              <li class="cv-item">
+                <img class="cv-item__star" src={star} alt="" width="96" height="107" loading="lazy" />
+                <div>
+                  <h3 class="cv-item__name">{l.name}</h3>
+                  <p class="cv-item__detail">{l.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <div class="cv-col">
+        <section class="cv-sec" aria-labelledby="cv-exp">
+          <h2 id="cv-exp" class="cv-sec__title">Experiências</h2>
+          <span class="cv-sec__line" aria-hidden="true"></span>
+          <ol class="cv-list">
+            {cv.experience.map((x) => (
+              <li class="cv-item cv-item--exp">
+                <img class="cv-item__star" src={star} alt="" width="96" height="107" loading="lazy" />
+                <div>
+                  {(x.period || x.mode) && <p class="cv-item__meta">{sep(x.period, x.mode)}</p>}
+                  <h3 class="cv-item__name">{x.company}</h3>
+                  {x.role && <p class="cv-item__detail">{x.role}</p>}
+                  {x.desc && <p class="cv-item__desc">{x.desc}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="cv-sec" aria-labelledby="cv-hab">
+          <h2 id="cv-hab" class="cv-sec__title">Habilidades</h2>
+          <span class="cv-sec__line" aria-hidden="true"></span>
+          {[{ rows: deskRows, cls: 'sk--desk' }, { rows: mobileRows, cls: 'sk--mob' }].map(({ rows, cls }) => (
+            <div class:list={['sk', cls]} role="list">
+              {rows.map((row, r) => (
+                <div class:list={['sk__row', r % 2 ? 'sk__row--l' : 'sk__row--r', r === 0 && 'is-first', r === rows.length - 1 && 'is-last']}
+                 >
+                  <span class="sk__cap sk__cap--l" aria-hidden="true"></span>
+                  {row.map((s, i) => (
+                    <>
+                      {i > 0 && <span class="sk__link" aria-hidden="true"><i class="sk__line"></i><img src={star} alt="" width="96" height="107" loading="lazy" /></span>}
+                      <span class="sk__pill" role="listitem">{s}</span>
+                    </>
+                  ))}
+                  <span class="sk__cap sk__cap--r" aria-hidden="true"></span>
+                  {r < rows.length - 1 && (
+                    <span class="sk__turn" aria-hidden="true"><img src={star} alt="" width="96" height="107" loading="lazy" /></span>
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
+        </section>
+
+        <section class="cv-sec" aria-labelledby="cv-ferr">
+          <h2 id="cv-ferr" class="cv-sec__title">Ferramentas</h2>
+          <span class="cv-sec__line" aria-hidden="true"></span>
+          <ul class="tools">
+            {cv.tools.map((t) => (
+              <li class="tools__item">
+                <span class="tools__tile"><ToolIcon name={t} /></span>
+                <span class="tools__name">{toolNames[t]}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer page="curriculo" />
+  <ProjectModal projects={false} />
+</BaseLayout>
+
+<script>
+  import { initButtons } from '../scripts/buttons';
+  import { initMotion, startScrollMotion } from '../scripts/motion';
+  import { initProjectModal } from '../scripts/project-modal';
+  import { initFooter } from '../scripts/footer';
+  import { initSiteNav, markInternalOnLeave } from '../scripts/site-nav';
+  (window as any).__avReady = true;
+  document.documentElement.classList.add('intro-done');
+  initButtons();
+  initProjectModal();
+  initFooter();
+  initSiteNav();
+  markInternalOnLeave();
+  initMotion();
+  // página sem animações de surgimento; só o rodapé (compartilhado) mantém as dele
+  startScrollMotion();
+</script>
+
+<style>
+  main:focus { outline: none; }
+  .cv {
+    /* largura total da janela; o conteúdo se alinha às linhas laterais (até 1920 px) e as formas ficam nas bordas */
+    position: relative; overflow-x: clip;
+    padding: calc(70 * var(--u)) 0 calc(150 * var(--u));
+  }
+
+  /* ---------- Formas pretas das bordas ---------- */
+  .cv-edge { position: absolute; z-index: 0; fill: var(--color-ink); pointer-events: none; display: block; }
+  /* presas às bordas da janela (também em telas maiores que 1920 px) */
+  .cv-edge--tl { left: 0; top: 0; width: calc(150 * var(--u)); height: calc(330 * var(--u)); }
+  .cv-edge--r { right: 0; bottom: -1px; width: calc(400 * var(--u)); height: calc(440 * var(--u)); }
+  .cv-edge--bl { left: 0; bottom: -1px; width: calc(120 * var(--u)); height: calc(120 * var(--u)); }
+
+  /* ---------- Apresentação ---------- */
+  .cv-intro {
+    position: relative; z-index: 1; display: grid; grid-template-columns: calc(430 * var(--u)) 1fr; align-items: center;
+    width: var(--content-w); margin-left: calc((100% - min(100%, 1920px)) / 2 + var(--edge));
+  }
+  .cv-intro__stars { position: absolute; left: calc(70 * var(--u)); top: calc(-46 * var(--u)); width: calc(150 * var(--u)); }
+  .cv-intro__photo { width: calc(330 * var(--u)); height: auto; margin-left: calc(30 * var(--u)); }
+  .cv-intro__text { padding-top: calc(10 * var(--u)); }
+  .cv-intro__over { margin: 0 0 0 calc(8 * var(--u)); font-weight: var(--fw-light); font-size: calc(24.5 * var(--u)); line-height: 1; }
+  .cv-intro__name {
+    margin: calc(7.5 * var(--u)) 0 0; font-family: var(--font-serif); font-weight: 400;
+    font-size: calc(66 * var(--u)); line-height: 1; white-space: nowrap;
+  }
+  .cv-intro__rb { position: relative; margin-top: calc(12 * var(--u)); }
+  /* "Designer" logo depois da estrela (pedido de 09/12) */
+  .cv-intro__role { margin: 0; text-align: left; font-weight: var(--fw-light); font-size: calc(24 * var(--u)); line-height: 1; padding-left: calc(296 * var(--u)); }
+  .cv-intro__lines { position: absolute; left: calc(-2 * var(--u)); top: calc(12 * var(--u)); bottom: 0; width: calc(274 * var(--u)); pointer-events: none; }
+  .cv-intro__lines::before, .cv-intro__lines::after { content: ''; position: absolute; left: 0; top: 0; background: var(--color-line-soft); }
+  .cv-intro__lines::before { right: 0; height: 1px; transform-origin: left center; scale: var(--lx) 1; }
+  .cv-intro__lines::after { bottom: 0; width: 1px; transform-origin: center top; scale: 1 var(--ly); }
+  .cv-intro__star { position: absolute; right: calc(-15.5 * var(--u)); top: calc(-17.5 * var(--u)); width: calc(31 * var(--u)); height: auto; }
+  .cv-intro__bio { margin: calc(27.3 * var(--u)) 0 0 calc(41 * var(--u)); }
+  .cv-intro__bio p { margin: 0; font-size: max(15px, calc(18.5 * var(--u))); line-height: 1.38; }
+  .cv-intro__bio p + p { margin-top: 0.8em; }
+  .cv-intro__dl { margin: calc(26 * var(--u)) 0 0 calc(41 * var(--u)); font-size: max(12px, calc(13 * var(--u))); }
+
+  /* ---------- Colunas ---------- */
+  .cv-cols {
+    position: relative; z-index: 1; display: grid; grid-template-columns: calc(450 * var(--u)) calc(523 * var(--u));
+    column-gap: calc(130 * var(--u)); align-items: start; margin-top: calc(110 * var(--u));
+    width: var(--content-w); margin-left: calc((100% - min(100%, 1920px)) / 2 + var(--edge));
+  }
+  .cv-col { min-width: 0; }
+  .cv-sec { position: relative; padding-left: calc(30 * var(--u)); }
+  .cv-sec + .cv-sec { margin-top: calc(64 * var(--u)); }
+  .cv-sec__title {
+    margin: 0 0 calc(14 * var(--u)); font-weight: var(--fw-bold); font-size: max(22px, calc(30 * var(--u))); line-height: 1.1;
+  }
+  /* Moldura da seção: traço sob o título e vertical descendo ao lado dos itens (como no currículo antigo) */
+  .cv-sec__line { position: absolute; left: 0; right: 0; bottom: 0; top: calc(max(22px, calc(30 * var(--u))) * 1.1 + 14 * var(--u)); pointer-events: none; }
+  .cv-sec__line::before, .cv-sec__line::after { content: ''; position: absolute; left: 0; top: 0; background: var(--color-line); }
+  .cv-sec__line::before { right: 0; height: 1px; transform-origin: left center; scale: var(--lx) 1; }
+  .cv-sec__line::after { bottom: 0; width: 1px; transform-origin: center top; scale: 1 var(--ly); }
+
+  .cv-list { list-style: none; margin: 0; padding: calc(24 * var(--u)) 0 calc(4 * var(--u)); }
+  .cv-item { position: relative; }
+  .cv-item + .cv-item { margin-top: calc(26 * var(--u)); }
+  .cv-item--exp + .cv-item--exp { margin-top: calc(36 * var(--u)); }
+  /* estrela preta centralizada sobre a linha vertical */
+  .cv-item__star {
+    position: absolute; left: calc(-30 * var(--u) - max(9px, calc(13 * var(--u)))); top: calc(14 * var(--u));
+    width: max(18px, calc(26 * var(--u))); height: auto;
+  }
+  .cv-item__meta { margin: 0 0 calc(4 * var(--u)); font-weight: var(--fw-light); font-size: max(13px, calc(15 * var(--u))); line-height: 1.35; }
+  .cv-item__name { margin: 0; font-weight: var(--fw-bold); font-size: max(16px, calc(19.5 * var(--u))); line-height: 1.25; }
+  .cv-item__detail { margin: calc(3 * var(--u)) 0 0; font-weight: var(--fw-light); font-size: max(14px, calc(16 * var(--u))); line-height: 1.35; }
+  .cv-item__desc { margin: calc(12 * var(--u)) 0 0; font-size: max(14px, calc(15.5 * var(--u))); line-height: 1.5; }
+  .cv-item__bullets { margin: calc(10 * var(--u)) 0 0; padding: 0; list-style: none; font-size: max(14px, calc(15.5 * var(--u))); line-height: 1.45; }
+  .cv-item__bullets li { position: relative; padding-left: 1.1em; }
+  .cv-item__bullets li + li { margin-top: 0.35em; }
+  .cv-item__bullets li::before { content: ''; position: absolute; left: 0.1em; top: 0.68em; width: 0.42em; height: 1px; background: currentColor; }
+
+  /* Contatos: ícones em círculos pretos */
+  .cv-contacts { list-style: none; margin: 0; padding: calc(22 * var(--u)) 0 calc(4 * var(--u)) calc(4 * var(--u)); display: grid; gap: calc(12 * var(--u)); }
+  .cv-contacts__a {
+    display: inline-flex; align-items: center; gap: calc(14 * var(--u)); min-height: 32px;
+    font-weight: var(--fw-regular); font-size: max(14px, calc(16 * var(--u))); line-height: 1.2; text-decoration: none; color: inherit;
+  }
+  a.cv-contacts__a .cv-contacts__t { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 300ms var(--ease-standard); }
+  a.cv-contacts__a:hover .cv-contacts__t, a.cv-contacts__a:focus-visible .cv-contacts__t { background-size: 100% 1px; }
+  .cv-ico {
+    flex: none; display: grid; place-items: center; width: max(26px, calc(30 * var(--u))); aspect-ratio: 1;
+    border-radius: 50%; background: var(--color-ink); color: var(--color-white);
+  }
+  .cv-ico svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Habilidades: pílulas ligadas por linhas e estrelas, em zigue-zague ---------- */
+  .sk {
+    --rh: max(32px, calc(38 * var(--u)));   /* altura de cada linha */
+    --gap: calc(22 * var(--u));
+    --turn: calc(26 * var(--u));             /* largura da curva entre as linhas */
+    --st: max(13px, calc(17 * var(--u)));    /* estrelas */
+    position: relative; padding: calc(28 * var(--u)) var(--turn) calc(8 * var(--u));
+  }
+  .sk--mob { display: none; }
+  .sk__row { position: relative; display: flex; align-items: center; height: var(--rh); }
+  .sk__row + .sk__row { margin-top: var(--gap); }
+  .sk__pill {
+    flex: none; display: inline-flex; align-items: center; height: var(--rh); padding: 0 calc(16 * var(--u));
+    border: 1px solid var(--color-ink); border-radius: var(--radius-pill); background: transparent;
+    font-weight: var(--fw-medium); font-size: max(13px, calc(14 * var(--u))); line-height: 1; white-space: nowrap;
+  }
+  .sk__link, .sk__cap { position: relative; height: 1px; background: var(--color-line); }
+  .sk__link { flex: 1 1 calc(40 * var(--u)); min-width: calc(30 * var(--u)); }
+  .sk__cap { flex: 0 0 var(--turn); visibility: hidden; }
+  .sk__link img, .sk__turn img { position: absolute; width: var(--st); height: auto; max-width: none; }
+  .sk__link { background: none; }
+  .sk__line { position: absolute; inset: 0; background: var(--color-line); }
+  .sk__link img { left: 50%; top: 50%; margin: calc(var(--st) * -0.56) 0 0 calc(var(--st) * -0.5); }
+  /* as pontas ligam com as curvas: abaixo, à direita nas linhas pares e à esquerda nas ímpares; acima, o lado da linha anterior */
+  .sk__row--r:not(.is-last) .sk__cap--r, .sk__row--l .sk__cap--r,
+  .sk__row--l:not(.is-last) .sk__cap--l, .sk__row--r:not(.is-first) .sk__cap--l { visibility: visible; flex-grow: 1; }
+  .sk__turn {
+    position: absolute; top: 50%; height: calc(var(--rh) + var(--gap)); width: var(--turn);
+    border: 1px solid var(--color-line); pointer-events: none;
+  }
+  .sk__row--r .sk__turn { right: calc(-1 * var(--turn)); border-left: 0; border-radius: 0 999px 999px 0; }
+  .sk__row--l .sk__turn { left: calc(-1 * var(--turn)); border-right: 0; border-radius: 999px 0 0 999px; }
+  .sk__row--r .sk__turn img { right: 0; top: 50%; translate: 50% -50%; }
+  .sk__row--l .sk__turn img { left: 0; top: 50%; translate: -50% -50%; }
+
+  /* ---------- Ferramentas ---------- */
+  .tools { list-style: none; margin: 0; padding: calc(28 * var(--u)) 0 calc(4 * var(--u)); display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)); }
+  .tools__item { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .tools__tile {
+    display: grid; place-items: center; width: max(44px, calc(50 * var(--u))); aspect-ratio: 1;
+    border: 1px solid var(--color-ink); border-radius: calc(12 * var(--u)); color: var(--color-ink);
+    transition: background-color 200ms, color 200ms;
+  }
+  .tools__tile :global(svg) { width: 52%; height: 52%; }
+  /* nome da ferramenta: aparece no hover (computador) */
+  .tools__name {
+    position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 4px; z-index: 2;
+    padding: 6px 10px; border-radius: 6px; background: var(--color-ink); color: var(--color-white);
+    font-size: 12px; font-weight: var(--fw-medium); line-height: 1; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 180ms, translate 180ms;
+  }
+  @media (hover: hover) {
+    .tools__item:hover .tools__tile { background: var(--color-ink); color: var(--color-white); }
+    .tools__item:hover .tools__name { opacity: 1; translate: -50% 0; }
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1023px) {
+    .cv-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: calc(80 * var(--u)); }
+    .sk--desk { display: none; }
+    .sk--mob { display: block; }
+  }
+
+  /* ---------- Celular: uma coluna, foto acima do texto ---------- */
+  @media (max-width: 767px) {
+    .cv { padding: 36px 0 120px; }
+    .cv-edge--tl { width: 54px; height: 150px; }
+    .cv-edge--r { width: 180px; height: 200px; }
+    .cv-edge--bl { width: 64px; height: 64px; }
+    .cv-intro { display: flex; flex-direction: column; align-items: center; width: auto; margin: 0 16px; }
+    .cv-intro__stars { position: relative; left: auto; top: auto; align-self: flex-start; width: 110px; margin: 0 0 18px 52px; }
+    .cv-intro__photo { width: min(64vw, 280px); margin: 0; }
+    .cv-intro__text { width: 100%; max-width: 480px; margin-top: 30px; padding: 0; }
+    .cv-intro__over { margin-left: 0; font-size: 18px; }
+    .cv-intro__name { font-size: clamp(28px, 9.4vw, 56px); margin-top: 6px; }
+    .cv-intro__rb { margin-top: 18px; }
+    .cv-intro__role { font-size: 16px; padding-left: calc(22% + 20px); }
+    .cv-intro__lines { width: 22%; top: 8px; }
+    .cv-intro__star { width: 20px; right: -10px; top: -10px; }
+    .cv-intro__bio { margin: 18px 0 0 22px; }
+    .cv-intro__bio p { font-size: 16px; line-height: 1.5; }
+    .cv-intro__dl { margin-left: 22px; }
+
+    .cv-cols { display: block; width: auto; margin: 56px 16px 0 26px; }
+    .cv-col + .cv-col { margin-top: 48px; }
+    .cv-sec { padding-left: 22px; }
+    .cv-sec + .cv-sec { margin-top: 48px; }
+    .cv-sec__title { margin-bottom: 12px; }
+    .cv-sec__line { top: calc(22px * 1.1 + 12px); }
+    .cv-list { padding-top: 20px; }
+    .cv-item + .cv-item { margin-top: 22px; }
+    .cv-item__star { left: calc(-22px - 9px); top: 12px; width: 18px; }
+    .cv-item__desc, .cv-item__bullets { font-size: 15px; }
+    .cv-contacts { padding-top: 18px; gap: 6px; }
+    .cv-contacts__a { gap: 12px; min-height: 44px; }
+
+    .sk { --rh: 32px; --gap: 16px; --turn: 18px; --st: 13px; padding-top: 22px; }
+    .sk__pill { padding: 0 10px; font-size: 13px; }
+    .sk__link { min-width: 22px; }
+
+    .tools { gap: 16px 12px; padding-top: 22px; }
+    .tools__item { width: 64px; }
+    /* no celular o nome fica sempre visível, pequeno, abaixo do ícone */
+    .tools__name {
+      position: static; translate: none; opacity: 1; margin-top: 6px; padding: 0; background: none; color: var(--color-ink);
+      font-size: 11px; line-height: 1.2; white-space: normal; text-align: center;
+    }
+  }
+</style>

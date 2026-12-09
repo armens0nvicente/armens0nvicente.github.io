@@ -1,0 +1,100 @@
+---
+/**
+ * Barra de navegação fixa (briefing de 09/12). Substitui o antigo menu "Projetos | Sobre | Contato" do topo.
+ * Fundo #171717, sempre visível (não some nem encolhe na rolagem). Os modais (<dialog>) ficam acima dela.
+ * page="home": links internos (#...); page="curriculo": Projetos/Sobre voltam para as seções da página inicial.
+ */
+interface Props { page: 'home' | 'curriculo'; }
+const { page } = Astro.props;
+const home = page === 'home';
+const CV = '/curriculo/';
+// Ordem pedida pelo Armenson (09/12): Início, Sobre, Projetos, Contato, Currículo
+const items = [
+  { id: 'home', label: 'Início', href: home ? '#conteudo' : '/', xpage: !home, toTop: home },
+  { id: 'sobre', label: 'Sobre', href: home ? '#sobre' : '/#sobre', xpage: !home },
+  { id: 'projetos', label: 'Projetos', href: home ? '#projetos' : '/#projetos', xpage: !home },
+  { id: 'contato', label: 'Contato', href: '#contato', xpage: false },
+  { id: 'curriculo', label: 'Currículo', href: CV, xpage: home, current: !home },
+];
+---
+<header class="nav" data-nav>
+  <div class="nav__in">
+    <a class="nav__logo" href={home ? '#conteudo' : '/'} data-to-top={home ? '' : undefined} data-xpage={home ? undefined : ''}>
+      <img src="/assets/brand/vicente-logomarca-branca.webp" alt="Armenson Vicente — página inicial" width="1412" height="471" decoding="async" />
+    </a>
+    <button type="button" class="nav__toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-menu">
+      <span class="visually-hidden" data-nav-toggle-label>Abrir menu</span>
+      <span class="nav__burger" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="nav__menu site-nav" id="nav-menu" aria-label="Navegação principal" data-nav-menu>
+      <ul>
+        {items.map((it) => (
+          <li>
+            <a class="nav__link" href={it.href} data-spy={home && it.id !== 'curriculo' ? it.id : undefined}
+              data-to-top={it.toTop ? '' : undefined} data-xpage={it.xpage ? '' : undefined} aria-current={it.current ? 'page' : undefined}>{it.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: var(--nav-h);
+    background: var(--color-ink); color: var(--color-white);
+  }
+  .nav__in {
+    position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between;
+    /* mesmas linhas laterais do site (bordas da moldura do topo) */
+    width: var(--content-w); margin-left: calc((100% - min(100%, 1920px)) / 2 + var(--edge));
+  }
+  .nav__logo { display: block; flex: none; padding: 4px 0; border-radius: 4px; }
+  .nav__logo img { height: 44px; width: auto; }
+  .nav__menu ul { display: flex; align-items: center; gap: clamp(24px, calc(40 * var(--u)), 56px); margin: 0; padding: 0; list-style: none; }
+  .nav__link {
+    display: inline-block; padding: 8px 0; color: inherit; text-decoration: none;
+    font-weight: var(--fw-medium); font-size: 16px; line-height: 1; letter-spacing: 0.01em;
+    /* sublinhado branco discreto no hover; fica fixo no item ativo */
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 2px) / 0 1px no-repeat;
+    transition: background-size 300ms var(--ease-standard);
+  }
+  .nav__link:hover, .nav__link:focus-visible, .nav__link[aria-current], .nav__link.is-active { background-size: 100% 1px; }
+  .nav__link[aria-current], .nav__link.is-active { font-weight: var(--fw-bold); }
+  .nav :focus-visible { outline-color: var(--color-white); }
+
+  .nav__toggle { display: none; }
+
+  @media (max-width: 767px) {
+    .nav__in { width: auto; margin: 0 16px; }
+    .nav__logo img { height: 36px; }
+    .nav__toggle {
+      display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px;
+      background: none; border: 0; color: inherit; cursor: pointer; border-radius: 6px;
+    }
+    .nav__burger { position: relative; width: 22px; height: 14px; }
+    .nav__burger i {
+      position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; border-radius: 2px;
+      transition: transform 260ms var(--ease-standard), opacity 200ms;
+    }
+    .nav__burger i:nth-child(1) { top: 0; }
+    .nav__burger i:nth-child(2) { top: 6.25px; }
+    .nav__burger i:nth-child(3) { bottom: 0; }
+    .nav.is-open .nav__burger i:nth-child(1) { transform: translateY(6.25px) rotate(45deg); }
+    .nav.is-open .nav__burger i:nth-child(2) { opacity: 0; }
+    .nav.is-open .nav__burger i:nth-child(3) { transform: translateY(-6.25px) rotate(-45deg); }
+
+    /* menu aberto: painel escuro logo abaixo da barra */
+    .nav__menu {
+      position: fixed; left: 0; right: 0; top: var(--nav-h);
+      background: var(--color-ink); border-top: 1px solid rgb(255 255 255 / 0.12);
+      padding: 8px 16px 24px; visibility: hidden; opacity: 0; translate: 0 -8px;
+      transition: opacity 220ms, translate 220ms var(--ease-standard), visibility 0s 220ms;
+    }
+    .nav.is-open .nav__menu { visibility: visible; opacity: 1; translate: 0 0; transition: opacity 220ms, translate 220ms var(--ease-standard); }
+    .nav__menu ul { flex-direction: column; align-items: stretch; gap: 0; }
+    .nav__menu li { border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+    .nav__link { display: block; padding: 16px 0; font-size: 18px; background-position: 0 calc(100% - 10px); }
+    .nav__link:hover, .nav__link:focus-visible, .nav__link[aria-current], .nav__link.is-active { background-size: 2.2em 1px; }
+  }
+</style>

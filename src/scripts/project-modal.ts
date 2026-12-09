@@ -1,0 +1,252 @@
+import type { Project, ContentBlock, Media } from '../data/projects';
+import { infoPages } from '../data/legal';
+import { contact } from '../config/contact';
+
+/**
+ * Modal dos projetos: abre pelo card (clique, toque, Enter/Espaço), fecha pelo X, ESC ou clique fora.
+ * Usa o <dialog> nativo (foco preso dentro, fundo inerte para leitores de tela).
+ * Enquanto aberto, a página de fundo não rola e mantém a posição; ao fechar, o foco volta ao card.
+ * O conteúdo interno é montado na abertura: imagens internas só são baixadas nessa hora (e em sequência, com lazy).
+ */
+type Item = Project & { dateLabel: string };
+
+const DURATION = 300;
+let dialog: HTMLDialogElement | null = null;
+let opener: HTMLElement | null = null;
+let closing = 0;
+let projects: Item[] = [];
+
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+const color = (p: Item, v?: string) => (!v ? '' : v in (p.palette ?? {}) ? `var(--p-${v})` : v);
+const style = (p: Item, bg?: string, c?: string) => {
+  const s = [bg && `--b-bg:${esc(color(p, bg))}`, c && `--b-color:${esc(color(p, c))}`].filter(Boolean).join(';');
+  return s ? ` style="${s}"` : '';
+};
+// As 2 primeiras imagens de cada projeto carregam na hora e com prioridade; as demais, conforme a rolagem.
+let imgCount = 0;
+const SIZES = '(max-width: 639px) 100vw, 680px';
+const img = (m: Media & { sm?: string }, cls = '', pos?: string) => {
+  const first = imgCount++ < 2;
+  const src = m.sm ?? m.src;
+  const set = m.sm ? ` srcset="${esc(m.sm)} 1400w, ${esc(m.src)} ${m.width}w" sizes="${SIZES}"` : '';
+  return `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${set} alt="${esc(m.alt)}" width="${m.width}" height="${m.height}"`
+    + `${pos ? ` style="object-position:${esc(pos)}"` : ''} ${first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+};
+
+/** Começa a baixar as primeiras imagens de um projeto antes do clique (mouse em cima, foco ou toque). */
+const warmed = new Set<string>();
+function warm(p?: Item) {
+  if (!p || warmed.has(p.id)) return;
+  warmed.add(p.id);
+  const list: (Media & { sm?: string })[] = [];
+  const add = (m?: Media) => { if (m && list.length < 2) list.push(m); };
+  for (const b of p.contentBlocks ?? []) {
+    if (b.type === 'image' || b.type === 'feature') add(b.image);
+    else if (b.type === 'images' || b.type === 'shapes') b.images.forEach(add);
+    else if (b.type === 'pages') b.pages.forEach(add);
+    else if (b.type === 'video' && b.poster) add({ src: b.poster, alt: '', width: 1, height: 1 });
+  }
+  (p.contentBlocks ? [] : p.gallery ?? []).forEach(add);
+  for (const m of list) { const i = new Image(); i.decoding = 'async'; if (m.sm) { i.srcset = `${m.sm} 1400w, ${m.src} ${m.width}w`; i.sizes = SIZES; } i.src = m.sm ?? m.src; }
+}
+
+const arrow = (d: string) => `<svg class="fbtn__arr %" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+function linkButton(href: string, label: string, light = false, newTab = true) {
+  const d = 'M7 17 17 7M7 7h10v10';
+  return `<a class="fbtn fbtn--${light ? 'light' : 'dark'} is-in is-done" href="${esc(href)}"${newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>`
+    + arrow(d).replace('%', 'fbtn__arr--in')
+    + `<span class="fbtn__lw"><span class="fbtn__label">${esc(label)}</span></span><span class="fbtn__circle" aria-hidden="true"></span>`
+    + arrow(d).replace('%', 'fbtn__arr--out')
+    + `<span class="visually-hidden">${newTab ? ' (abre em nova aba)' : ' (abre as opções de contato)'}</span></a>`;
+}
+
+function block(p: Item, b: ContentBlock): string {
+  switch (b.type) {
+    case 'image':
+      return `<figure class="pb pb-image${b.inset ? ' pb-image--inset' : ''}"${style(p, b.bg)}>${img(b.image)}${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
+    case 'images':
+      return `<figure class="pb"${style(p, b.bg)}><div class="pb-images pb-images--${b.layout}">${b.images.map((m) => img(m)).join('')}</div>${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
+    case 'shapes': {
+      const label = b.label ? `<p class="pb-kicker">${esc(b.label)}</p>` : '';
+      return `<div class="pb pb-shapes${b.layout === 'collage' ? ' pb-shapes--collage' : ''}${b.rings ? ' pb-rings' : ''}"${style(p, b.bg, b.color)}>${label}${b.images.map((m, i) => img(m, `pb-shape--${b.shapes[i % b.shapes.length]}`, b.positions?.[i])).join('')}</div>`;
+    }
+    case 'feature': {
+      const grad = b.titleGradient ? ` class="pb-grad" style="--g:linear-gradient(90deg, ${b.titleGradient.map(esc).join(', ')})"` : b.titleColor ? ` style="color:${esc(color(p, b.titleColor))}"` : '';
+      return `<figure class="pb pb-feature${b.layout === 'split' ? ' pb-feature--split' : ''}"${style(p, b.bg, b.color)}>${img(b.image, 'pb-feature__img')}<figcaption>${b.kicker ? `<p class="pb-kicker">${esc(b.kicker)}</p>` : ''}<h3${grad}>${esc(b.title)}</h3>${b.body.map((t) => `<p>${esc(t)}</p>`).join('')}</figcaption></figure>`;
+    }
+    case 'band':
+      return `<p class="pb pb-band" style="--g:linear-gradient(90deg, ${b.gradient.map(esc).join(', ')});${b.color ? `color:${esc(color(p, b.color))}` : ''}">${esc(b.text)}</p>`;
+    case 'text':
+      return `<div class="pb pb-text${b.align === 'center' ? ' pb-text--center' : ''}"${style(p, b.bg, b.color)}>${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${b.body.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
+    case 'highlight':
+      return `<p class="pb pb-highlight"${style(p, b.bg, b.color)}>${esc(b.text)}</p>`;
+    case 'pages':
+      return `<div class="pb pb-pages">${b.title ? `<p class="pb-pages__title">${esc(b.title)}</p>` : ''}${b.pages.map((m) => img(m)).join('')}${b.download ? `<div class="pb-pages__dl"><a href="${esc(b.download.href)}" download>${esc(b.download.label)}</a></div>` : ''}</div>`;
+    case 'video':
+      if (b.embed) {
+        // o player externo só carrega quando a pessoa clica (nada do YouTube/Instagram é baixado antes disso)
+        const inner = b.poster
+          ? `<img src="${esc(b.poster)}" alt="" loading="eager" fetchpriority="high" decoding="async"><span class="pb-video__icon" aria-hidden="true"></span>`
+          : `<span class="pb-video__icon" aria-hidden="true"></span><span class="pb-video__hint">Toque para carregar o vídeo</span>`;
+        const frame = `<button type="button" class="pb-video__play${b.poster ? '' : ' pb-video__play--plain'}" data-embed="${esc(b.embed)}" data-title="${esc(b.title)}" aria-label="Reproduzir vídeo: ${esc(b.title)}">${inner}</button>`;
+        const watch = b.watch ? `<a class="pb-video__watch" href="${esc(b.watch)}" target="_blank" rel="noopener noreferrer">${esc(b.watchLabel ?? 'Assistir no YouTube ↗')}</a>` : '';
+        const tall = (b.height ?? 9) > (b.width ?? 16);
+        return `<div class="pb pb-video${tall ? ' pb-video--tall' : ''}"${style(p, b.bg)}><div class="pb-video__frame" style="--ar:${b.width ?? 16} / ${b.height ?? 9}">${frame}</div>${watch}</div>`;
+      }
+      return `<div class="pb pb-video"><video controls playsinline preload="none"${b.poster ? ` poster="${esc(b.poster)}"` : ''} src="${esc(b.src ?? '')}" aria-label="${esc(b.title)}"></video></div>`;
+    case 'quote': {
+      const card = b.card ? `;--q-card:${esc(color(p, b.card))}` : '';
+      const acc = b.accent ? `;--q-acc:${esc(color(p, b.accent))}` : '';
+      const st = style(p, b.bg, b.color).replace(/"$/, `${card}${acc}"`) || ` style="${(card + acc).slice(1)}"`;
+      return `<figure class="pb pb-quote"${st}><div class="pb-quote__card"><blockquote><p>“${esc(b.text)}”</p></blockquote>`
+        + `<figcaption><span class="pb-quote__avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg></span>`
+        + `<span><strong>${esc(b.author)}</strong>${b.role ? `<span>${esc(b.role)}</span>` : ''}</span></figcaption></div></figure>`;
+    }
+    case 'stats':
+      return `<div class="pb pb-stats"${style(p, b.bg, b.color)}><div class="pb-stats__grid">${b.items.map((s) => `<p style="margin:0"><span class="pb-stats__v">${esc(s.value)}</span><span class="pb-stats__l">${esc(s.label)}</span></p>`).join('')}</div>${b.note ? `<p class="pb-stats__note">${esc(b.note)}</p>` : ''}</div>`;
+    case 'link':
+      return `<div class="pb pb-link"${style(p, b.bg)}>${linkButton(b.href, b.label, b.light)}</div>`;
+  }
+}
+
+function render(p: Item) {
+  imgCount = 0;
+  dialog!.classList.remove('pm--info');
+  dialog!.querySelector<HTMLElement>('[data-pm-meta]')!.hidden = false;
+  const q = (s: string) => dialog!.querySelector<HTMLElement>(s)!;
+  const time = q('[data-pm-date]');
+  time.textContent = p.dateLabel;
+  time.setAttribute('datetime', p.date);
+  q('[data-pm-title]').textContent = p.title;
+  q('[data-pm-desc]').innerHTML = p.description.map((t) => `<p>${esc(t)}</p>`).join('');
+  const meta: string[] = [`<div><dt>Categoria</dt><dd>${esc(p.category)}</dd></div>`];
+  if (p.tools?.length) meta.push(`<div><dt>${p.tools.length > 1 ? 'Ferramentas' : 'Ferramenta'}</dt><dd>${esc(p.tools.join(', ').replace(/, ([^,]*)$/, ' e $1'))}</dd></div>`);
+  q('[data-pm-meta]').innerHTML = meta.join('');
+  // botões do projeto (case, feedback...): logo abaixo da descrição
+  const links = q('[data-pm-links]');
+  links.innerHTML = (p.links ?? []).map((l) => linkButton(l.href, l.label)).join('');
+  links.hidden = !p.links?.length;
+
+  const content = q('[data-pm-content]');
+  const pal = p.palette ?? {};
+  content.setAttribute('style', Object.entries(pal).map(([k, v]) => `--p-${k}:${esc(String(v))}`).join(';'));
+  const blocks: ContentBlock[] = p.contentBlocks ?? (p.gallery ?? []).map((image) => ({ type: 'image', image }) as ContentBlock);
+  let html = blocks.map((b) => block(p, b)).join('');
+  html += (p.documents ?? []).map((d) => `<div class="pb pb-pages__dl"><a href="${esc(d.href)}" download>${esc(d.label)}</a></div>`).join('');
+  // Só na prévia de aprovação (projetos ainda sem material): aviso neutro em vez de imagens inventadas
+  if (!p.cover && !p.gallery?.length && !blocks.some((b) => b.type !== 'stats' && b.type !== 'link') && !p.links?.length) {
+    html += '<p class="pb-pending">Prévia: as imagens deste projeto entram aqui quando os materiais forem enviados.</p>';
+  }
+  content.innerHTML = html;
+  q('[data-pm-scroll]').scrollTop = 0;
+}
+
+function lockPage(on: boolean) {
+  const root = document.documentElement;
+  if (on) {
+    root.dataset.scrollY = String(window.scrollY);
+    root.style.overflow = 'hidden'; // a barra de rolagem mantém o espaço (scrollbar-gutter), nada se mexe
+  } else {
+    root.style.overflow = '';
+    const y = Number(root.dataset.scrollY ?? window.scrollY);
+    if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+  }
+}
+
+export function openProject(id: string, from?: HTMLElement) {
+  const p = projects.find((x) => x.id === id);
+  if (!dialog || !p) return;
+  render(p);
+  show(from);
+}
+
+/** Política de Privacidade / Acessibilidade: mesmo modal (mesmo fechamento, foco e bloqueio da página), só com texto. */
+export function openInfo(id: string, from?: HTMLElement) {
+  const page = infoPages.find((x) => x.id === id);
+  if (!dialog || !page) return;
+  const q = (s: string) => dialog!.querySelector<HTMLElement>(s)!;
+  dialog.classList.add('pm--info');
+  const time = q('[data-pm-date]');
+  time.textContent = page.updated;
+  time.removeAttribute('datetime');
+  q('[data-pm-title]').textContent = page.title;
+  q('[data-pm-desc]').innerHTML = page.sections.map((sec) =>
+    (sec.title ? `<h3>${esc(sec.title)}</h3>` : '')
+    + (sec.paragraphs ?? []).map((t) => `<p>${esc(t)}</p>`).join('')
+    + (sec.list ? `<ul>${sec.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '')).join('');
+  const meta = q('[data-pm-meta]');
+  meta.innerHTML = '';
+  meta.hidden = true;
+  const links = q('[data-pm-links]');
+  links.innerHTML = linkButton(contact.mailto, 'Entre em contato', false, false);
+  links.hidden = false;
+  const content = q('[data-pm-content]');
+  content.removeAttribute('style');
+  content.innerHTML = '';
+  q('[data-pm-scroll]').scrollTop = 0;
+  show(from);
+}
+
+function show(from?: HTMLElement) {
+  if (!dialog) return;
+  window.clearTimeout(closing);
+  // reaberto durante a animação de fechamento: cancela o fechamento por completo
+  // (sem isto o modal ficava preso, sem fechar pelo X nem pelo ESC)
+  dialog.classList.remove('is-closing');
+  opener = from ?? null;
+  if (!dialog.open) {
+    lockPage(true);
+    dialog.showModal();
+  }
+  dialog.querySelector<HTMLElement>('[data-pm-close]')?.focus({ preventScroll: true });
+  requestAnimationFrame(() => requestAnimationFrame(() => dialog!.classList.add('is-open')));
+}
+
+export function closeProject() {
+  if (!dialog?.open || dialog.classList.contains('is-closing')) return;
+  dialog.classList.remove('is-open');
+  dialog.classList.add('is-closing');
+  const reduce = !document.documentElement.classList.contains('motion-on');
+  closing = window.setTimeout(() => {
+    dialog!.classList.remove('is-closing');
+    dialog!.close();
+    // para qualquer vídeo que esteja tocando
+    dialog!.querySelectorAll('.pb-video iframe, .pb-video video').forEach((v) => v.remove());
+    lockPage(false);
+    opener?.focus({ preventScroll: true });
+    opener = null;
+  }, reduce ? 0 : DURATION);
+}
+
+export function initProjectModal() {
+  dialog = document.querySelector<HTMLDialogElement>('[data-pm]');
+  const data = document.getElementById('project-data');
+  if (!dialog || !data) return;
+  try { projects = JSON.parse(data.textContent || '[]'); } catch { projects = []; }
+
+  document.querySelectorAll<HTMLElement>('[data-project]').forEach((card) => {
+    card.addEventListener('click', () => openProject(card.dataset.project!, card));
+    const pre = () => warm(projects.find((x) => x.id === card.dataset.project));
+    card.addEventListener('pointerenter', pre, { passive: true });
+    card.addEventListener('touchstart', pre, { passive: true });
+    card.addEventListener('focus', pre);
+  });
+  dialog.querySelector('[data-pm-close]')?.addEventListener('click', closeProject);
+  // ESC: fecha com a mesma animação
+  dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeProject(); });
+  // clique no fundo escuro (fora da caixa)
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) closeProject(); });
+  // vídeo externo: troca a capa pelo player só depois do clique
+  dialog.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.pb-video__play');
+    if (!btn) return;
+    const f = document.createElement('iframe');
+    f.src = btn.dataset.embed + (btn.dataset.embed!.includes('?') ? '&' : '?') + 'autoplay=1';
+    f.title = btn.dataset.title || '';
+    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    btn.replaceWith(f);
+    f.focus();
+  });
+}

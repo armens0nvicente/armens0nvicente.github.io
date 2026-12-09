@@ -1,0 +1,201 @@
+---
+/**
+ * Rodapé (briefing de 09/12): chamada para contato, logomarca + assinatura, navegação, contatos,
+ * barra inferior com direitos, Privacidade/Acessibilidade (modais), "Reduzir animações" e voltar ao topo.
+ * Surgimento: usa o mesmo sistema de animações do site (data-m, acompanhando a rolagem e reversível).
+ * Os pontos de ativação usam clamp(): no fim da página tudo chega ao estado final, mesmo sem espaço para rolar.
+ */
+import { contact } from '../../config/contact';
+import ContactModal from './ContactModal.astro';
+
+interface Props { page?: 'home' | 'curriculo'; }
+const { page = 'home' } = Astro.props;
+const home = page === 'home';
+
+const year = new Date().getFullYear();
+const m = (preset: string, extra: Record<string, string> = {}) => ({
+  'data-m': preset, 'data-m-start': 'clamp(top 99%)', 'data-m-end': 'clamp(top 80%)', ...extra,
+});
+const group = (stagger = '0.12') => ({
+  'data-m-group': '', 'data-m-stagger': stagger, 'data-m-start': 'clamp(top 99%)', 'data-m-end': 'clamp(top 78%)',
+});
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<footer class="foot" data-dark>
+  <div class="foot__wrap">
+    <section id="contato" class="foot__cta" aria-labelledby="foot-cta-title">
+      <h2 id="foot-cta-title" class="foot__title" {...m('fade-up')}>Vamos criar algo juntos?</h2>
+      <p class="foot__sub" {...m('fade-up', { 'data-m-start': 'clamp(top 99%)', 'data-m-end': 'clamp(top 82%)' })}>Novos projetos, oportunidades e boas conexões.</p>
+      <div {...m('fade-up', { 'data-m-end': 'clamp(top 84%)' })}>
+        <a class="foot__btn" href={contact.mailto}>
+          <span>Entre em contato</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
+          <span class="visually-hidden"> (abre as opções de contato)</span>
+        </a>
+      </div>
+    </section>
+
+    <hr class="foot__rule" {...m('line-expand')} />
+
+    <div class="foot__grid">
+      <div class="foot__id">
+        <img class="foot__logo" src="/assets/brand/vicente-logomarca-branca.webp" alt="Vicente Designer — logomarca de Armenson Vicente"
+          width="1412" height="471" loading="lazy" decoding="async" {...m('slide-right')} />
+        <p class="foot__sign" {...m('fade-up')}>Design com identidade, impacto e propósito.</p>
+      </div>
+
+      <nav class="foot__col" aria-labelledby="foot-nav-title" {...group()}>
+        <h2 id="foot-nav-title" class="foot__h" data-m="fade-up">Navegação</h2>
+        <ul class="foot__list" data-m="fade-up">
+          {home
+            ? <li><a class="foot__link" href="#conteudo" data-to-top><span>Início</span></a></li>
+            : <li><a class="foot__link" href="/" data-xpage><span>Início</span></a></li>}
+          <li><a class="foot__link" href={home ? '#sobre' : '/#sobre'} data-xpage={home ? undefined : ''}><span>Sobre mim</span></a></li>
+          <li><a class="foot__link" href={home ? '#projetos' : '/#projetos'} data-xpage={home ? undefined : ''}><span>Projetos</span></a></li>
+          <li><a class="foot__link" href="/curriculo/" data-xpage={home ? '' : undefined} aria-current={home ? undefined : 'page'}><span>Currículo</span></a></li>
+          <li><a class="foot__link" href="#contato"><span>Contato</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="foot__col" {...group()}>
+        <h2 class="foot__h" data-m="fade-up">Conecte-se</h2>
+        <ul class="foot__list foot__list--icons" data-m="fade-up">
+          <li><a class="foot__link" href={contact.linkedin} {...ext}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+            <span>LinkedIn</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          <li><a class="foot__link" href={contact.behance} {...ext}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 6h5.25a2.75 2.75 0 0 1 0 5.5H2.5zM2.5 11.5h6a3.25 3.25 0 0 1 0 6.5h-6z" /><path d="M14 14.25h7.25a3.6 3.6 0 1 0-1.05 2.55" /><path d="M15.25 7.5h4.5" /></svg>
+            <span>Behance</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          <li><a class="foot__link" href={contact.mailto}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+            <span>E-mail</span></a></li>
+          <li class="foot__place">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
+            <span>{contact.location}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="foot__rule foot__rule--bottom" {...m('line-expand', { 'data-m-start': 'clamp(top 100%)', 'data-m-end': 'clamp(top 90%)' })} />
+
+    <div class="foot__bar" {...m('fade-in', { 'data-m-start': 'clamp(top 100%)', 'data-m-end': 'clamp(top 92%)' })}>
+      <p class="foot__copy">© <span data-year>{year}</span> Armenson Vicente. Todos os direitos reservados.</p>
+      <div class="foot__legal">
+        <button type="button" class="foot__link foot__link--sm" data-info="privacidade"><span>Política de Privacidade</span></button>
+        <button type="button" class="foot__link foot__link--sm" data-info="acessibilidade"><span>Acessibilidade</span></button>
+        <button type="button" class="foot__link foot__link--sm" data-motion-toggle aria-pressed="false">Reduzir animações</button>
+        <a class="foot__top" href="#conteudo" data-to-top aria-label="Voltar ao topo da página">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+<ContactModal />
+
+<style>
+  .foot { background: #171717; color: #fff; overflow: hidden; }
+  .foot__wrap {
+    width: var(--content-w);
+    margin-left: calc((100% - min(100%, 1920px)) / 2 + var(--edge));
+    padding: clamp(72px, calc(104 * var(--u)), 140px) 0 26px;
+  }
+
+  /* ---------- Chamada para contato ---------- */
+  .foot__cta { text-align: center; scroll-margin-top: 80px; }
+  .foot__title {
+    margin: 0; font-weight: var(--fw-bold); font-size: clamp(34px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.01em;
+  }
+  .foot__sub { margin: 16px 0 0; color: #bdbdbd; font-weight: var(--fw-light); font-size: clamp(16px, 1.35vw, 20px); line-height: 1.45; }
+  .foot__btn {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 32px;
+    height: 52px; padding: 0 26px; border: 1px solid rgb(255 255 255 / 0.85); border-radius: var(--radius-pill);
+    background: transparent; color: #fff; text-decoration: none;
+    font-family: var(--font-sans); font-weight: var(--fw-bold); font-size: 15px; line-height: 1;
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .foot__btn svg {
+    width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .foot__btn:hover, .foot__btn:focus-visible { background: #fff; color: #171717; border-color: #fff; }
+  .foot__btn:hover svg, .foot__btn:focus-visible svg { transform: translate(3px, -3px); }
+  .foot__btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+  /* ---------- Linhas ---------- */
+  .foot__rule { margin: clamp(64px, calc(80 * var(--u)), 104px) 0 clamp(44px, calc(56 * var(--u)), 72px); border: 0; border-top: 1px solid rgb(255 255 255 / 0.16); }
+  .foot__rule--bottom { margin: clamp(48px, calc(64 * var(--u)), 80px) 0 22px; }
+
+  /* ---------- Três colunas ---------- */
+  .foot__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .foot__logo { display: block; width: clamp(240px, calc(300 * var(--u)), 360px); height: auto; }
+  .foot__sign { margin: 18px 0 0; color: #bdbdbd; font-size: 14px; line-height: 1.5; max-width: 30ch; }
+  .foot__h {
+    margin: 0 0 18px; color: #9a9a9a; font-weight: var(--fw-medium); font-size: 12px;
+    letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.2;
+  }
+  .foot__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .foot__list li { display: flex; }
+  .foot__link {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 0;
+    border: 0; background: none; color: #e6e6e6; text-decoration: none; cursor: pointer;
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.3; text-align: left;
+    transition: color 260ms ease; -webkit-tap-highlight-color: transparent;
+  }
+  /* sublinhado que cresce da esquerda (só o texto) */
+  .foot__link > span:not(.visually-hidden) {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+    padding-bottom: 2px; transition: background-size 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .foot__link:hover, .foot__link:focus-visible { color: #fff; }
+  .foot__link:hover > span, .foot__link:focus-visible > span, .foot__link[aria-current] > span { background-size: 100% 1px; }
+  .foot__link[aria-current] { color: #fff; }
+  .foot__link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 2px; }
+  .foot__link svg, .foot__place svg {
+    flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6;
+    stroke-linecap: round; stroke-linejoin: round; color: #9a9a9a; transition: color 260ms ease;
+  }
+  .foot__link:hover svg, .foot__link:focus-visible svg { color: #fff; }
+  .foot__place { display: flex; align-items: center; gap: 10px; min-height: 36px; color: #bdbdbd; font-size: 16px; line-height: 1.3; }
+
+  /* ---------- Barra inferior ---------- */
+  .foot__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
+  .foot__copy { margin: 0; color: #9a9a9a; font-size: 13px; line-height: 1.4; }
+  .foot__legal { display: flex; align-items: center; gap: 8px 24px; flex-wrap: wrap; }
+  .foot__link--sm { font-size: 13px; color: #bdbdbd; min-height: 40px; }
+  .foot__top {
+    flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-left: 4px;
+    border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; color: #fff;
+    transition: border-color 260ms ease, background-color 260ms ease;
+  }
+  .foot__top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .foot__top:hover, .foot__top:focus-visible { border-color: #fff; background: rgb(255 255 255 / 0.08); }
+  .foot__top:hover svg, .foot__top:focus-visible svg { transform: translateY(-3px); }
+  .foot__top:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1023px) {
+    .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; }
+    .foot__id { grid-column: 1 / -1; }
+  }
+  /* ---------- Celular: composição própria ---------- */
+  @media (max-width: 767px) {
+    .foot__wrap { width: auto; margin-inline: 16px; padding-top: 72px; padding-bottom: 20px; }
+    .foot__btn { height: 50px; }
+    .foot__rule { margin: 56px 0 40px; }
+    .foot__id { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 8px; }
+    .foot__logo { width: 250px; }
+    .foot__sign { margin-top: 14px; }
+    .foot__grid { gap: 36px 20px; }
+    .foot__link, .foot__place { font-size: 15px; min-height: 44px; }
+    .foot__place { align-items: flex-start; padding-top: 12px; }
+    .foot__rule--bottom { margin: 40px 0 16px; }
+    .foot__bar { flex-direction: column-reverse; align-items: center; gap: 14px; }
+    .foot__legal { justify-content: center; gap: 0 20px; }
+    .foot__top { order: 10; margin: 10px calc(50% - 22px) 0; }
+    .foot__copy { text-align: center; }
+    .foot__link--sm { min-height: 44px; }
+  }
+  @media (max-width: 380px) { .foot__grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,98 @@
+---
+/**
+ * Recomendações — conversão do componente "InfiniteMovingCards" (React + Framer Motion + Tailwind)
+ * para HTML/CSS + um script leve (scripts/testimonials.ts), sem novas dependências.
+ * Mesmo comportamento: faixa infinita para a esquerda (44 px/s), pausa com o mouse em cima,
+ * bordas esmaecidas. A cópia da lista (para o loop sem emenda) fica escondida dos leitores de tela.
+ */
+import { testimonials } from '../../data/testimonials';
+const sets = [0, 1];
+---
+<section id="recomendacoes" class="tst" aria-labelledby="tst-title">
+  <div class="tst__wrap">
+    <div class="tst__eyebrow">
+      <p>Recomendações</p>
+      <img src="/assets/illustrations/star.png" alt="" width="96" height="107" aria-hidden="true" loading="lazy" />
+    </div>
+    <h2 id="tst-title" class="tst__title">Quem já trabalhou comigo.</h2>
+    <hr class="tst__rule" />
+  </div>
+
+  <div class="tst__viewport" data-marquee>
+    <div class="tst__track" data-marquee-track>
+      {sets.map((s) => testimonials.map((t) => (
+        <figure class="tcard" aria-hidden={s === 1 ? 'true' : undefined}>
+          <span class="tcard__mark" aria-hidden="true">“</span>
+          <blockquote class="tcard__quote"><p>{t.quote}</p></blockquote>
+          <figcaption class="tcard__who">
+            <img src={t.photo} alt="" width="96" height="96" loading="lazy" decoding="async" />
+            <span class="tcard__id"><span class="tcard__name">{t.name}</span><span class="tcard__role">{t.role}</span></span>
+          </figcaption>
+        </figure>
+      )))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tst { padding: clamp(4px, calc(8 * var(--u)), 12px) 0 clamp(64px, calc(88 * var(--u)), 120px); overflow: hidden; }
+  .tst__wrap {
+    width: var(--content-w);
+    margin-left: calc((100% - min(100%, 1920px)) / 2 + var(--edge));
+  }
+  .tst__eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .tst__eyebrow p {
+    margin: 0; font-weight: var(--fw-medium); font-size: clamp(11px, 0.9vw, 13px);
+    letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2;
+  }
+  .tst__eyebrow img { width: clamp(14px, 1.2vw, 18px); height: auto; }
+  .tst__title {
+    margin: 24px 0 0; font-weight: var(--fw-bold);
+    font-size: clamp(32px, 3.9vw, 56px); line-height: 1.05; letter-spacing: -0.005em;
+  }
+  .tst__rule { margin: 24px 0 0; border: 0; border-top: 1px solid var(--color-ink); }
+
+  /* faixa: ocupa as mesmas linhas laterais; as pontas somem num degradê (máscara, sem cor sólida por cima da textura) */
+  .tst__viewport {
+    width: var(--content-w);
+    margin: 36px 0 0 calc((100% - min(100%, 1920px)) / 2 + var(--edge));
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+  }
+  .tst__track { display: flex; gap: 16px; width: max-content; padding: 4px 0; will-change: transform; }
+
+  .tcard {
+    position: relative; flex: none; width: min(340px, calc(100vw - 64px)); margin: 0;
+    display: flex; flex-direction: column; gap: 18px;
+    padding: 26px 24px 22px; border: 1px solid rgb(23 23 23 / 0.18); border-radius: 18px;
+    background: rgb(255 255 255 / 0.55);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease;
+  }
+  .tcard:hover { transform: translateY(-2px); border-color: rgb(23 23 23 / 0.4); }
+  .tcard__mark {
+    position: absolute; top: 10px; right: 20px;
+    font-family: var(--font-serif); font-size: 64px; line-height: 1; color: rgb(23 23 23 / 0.16);
+  }
+  .tcard__quote { margin: 0; flex: 1; }
+  .tcard__quote p { margin: 0; font-size: 15px; line-height: 1.6; }
+  .tcard__who { display: flex; align-items: center; gap: 12px; font-weight: var(--fw-bold); font-size: 15px; }
+  .tcard__id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tcard__name { line-height: 1.2; }
+  .tcard__role { font-weight: var(--fw-regular); font-size: 12.5px; line-height: 1.3; color: #5c5c5c; }
+  .tcard__who img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid rgb(23 23 23 / 0.15); }
+
+  /* animações desligadas no site: a faixa vira uma linha que se rola com o dedo/trackpad, sem as cópias */
+  :global(html:not(.motion-on)) .tst__viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  :global(html:not(.motion-on)) .tcard[aria-hidden='true'] { display: none; }
+
+  @media (max-width: 767px) {
+    .tst__wrap, .tst__viewport { width: auto; margin-inline: 16px; }
+    .tst__viewport {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+    }
+    .tcard { width: min(300px, calc(100vw - 72px)); padding: 22px 20px 20px; }
+    .tcard__quote p { font-size: 14.5px; }
+  }
+</style>

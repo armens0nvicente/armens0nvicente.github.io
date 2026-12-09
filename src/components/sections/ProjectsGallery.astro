@@ -1,0 +1,169 @@
+---
+// Galeria de projetos. Dados em src/data/projects.ts; o modal de cada projeto em ProjectModal.astro.
+import { existsSync } from 'node:fs';
+import { filters, visibleProjects, previewDemo } from '../../data/projects';
+// Versão leve da capa (640 px, "-640.webp" ao lado do arquivo): o card mostra no máximo ~620 px,
+// então o navegador baixa e decodifica bem menos durante a rolagem. Sem ela, usa só a capa original.
+const small = (src: string) => {
+  const s = src.replace(/\.\w+$/, '-640.webp');
+  return existsSync(`public${s}`) ? s : null;
+};
+const SIZES = '(max-width: 639px) calc(100vw - 32px), (max-width: 999px) 46vw, 30vw';
+import ProjectModal from './ProjectModal.astro';
+const items = visibleProjects();
+const usedFilters = filters.filter((f) => items.some((p) => p.filters.includes(f.id)));
+---
+<section id="projetos" class="gallery" aria-labelledby="gallery-title">
+  <div class="gallery__wrap">
+    <div class="gallery__eyebrow">
+      <p>Meu universo criativo</p>
+      <img src="/assets/illustrations/star.png" alt="" width="96" height="107" aria-hidden="true" loading="lazy" />
+    </div>
+    <h2 id="gallery-title" class="gallery__title">Ideias que ganharam vida.</h2>
+
+    {usedFilters.length > 1 && (
+      <div class="gallery__filters" role="group" aria-label="Filtrar projetos por categoria" data-filters>
+        <button type="button" class="gallery__filter" aria-pressed="true" data-filter="todos">Todos</button>
+        {usedFilters.map((f) => (
+          <button type="button" class="gallery__filter" aria-pressed="false" data-filter={f.id}>{f.label}</button>
+        ))}
+      </div>
+    )}
+
+    <hr class="gallery__rule" />
+
+    <p class="visually-hidden" aria-live="polite" data-gallery-status></p>
+    {items.length > 0 && (
+      <ul class="gallery__grid" data-gallery>
+        {items.map((p) => (
+          <li class="work" data-categories={p.filters.join(' ')}>
+            <button type="button" class="work__link" data-project={p.id} aria-haspopup="dialog" aria-controls="project-modal">
+              <span class="work__media">
+                {p.cover
+                  ? <img src={p.cover.src} srcset={small(p.cover.src) ? `${small(p.cover.src)} 640w, ${p.cover.src} ${p.cover.width}w` : undefined}
+                      sizes={small(p.cover.src) ? SIZES : undefined}
+                      alt={p.cover.alt} width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async"
+                      style={p.coverPosition ? `object-position: ${p.coverPosition}` : undefined} />
+                  : previewDemo && <span class="work__pending" aria-hidden="true"><span>Capa pendente</span><small>só na prévia</small></span>}
+              </span>
+              <span class="work__info">
+                <span class="work__text">
+                  <span class="work__title">{p.title}</span>
+                  <span class="work__cat">{p.category}</span>
+                </span>
+                <svg class="work__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg>
+              </span>
+              <span class="visually-hidden">Abrir projeto</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    )}
+    <p class="gallery__empty" data-gallery-empty hidden>Ainda não há projetos publicados nesta categoria.</p>
+
+    <hr class="gallery__rule gallery__rule--end" />
+    <div class="gallery__end" aria-hidden="true">
+      {[0, 1, 2].map(() => <img src="/assets/illustrations/star.png" alt="" width="96" height="107" loading="lazy" />)}
+    </div>
+  </div>
+  <ProjectModal />
+</section>
+
+<style>
+  .gallery { padding: clamp(40px, calc(48 * var(--u)), 72px) 0 clamp(28px, calc(36 * var(--u)), 48px); }
+  /* mesmas linhas laterais da moldura do header */
+  .gallery__wrap {
+    width: var(--content-w);
+    margin-left: calc((100% - min(100%, 1920px)) / 2 + var(--edge));
+  }
+  .gallery__eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .gallery__eyebrow p {
+    margin: 0; font-weight: var(--fw-medium); font-size: clamp(11px, 0.9vw, 13px);
+    letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2;
+  }
+  .gallery__eyebrow img { width: clamp(14px, 1.2vw, 18px); height: auto; }
+  .gallery__title {
+    margin: 24px 0 0; font-weight: var(--fw-bold);
+    font-size: clamp(32px, 3.9vw, 56px); line-height: 1.05; letter-spacing: -0.005em;
+  }
+
+  .gallery__filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .gallery__filter {
+    height: 36px; padding: 0 16px; border: 1px solid var(--color-ink); border-radius: var(--radius-pill);
+    background: transparent; color: var(--color-ink);
+    font: var(--fw-medium) 13.5px/1 var(--font-sans); cursor: pointer;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+  .gallery__filter:hover { background: rgb(23 23 23 / 0.07); }
+  .gallery__filter[aria-pressed='true'] { background: var(--color-ink); color: var(--color-white); }
+  .gallery__filter:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+
+  .gallery__rule { margin: 24px 0 0; border: 0; border-top: 1px solid var(--color-ink); }
+
+  .gallery__grid {
+    list-style: none; margin: 32px 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(16px, 1.8vw, 28px); row-gap: clamp(28px, 2.8vw, 40px);
+  }
+  .work { transition: opacity 260ms ease, transform 260ms ease; }
+  .work.is-hiding { opacity: 0; transform: translateY(6px); }
+  .work.is-entering { opacity: 0; transform: translateY(6px); }
+  .work[hidden] { display: none; }
+
+  .work__link {
+    display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left;
+    color: inherit; font: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .work__link:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 6px; border-radius: 0; }
+  .work__media { position: relative; display: block; aspect-ratio: 15 / 11; overflow: hidden; background: #e4e4e4; }
+  /* véu escuro bem leve no hover, para indicar que a capa abre o projeto */
+  .work__media::after {
+    content: ''; position: absolute; inset: 0; background: rgb(23 23 23 / 0.08); opacity: 0;
+    transition: opacity 320ms ease; pointer-events: none;
+  }
+  .work__link:hover .work__media::after, .work__link:focus-visible .work__media::after { opacity: 1; }
+  /* só na prévia de aprovação: quadro neutro no lugar da capa que ainda não chegou */
+  .work__pending {
+    position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; text-align: center;
+    border: 1px dashed rgb(23 23 23 / 0.35); color: #6b6b6b;
+    font: var(--fw-medium) 13px/1.2 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .work__pending small { font-size: 11px; letter-spacing: 0.04em; text-transform: none; }
+  .work__media img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work__info { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; }
+  .work__text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .work__title { font-weight: var(--fw-bold); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.2; }
+  .work__cat { font-weight: var(--fw-medium); font-size: clamp(13px, 1vw, 14px); line-height: 1.3; color: var(--color-muted); }
+  .work__arrow {
+    flex: none; width: 22px; height: 22px; fill: none; stroke: var(--color-ink);
+    stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work__link:hover .work__media img, .work__link:focus-visible .work__media img { transform: scale(1.03); }
+  .work__link:hover .work__arrow, .work__link:focus-visible .work__arrow { transform: translate(3px, -3px); }
+
+  .gallery__empty { margin: 32px 0 0; font-weight: var(--fw-medium); font-size: 15px; color: var(--color-muted); }
+
+  .gallery__rule--end { margin-top: clamp(40px, 4vw, 56px); }
+  .gallery__end { display: flex; justify-content: center; gap: 14px; margin-top: 24px; }
+  .gallery__end img { width: 12px; height: auto; }
+  .gallery__end img:nth-child(2) { width: 16px; }
+
+  /* tablet: 2 por linha; celular: 1 */
+  @media (max-width: 999px) {
+    .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .gallery__wrap { width: auto; margin-inline: 16px; }
+  }
+  @media (max-width: 639px) {
+    .gallery__grid { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
+    .gallery__filter { height: 40px; }
+    .work__info { margin-top: 12px; }
+  }
+  :global(html:not(.motion-on)) .work, :global(html:not(.motion-on)) .work__media img,
+  :global(html:not(.motion-on)) .work__arrow, :global(html:not(.motion-on)) .gallery__filter { transition: none; }
+</style>

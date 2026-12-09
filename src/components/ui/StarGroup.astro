@@ -1,0 +1,20 @@
+---
+// Grupo de estrelas: cada estrela é uma peça independente (bouncing em sequência).
+import { starGroups } from '../../data/star-groups';
+interface Props { group: keyof typeof starGroups; class?: string; piece?: string; stagger?: number; [k: string]: unknown; }
+const { group, class: cls, piece = 'bounce', stagger = 0.09, ...rest } = Astro.props;
+const g = starGroups[group];
+const still = piece === 'none'; // piece="none": estrelas paradas (sem animação)
+const attrs = still ? Object.fromEntries(Object.entries(rest).filter(([k]) => !k.startsWith('data-m'))) : rest;
+---
+<span class:list={['star-group', cls]} style={`aspect-ratio: ${g.width} / ${g.height}`} aria-hidden="true" data-m-group={still ? undefined : ''} data-m-stagger={still ? undefined : stagger} {...attrs}>
+  {g.pieces.map((p, i) => (
+    <img src={`/assets/illustrations/${g.src}-${i + 1}.png`} alt="" data-m={still ? undefined : piece}
+      style={`left: ${p.l}%; top: ${p.t}%; width: ${p.w}%`} />
+  ))}
+</span>
+
+<style>
+  :where(.star-group) { display: block; position: relative; height: auto; }
+  .star-group img { position: absolute; height: auto; max-width: none; }
+</style>

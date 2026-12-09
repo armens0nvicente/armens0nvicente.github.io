@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SplashScreen from '../components/sections/SplashScreen.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import ProjectsGallery from '../components/sections/ProjectsGallery.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Footer from '../components/sections/Footer.astro';
+import SiteNav from '../components/sections/SiteNav.astro';
+
+---
+<BaseLayout
+  title="Armenson Vicente — Portfólio"
+  description="Portfólio de Armenson Vicente, designer gráfico e ilustrador."
+  intro
+>
+  <SplashScreen />
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <SiteNav page="home" />
+  <main id="conteudo" tabindex="-1">
+    <Hero />
+    <About />
+    <ProjectsGallery />
+    <Testimonials />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  import { initOpening } from '../scripts/opening';
+  import { initButtons } from '../scripts/buttons';
+  import { initAbout } from '../scripts/about';
+  import { initGallery } from '../scripts/gallery';
+  import { initMotion } from '../scripts/motion';
+  import { initHeroAmbient } from '../scripts/hero-ambient';
+  import { initProjectModal } from '../scripts/project-modal';
+  import { initTestimonials } from '../scripts/testimonials';
+  import { initFooter } from '../scripts/footer';
+  import { initSiteNav } from '../scripts/site-nav';
+  (window as any).__avReady = true;
+  initButtons();
+  initAbout();
+  initGallery();
+  initProjectModal();
+  initTestimonials();
+  initFooter();
+  initSiteNav();
+  initHeroAmbient();
+  initMotion();
+  initOpening();
+</script>
+
+<style>
+  main:focus { outline: none; }
+</style>

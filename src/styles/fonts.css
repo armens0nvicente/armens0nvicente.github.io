@@ -1,0 +1,10 @@
+/* Fontes originais fornecidas, convertidas para WOFF2. Nunca substituir. */
+@font-face { font-family: 'Metropolis'; src: url('/assets/fonts/metropolis-300.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Metropolis'; src: url('/assets/fonts/metropolis-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Metropolis'; src: url('/assets/fonts/metropolis-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Hunters'; src: url('/assets/fonts/hunters-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Vellago'; src: url('/assets/fonts/vellago-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+/* Metropolis Medium: mesma família (Chris Simpson, domínio público), obtida do pacote @fontsource/metropolis 5.3.1 */
+@font-face { font-family: 'Metropolis'; src: url('/assets/fonts/metropolis-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+/* Metropolis ExtraBold: mesma família, pacote @fontsource/metropolis 5.3.1 (teste nas palavras do título) */
+@font-face { font-family: 'Metropolis'; src: url('/assets/fonts/metropolis-800.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }

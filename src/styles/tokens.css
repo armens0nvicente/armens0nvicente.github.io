@@ -1,0 +1,43 @@
+/* Design tokens — fonte única de cores, tipografia, medidas e movimento. */
+:root {
+  /* Cores (validar com o diretor de arte) */
+  --color-ink: #171717;          /* preto principal — obrigatório em todo fundo escuro */
+  --color-paper: #f3f3f3;        /* off-white médio da textura */
+  --color-white: #ffffff;
+  --color-line: #3f3f3f;         /* linha externa da moldura */
+  --color-line-soft: #898989;    /* linha interna da moldura e traços do céu */
+  --color-focus: #171717;
+  --color-muted: #5c5c5c;       /* cinza neutro escuro (categorias) */
+
+  /* Tipografia */
+  --font-sans: 'Metropolis', system-ui, sans-serif;
+  --font-script: 'Hunters', 'Metropolis', cursive;
+  --font-serif: 'Vellago', Georgia, serif;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  /* Unidade de prancheta: 1 px da referência 03 (1306 px de largura) */
+  --u: calc(min(100vw, 1920px) / 1306);
+  /* Linhas laterais do site: todas as seções alinham o conteúdo às bordas da moldura do header
+     (100u da esquerda, 1103u de largura, dentro da área de até 1920 px centralizada). */
+  --edge: calc(100 * var(--u));
+  --content-w: calc(1103 * var(--u));
+  /* Altura da barra de navegação fixa */
+  --nav-h: 72px;
+
+  /* Raios e linhas */
+  --radius-pill: 999px;
+  --frame-line: 1px;
+
+  /* Movimento (espelha src/config/motion.ts) */
+  --ease-standard: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.18, 1);
+  --dur-hover: 500ms;
+
+  /* Breakpoints (referência; usar em media queries) */
+  /* sm 480 · md 768 · lg 1024 · xl 1280 · 2xl 1440 */
+}
+
+@media (max-width: 767px) { :root { --nav-h: 60px; } }
