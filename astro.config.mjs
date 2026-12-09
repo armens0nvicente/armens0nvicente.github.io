@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// Site estático. Definir `site` somente quando o domínio for estabelecido.
+// Site estático publicado no GitHub Pages (endereço na raiz do domínio).
 export default defineConfig({
+  site: 'https://armens0nvicente.github.io',
   build: { inlineStylesheets: 'always' },
 });
