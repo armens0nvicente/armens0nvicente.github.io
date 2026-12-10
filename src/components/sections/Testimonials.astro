@@ -25,7 +25,9 @@ const sets = [0, 1];
           <span class="tcard__mark" aria-hidden="true">“</span>
           <blockquote class="tcard__quote"><p>{t.quote}</p></blockquote>
           <figcaption class="tcard__who">
-            <img src={t.photo} alt="" width="96" height="96" loading="lazy" decoding="async" />
+            {t.photo
+              ? <img src={t.photo} alt="" width="96" height="96" loading="lazy" decoding="async" />
+              : <span class="tcard__avatar" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="9" r="4" /><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" /></svg></span>}
             <span class="tcard__id"><span class="tcard__name">{t.name}</span><span class="tcard__role">{t.role}</span></span>
           </figcaption>
         </figure>
@@ -80,6 +82,9 @@ const sets = [0, 1];
   .tcard__id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .tcard__name { line-height: 1.2; }
   .tcard__role { font-weight: var(--fw-regular); font-size: 12.5px; line-height: 1.3; color: #5c5c5c; }
+  /* Ícone de usuário no lugar da foto (pessoa ainda não autorizou o uso da foto) */
+  .tcard__avatar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(23 23 23 / 0.15); color: rgb(23 23 23 / 0.55); }
+  .tcard__avatar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
   .tcard__who img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid rgb(23 23 23 / 0.15); }
 
   /* animações desligadas no site: a faixa vira uma linha que se rola com o dedo/trackpad, sem as cópias */
