@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// Site estático publicado no GitHub Pages (endereço na raiz do domínio).
+// Site estático publicado no GitHub Pages, com o domínio próprio souvicente.com.br (10/12).
 export default defineConfig({
-  site: 'https://armens0nvicente.github.io',
+  site: 'https://souvicente.com.br',
   build: { inlineStylesheets: 'always' },
 });
