@@ -53,7 +53,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
           <li><a class="foot__link" href={home ? '#sobre' : '/#sobre'} data-xpage={home ? undefined : ''}><span>Sobre mim</span></a></li>
           <li><a class="foot__link" href={home ? '#projetos' : '/#projetos'} data-xpage={home ? undefined : ''}><span>Projetos</span></a></li>
           <li><a class="foot__link" href="/curriculo/" data-xpage={home ? '' : undefined} aria-current={home ? undefined : 'page'}><span>Currículo</span></a></li>
-          <li><a class="foot__link" href="#contato"><span>Contato</span></a></li>
+          {/* No rodapé a pessoa já está na área de contato: o link abre direto as opções de contato (pedido de 10/12) */}
+          <li><a class="foot__link" href={contact.mailto}><span>Contato</span><span class="visually-hidden"> (abre as opções de contato)</span></a></li>
         </ul>
       </nav>
 
