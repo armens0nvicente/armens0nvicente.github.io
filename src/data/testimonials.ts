@@ -17,4 +17,6 @@ export const testimonials: Testimonial[] = [
   { name: 'Barbara', role: 'Head of Design', photo: '' /* /assets/testimonials/barbara.webp */, quote: 'Além do talento técnico evidente como designer, é extremamente criativo, propositivo e sempre traz ideias que elevam o nível do projeto.' },
   { name: 'Henrique', role: 'Analista de Growth e Performance', photo: '' /* /assets/testimonials/henrique.webp */, quote: 'Sempre executou para além das suas funções com maestria se mostrando interessado em aprender e a testar coisas novas.' },
   { name: 'Sara', role: 'Estrategista de Conteúdo', photo: '' /* /assets/testimonials/sara.webp */, quote: 'Sempre pensa estrategicamente, propõe soluções inovadoras e busca o aprimoramento de suas entregas.' },
+  // adicionada em 10/12 (print enviado pelo Armenson); sem foto até a pessoa autorizar
+  { name: 'Vanderson', role: 'Analista de CS', photo: '', quote: 'Sempre atencioso e ágil nas suas entregas. Sabe trabalhar em equipe e tem habilidades e competências que fazem a diferença por onde passa.' },
 ];
