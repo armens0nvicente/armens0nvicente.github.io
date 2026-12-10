@@ -8,6 +8,8 @@ import { heroCopy } from '../../data/hero-copy';
   <div class="hero__frame">
     <div class="hero__inner">
       <div class="hero__content">
+        <!-- Quem é, logo na primeira dobra (pedido do Armenson, 10/12) -->
+        <p class="hero__who" data-m="fade-up" data-m-hero data-m-dist="10" data-m-dur="1.1"><span class="hero__who-n">Armenson Vicente</span><span class="hero__who-s" aria-hidden="true">·</span><span class="hero__who-r">Designer Gráfico &amp; Ilustrador</span></p>
         <h1 id="hero-title" class="hero__title" data-hero-title>
           {/* Leitores de tela leem a frase completa uma única vez; as palavras animadas ficam ocultas para eles */}
           <span class="visually-hidden">{heroCopy.lead} {heroCopy.spoken}</span>
@@ -69,9 +71,15 @@ import { heroCopy } from '../../data/hero-copy';
   .rot__w[data-active] { opacity: 1; }
 
   .hero__content {
-    position: absolute; z-index: 1; left: 0; right: 0; top: calc(46 * var(--u));
+    position: absolute; z-index: 1; left: 0; right: 0; top: calc(34 * var(--u));
     display: flex; flex-direction: column; align-items: center;
   }
+  .hero__who {
+    margin: 0 0 calc(10 * var(--u)); font-weight: var(--fw-medium); font-size: max(12px, calc(13 * var(--u)));
+    letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; color: var(--color-ink); opacity: 0.72;
+  }
+  .hero__who { text-align: center; }
+  .hero__who-s { margin: 0 0.6em; }
   .hero__title { margin: 0; text-align: center; font-weight: normal; line-height: 1; }
   .hero__l1 {
     display: block; margin-top: calc(7 * var(--u)); font-weight: var(--fw-light); font-size: calc(44 * var(--u));
@@ -111,7 +119,10 @@ import { heroCopy } from '../../data/hero-copy';
     }
     .hero__inner { inset: 4px; }
     .hero__waves { top: auto; bottom: -1px; left: -1px; width: calc(100% + 2px); clip-path: polygon(0 19.3%, 8.5% 1.9%, 91.5% 1.9%, 100% 19.3%, 100% 100%, 0 100%); /* remove a linha superior e os cantos de cima da arte, preservando a lua */ }
-    .hero__content { top: 11%; padding-inline: 16px; }
+    .hero__content { top: 8%; padding-inline: 16px; }
+    .hero__who { font-size: 10.5px; letter-spacing: 0.06em; margin-bottom: 8px; line-height: 1.45; }
+    .hero__who-n, .hero__who-r { display: block; }
+    .hero__who-s { display: none; }
     .hero__l1 { font-size: clamp(22px, 8.2vw, 38px); white-space: nowrap; }
     .hero__l2 { font-size: clamp(46px, 16vw, 68px); margin-top: -4px; left: 0; }
     .hero__l2 { font-size: clamp(30px, 10.5vw, 44px); margin-top: 4px; }

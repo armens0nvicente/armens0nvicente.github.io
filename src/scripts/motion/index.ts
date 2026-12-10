@@ -121,6 +121,9 @@ export function heroTimeline() {
   const t = gsap.timeline({ paused: true });
   const navItems = [...document.querySelectorAll<HTMLElement>('.site-nav [data-m-hero]')];
   navItems.forEach((li, i) => t.add(build(li).play(), H.nav.at + i * H.nav.stagger));
+  // linha "Armenson Vicente · Designer Gráfico & Ilustrador": entra junto com "O design deve ter"
+  const who = document.querySelector<HTMLElement>('.hero__who');
+  if (who) t.add(build(who).play(), H.line1.at);
   const l1 = document.querySelector<HTMLElement>('.hero__l1');
   if (l1) t.add(build(l1).play(), H.line1.at);
   const l2 = document.querySelector<HTMLElement>('.hero__l2');
