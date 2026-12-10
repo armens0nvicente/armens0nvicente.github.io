@@ -58,13 +58,12 @@ const shareImg = new URL('/assets/brand/compartilhamento.jpg', Astro.site).href;
         if (!intro || internal) d.classList.add('page-in');
         // Se os scripts não carregarem, nada fica escondido
         setTimeout(function () { if (!window.__avReady) d.classList.add('anim-failsafe', 'intro-done'); }, failsafe);
-        var off = false;
-        try { off = localStorage.getItem(mkey) === 'off'; } catch (e) {}
-        // Animações sempre ligadas (pedido do Armenson), inclusive com "reduzir movimento" do sistema;
-        // só o controle "Reduzir animações" do próprio site as desliga.
-        if (!off) d.classList.add('motion-on');
+        // Animações sempre ligadas (pedido do Armenson), inclusive com "reduzir movimento" do sistema.
+        // O botão "Reduzir animações" foi removido (10/12): apaga a preferência antiga de quem já tinha usado.
+        try { localStorage.removeItem(mkey); } catch (e) {}
+        d.classList.add('motion-on');
         // A abertura roda sempre que a página é aberta (pedido do Armenson): não depende de visita anterior,
-        // de "movimento reduzido" do sistema nem do controle "Reduzir animações". Pode ser pulada pelo botão.
+        // nem de "movimento reduzido" do sistema. Pode ser pulada pelo botão.
         if (intro && !internal) d.classList.add('intro-play');
       })();
     </script>

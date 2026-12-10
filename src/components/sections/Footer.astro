@@ -1,7 +1,7 @@
 ---
 /**
  * Rodapé (briefing de 09/12): chamada para contato, logomarca + assinatura, navegação, contatos,
- * barra inferior com direitos, Privacidade/Acessibilidade (modais), "Reduzir animações" e voltar ao topo.
+ * barra inferior com direitos, Privacidade/Acessibilidade (modais) e voltar ao topo.
  * Surgimento: usa o mesmo sistema de animações do site (data-m, acompanhando a rolagem e reversível).
  * Os pontos de ativação usam clamp(): no fim da página tudo chega ao estado final, mesmo sem espaço para rolar.
  */
@@ -83,7 +83,6 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
       <div class="foot__legal">
         <button type="button" class="foot__link foot__link--sm" data-info="privacidade"><span>Política de Privacidade</span></button>
         <button type="button" class="foot__link foot__link--sm" data-info="acessibilidade"><span>Acessibilidade</span></button>
-        <button type="button" class="foot__link foot__link--sm" data-motion-toggle aria-pressed="false">Reduzir animações</button>
         <a class="foot__top" href="#conteudo" data-to-top aria-label="Voltar ao topo da página">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>
         </a>

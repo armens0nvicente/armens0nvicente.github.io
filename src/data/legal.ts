@@ -15,7 +15,7 @@ export const infoPages: InfoPage[] = [
       { paragraphs: ['Este portfólio existe para apresentar o meu trabalho. Ele não tem cadastro nem formulários e não coleta dados pessoais de quem o visita.'] },
       { title: 'Cookies e armazenamento no navegador', paragraphs: [
         'O site não usa cookies próprios nem ferramentas de análise de tráfego, publicidade ou rastreamento.',
-        'Ele guarda apenas, no próprio navegador do visitante, a preferência do botão "Reduzir animações" e, durante a visita, informações temporárias de navegação, como o filtro de projetos escolhido e se a abertura já foi vista ao trocar de página. Essas informações não saem do dispositivo e podem ser apagadas a qualquer momento nas configurações do navegador.',
+        'Ele guarda apenas, no próprio navegador do visitante e durante a visita, informações temporárias de navegação, como o filtro de projetos escolhido e se a abertura já foi vista ao trocar de página. Essas informações não saem do dispositivo e podem ser apagadas a qualquer momento nas configurações do navegador.',
       ] },
       { title: 'Hospedagem', paragraphs: [
         'O site é hospedado no GitHub Pages. Como acontece em qualquer servidor, o GitHub registra o endereço IP de quem acessa as páginas, por motivos de segurança. Esse registro é feito pelo GitHub, conforme a política de privacidade dele, e eu não tenho acesso a esses dados.',
@@ -41,12 +41,11 @@ export const infoPages: InfoPage[] = [
         'Janelas de projetos e de informações que fecham pelo X, pela tecla Esc ou com um clique fora, devolvendo o foco para onde ele estava.',
         'Textos alternativos nas imagens dos projetos.',
         'Palavras animadas do título também disponíveis em texto para leitores de tela.',
-        'Botão "Reduzir animações", no rodapé, que desliga as animações de rolagem e fica salvo no navegador.',
         'Botão "Pular introdução" durante a abertura.',
         'Faixa de recomendações que pausa com o mouse, com o foco do teclado ou com o toque.',
         'Vídeos de outras plataformas carregados só quando o visitante escolhe assistir.',
       ] },
-      { title: 'Limitações conhecidas', paragraphs: ['Este site ainda não passou por uma avaliação técnica completa de conformidade com as diretrizes WCAG, por isso não declaro conformidade total. Algumas peças dos projetos são imagens que contêm texto; os textos alternativos resumem esse conteúdo. As ondas e as palavras do topo da página seguem em movimento contínuo, mesmo com o botão "Reduzir animações" ativado.'] },
+      { title: 'Limitações conhecidas', paragraphs: ['Este site ainda não passou por uma avaliação técnica completa de conformidade com as diretrizes WCAG, por isso não declaro conformidade total. Algumas peças dos projetos são imagens que contêm texto; os textos alternativos resumem esse conteúdo. As ondas e as palavras do topo da página ficam em movimento contínuo, sem opção de pausa.'] },
       { title: 'Encontrou alguma dificuldade?', paragraphs: ['Se algo atrapalhou a sua navegação, me conte. Sua mensagem me ajuda a melhorar o site.'] },
     ],
   },
