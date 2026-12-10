@@ -111,8 +111,10 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
   .pm__desc { margin-top: 10px; }
   .pm__desc p { margin: 0; font-size: 15.5px; line-height: 1.55; }
   .pm__desc p + p { margin-top: 0.7em; }
-  .pm__meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 16px 0 0; font-size: 13px; line-height: 1.4; }
-  .pm__meta div { display: flex; gap: 6px; }
+  /* Ficha técnica: uma linha por item (Cliente, Minha atuação, Categoria, Ferramentas) */
+  .pm__meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgb(23 23 23 / 0.14); font-size: 13.5px; line-height: 1.45; }
+  .pm__meta[hidden] { display: none; }
+  .pm__meta div { display: contents; }
   .pm__meta dt { font-weight: var(--fw-bold); }
   .pm__meta dd { margin: 0; color: #4a4a4a; }
   .pm__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }

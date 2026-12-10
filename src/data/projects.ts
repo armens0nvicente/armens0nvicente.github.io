@@ -55,6 +55,9 @@ export interface Project {
   filters: FilterId[];
   description: string[];
   tools?: string[];
+  /** Ficha técnica (modal): só dados confirmados pelo Armenson ou já presentes nos textos aprovados. */
+  client?: string;
+  role?: string;
   cover?: Media;
   /** Enquadramento da capa no card 15:11 (object-position), ex.: 'center top'. */
   coverPosition?: string;
@@ -80,6 +83,8 @@ export const projects: Project[] = [
     id: 'birds-of-a-feather',
     title: 'Birds of a Feather',
     date: '2024-11-21',
+    client: 'Projeto autoral',
+    role: 'Ilustração',
     category: 'Ilustração digital / Projeto autoral',
     filters: ['ilustracao'],
     tools: ['Procreate'],
@@ -98,6 +103,8 @@ export const projects: Project[] = [
     id: 'leeches',
     title: 'LEECHES',
     date: '2024-06-15',
+    client: 'Projeto autoral',
+    role: 'Ilustração',
     category: 'Ilustração digital / Projeto autoral',
     filters: ['ilustracao'],
     tools: ['Procreate'],
@@ -116,6 +123,8 @@ export const projects: Project[] = [
     id: 'light-shower',
     title: 'LIGHT SHOWER',
     date: '2023-12-30',
+    client: 'Projeto autoral',
+    role: 'Ilustração',
     category: 'Ilustração digital / Projeto autoral',
     filters: ['ilustracao'],
     tools: ['Procreate'],
@@ -134,6 +143,7 @@ export const projects: Project[] = [
     id: 'o-palestrante-capiva-criativa',
     title: 'O palestrante — Capiva Criativa',
     date: '2023-09-22',
+    role: 'Ilustração',
     category: 'Ilustração digital / Projeto para evento',
     filters: ['ilustracao'],
     tools: ['Procreate'],
@@ -152,6 +162,8 @@ export const projects: Project[] = [
     id: 'tons-de-pitanga',
     title: 'Tons de Pitanga',
     date: '2023-07-15',
+    client: 'Tons de Pitanga',
+    role: 'Ilustrações da identidade visual (direção de arte de Luiz Felipe)',
     category: 'Branding / Identidade visual',
     filters: ['branding'],
     tools: ['Adobe Illustrator', 'Adobe Photoshop'],
@@ -184,6 +196,8 @@ export const projects: Project[] = [
     id: 'rihanna',
     title: 'Rihanna — Ilustração',
     date: '2023-03-23',
+    client: 'Projeto autoral',
+    role: 'Ilustração',
     category: 'Ilustração digital / Projeto autoral',
     filters: ['ilustracao'],
     tools: ['Procreate'],
@@ -202,6 +216,8 @@ export const projects: Project[] = [
     id: 'instituto-cervantes-orgulho-2022',
     title: 'Instituto Cervantes — Campanha Orgulho 2022',
     date: '2022-07-01',
+    client: 'Instituto Cervantes de Recife',
+    role: 'Idealização e desenvolvimento da campanha',
     category: 'Campanha institucional / Design para comunicação digital',
     filters: ['campanhas'],
     description: [
@@ -225,6 +241,8 @@ export const projects: Project[] = [
     id: 'monique-barros',
     title: 'Monique Barros — Psicóloga Clínica',
     date: '2021-09-08',
+    client: 'Monique Barros',
+    role: 'Criação da identidade visual',
     category: 'Branding / Identidade visual',
     filters: ['branding'],
     tools: ['Adobe Illustrator', 'Adobe Photoshop'],
@@ -249,6 +267,8 @@ export const projects: Project[] = [
     id: 'sementes-comunicacao-2021',
     title: 'Apresentação do time — Sementes Comunicação 2021',
     date: '2021-07-27',
+    client: 'Sementes Comunicação',
+    role: 'Ilustração e comunicação visual',
     category: 'Design para comunicação / Apresentação de equipe',
     filters: ['ilustracao'], // pedido do Armenson (09/12): Sementes entra no filtro Ilustração
     tools: ['Adobe Photoshop'],
@@ -268,6 +288,8 @@ export const projects: Project[] = [
     id: 'itau-hand-talk',
     title: 'Itaú e Hand Talk: como a Libras está transformando a acessibilidade digital',
     date: '2026',
+    client: 'Hand Talk e Itaú',
+    role: 'Liderança da campanha',
     category: 'Campanha B2B / Design estratégico / Acessibilidade digital',
     filters: ['campanhas'],
     description: [
@@ -292,6 +314,8 @@ export const projects: Project[] = [
     id: 'mapa-tabaobi-smart-hotel',
     title: 'Mapa — Tabaobi Smart Hotel',
     date: '2024-02',
+    client: 'Tabaobi Smart Hotel',
+    role: 'Ilustração do mapa',
     category: 'Ilustração digital / Mapa ilustrado',
     filters: ['ilustracao'],
     description: [
@@ -308,6 +332,8 @@ export const projects: Project[] = [
     id: 'link-festival-2025',
     title: 'Link Festival 2025',
     date: '2025-08-08',
+    client: 'Hand Talk',
+    role: 'Materiais gráficos e apoio à produção do evento',
     category: 'Design para eventos / Comunicação visual / Acessibilidade digital',
     filters: ['eventos'],
     description: [
@@ -344,6 +370,8 @@ export const projects: Project[] = [
     id: 'link-festival-2026',
     title: 'Link Festival 2026',
     date: '2026-10-30',
+    client: 'Hand Talk',
+    role: 'Melhorias na identidade visual, materiais gráficos e edição de vídeos',
     category: 'Design para eventos / Identidade visual / Acessibilidade digital',
     filters: ['eventos'],
     description: [
@@ -378,11 +406,14 @@ export const projects: Project[] = [
   {
     id: 'setembro-surdo',
     title: 'Setembro Surdo',
-    date: '', // aguardando a data confirmada
+    date: '2026-09', // confirmado pelo Armenson (10/12)
+    client: 'Hand Talk',
+    role: 'Designer gráfico: identidade visual e materiais da campanha',
     category: 'Campanha / Comunicação digital / Acessibilidade digital',
     filters: ['campanhas'],
     description: [
       'Campanha do Setembro Surdo, mês de visibilidade e valorização da comunidade surda, com o tema "Da resistência ao protagonismo".',
+      'Como designer gráfico da Hand Talk, colaborei com Roberto Castejon, designer gráfico e pessoa surda, na construção da identidade visual da campanha. Também criei os materiais complementares: e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.',
     ],
     // cores tiradas das próprias peças: azul-marinho, azul-claro do "SURDO" e o amarelo de destaque
     palette: { bg: '#0E385A', ink: '#FFFFFF', accent: '#FFDB65', soft: '#50A9E0' },
@@ -407,19 +438,19 @@ export const projects: Project[] = [
 export const previewDemo = import.meta.env.PUBLIC_PREVIEW_DEMO === '1';
 
 /**
- * Ordem da galeria em "Todos" (pedido do Armenson, 09/12): misturada, sem blocos por categoria.
- * Cada categoria se espalha por igual ao longo da lista (a ordem dentro de cada categoria é a do arquivo).
+ * Ordem da galeria em "Todos" (pedido do Armenson, 10/12): os projetos mais fortes e completos primeiro,
+ * alternando categorias. Projeto fora desta lista entra no fim.
  */
-function mixed(list: Project[]) {
-  const groups = new Map<string, Project[]>();
-  list.forEach((p) => groups.set(p.filters[0], [...(groups.get(p.filters[0]) ?? []), p]));
-  const order = [...groups.keys()];
-  return [...groups.entries()]
-    .flatMap(([g, ps]) => ps.map((p, i) => ({ p, k: (i + 0.5) / ps.length, g: order.indexOf(g) })))
-    .sort((a, b) => a.k - b.k || a.g - b.g)
-    .map((x) => x.p);
-}
-export const visibleProjects = () => mixed(projects.filter((p) => p.cover || previewDemo));
+const ORDER = [
+  'itau-hand-talk', 'link-festival-2026', 'monique-barros',
+  'birds-of-a-feather', 'setembro-surdo', 'tons-de-pitanga',
+  'link-festival-2025', 'leeches', 'instituto-cervantes-orgulho-2022',
+  'mapa-tabaobi-smart-hotel', 'rihanna', 'sementes-comunicacao-2021',
+  'light-shower', 'o-palestrante-capiva-criativa',
+];
+const rank = (p: Project) => { const i = ORDER.indexOf(p.id); return i < 0 ? ORDER.length : i; };
+export const visibleProjects = () =>
+  projects.filter((p) => p.cover || previewDemo).sort((a, b) => rank(a) - rank(b));
 
 const months = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 /** '2024-11-21' → '21 de novembro de 2024'; '2026' → '2026'. */

@@ -119,7 +119,10 @@ function render(p: Item) {
   time.setAttribute('datetime', p.date);
   q('[data-pm-title]').textContent = p.title;
   q('[data-pm-desc]').innerHTML = p.description.map((t) => `<p>${esc(t)}</p>`).join('');
-  const meta: string[] = [`<div><dt>Categoria</dt><dd>${esc(p.category)}</dd></div>`];
+  const meta: string[] = [];
+  if (p.client) meta.push(`<div><dt>Cliente</dt><dd>${esc(p.client)}</dd></div>`);
+  if (p.role) meta.push(`<div><dt>Minha atuação</dt><dd>${esc(p.role)}</dd></div>`);
+  meta.push(`<div><dt>Categoria</dt><dd>${esc(p.category)}</dd></div>`);
   if (p.tools?.length) meta.push(`<div><dt>${p.tools.length > 1 ? 'Ferramentas' : 'Ferramenta'}</dt><dd>${esc(p.tools.join(', ').replace(/, ([^,]*)$/, ' e $1'))}</dd></div>`);
   q('[data-pm-meta]').innerHTML = meta.join('');
   // botões do projeto (case, feedback...): logo abaixo da descrição

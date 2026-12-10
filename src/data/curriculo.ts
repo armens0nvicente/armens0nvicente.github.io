@@ -16,7 +16,7 @@ export const cv = {
     ],
   },
   /** Botão "Baixar currículo ↓": fica oculto enquanto pdf estiver vazio. Ex.: '/assets/docs/armenson-vicente-curriculo.pdf' */
-  pdf: '',
+  pdf: '/assets/docs/Armenson_Vicente_Curriculo_Design_Grafico.pdf', // versão sem telefone (pedido do Armenson, 10/12)
 
   /** Educação no formato do currículo antigo (pedido de 09/12): graduação + cursos da Domestika. */
   education: [
@@ -35,6 +35,11 @@ export const cv = {
     {
       company: 'Hand Talk by Sorenson', role: 'Marketing Designer Júnior', period: '11/2024 - 12/2026', mode: 'Remoto',
       desc: 'Desenvolvimento de campanhas, sistemas visuais, materiais B2B e B2C, apresentações comerciais, motion design e projetos de comunicação voltados à acessibilidade digital.',
+    },
+    {
+      // pedido do Armenson (10/12): datas corrigidas por ele (10/2024 a 03/2025); cargo e texto a partir do PDF do currículo
+      company: 'Elife', role: 'Estagiário de CRM', period: '10/2024 - 03/2025', mode: 'América Latina',
+      desc: 'Gestão de relacionamento digital, community management e customer experience (CX) para marcas como Friboi, Seara, Delícia e Primor, com redação criativa e monitoramento da reputação das marcas.',
     },
     {
       // texto a partir da resposta do Armenson (09/12): "fiz tudo o que um designer faz, mas voltado para hotéis e pousadas"

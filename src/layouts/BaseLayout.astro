@@ -8,6 +8,8 @@ import { opening, INTRO_KEY, MOTION_KEY } from '../config/motion';
 interface Props { title: string; description: string; intro?: boolean; }
 const { title, description, intro = false } = Astro.props;
 const NAV_KEY = 'av-nav-internal';
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareImg = new URL('/assets/brand/compartilhamento.jpg', Astro.site).href;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -17,7 +19,24 @@ const NAV_KEY = 'av-nav-internal';
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#171717" />
-    <link rel="icon" href="data:," /><!-- favicon autoral pendente -->
+    <link rel="canonical" href={pageUrl} />
+    <!-- Ícone da aba: logomarca (cabeça) do Armenson -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Prévia ao compartilhar o link (WhatsApp, LinkedIn etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Armenson Vicente" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={shareImg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portfolio — Armenson Vicente, com ondas desenhadas em traço." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={shareImg} />
     <!-- Fontes da primeira viewport -->
     <link rel="preload" href="/assets/fonts/metropolis-300.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/hunters-400.woff2" as="font" type="font/woff2" crossorigin />

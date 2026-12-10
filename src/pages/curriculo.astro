@@ -65,7 +65,7 @@ const mobileRows = rowsFor(20.5, 2);
           </div>
           {cv.pdf && (
             <div class="cv-intro__dl">
-              <AnimatedButton href={cv.pdf} label="Baixar currículo ↓" icon="download" download enter="view" />
+              <AnimatedButton href={cv.pdf} label="Baixar currículo" icon="download" download enter="view" />
             </div>
           )}
         </div>
@@ -126,6 +126,19 @@ const mobileRows = rowsFor(20.5, 2);
             ))}
           </ul>
         </section>
+
+        <section class="cv-sec" aria-labelledby="cv-ferr">
+          <h2 id="cv-ferr" class="cv-sec__title">Ferramentas</h2>
+          <span class="cv-sec__line" aria-hidden="true"></span>
+          <ul class="tools">
+            {cv.tools.map((t) => (
+              <li class="tools__item">
+                <span class="tools__tile"><ToolIcon name={t} /></span>
+                <span class="tools__name">{toolNames[t]}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
       <div class="cv-col">
@@ -172,18 +185,6 @@ const mobileRows = rowsFor(20.5, 2);
           ))}
         </section>
 
-        <section class="cv-sec" aria-labelledby="cv-ferr">
-          <h2 id="cv-ferr" class="cv-sec__title">Ferramentas</h2>
-          <span class="cv-sec__line" aria-hidden="true"></span>
-          <ul class="tools">
-            {cv.tools.map((t) => (
-              <li class="tools__item">
-                <span class="tools__tile"><ToolIcon name={t} /></span>
-                <span class="tools__name">{toolNames[t]}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     </div>
   </main>
@@ -336,7 +337,8 @@ const mobileRows = rowsFor(20.5, 2);
   .sk__row--l .sk__turn img { left: 0; top: 50%; translate: -50% -50%; }
 
   /* ---------- Ferramentas ---------- */
-  .tools { list-style: none; margin: 0; padding: calc(28 * var(--u)) 0 calc(4 * var(--u)); display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)); }
+  /* 4 por linha (duas linhas iguais), sem ícone sobrando sozinho */
+  .tools { list-style: none; margin: 0; padding: calc(28 * var(--u)) 0 calc(4 * var(--u)); display: grid; grid-template-columns: repeat(4, max-content); gap: max(10px, calc(14 * var(--u))); }
   .tools__item { position: relative; display: flex; flex-direction: column; align-items: center; }
   .tools__tile {
     display: grid; place-items: center; width: max(44px, calc(50 * var(--u))); aspect-ratio: 1;
