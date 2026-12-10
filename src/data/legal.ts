@@ -8,25 +8,41 @@ export interface InfoPage { id: string; title: string; updated: string; sections
 
 export const infoPages: InfoPage[] = [
   {
+    // Reescrita em 10/12 a pedido do Armenson (texto mais formal, no formato da LGPD).
     id: 'privacidade',
     title: 'Política de Privacidade',
-    updated: 'Atualizada em dezembro de 2026',
+    updated: 'Última atualização: dezembro de 2026',
     sections: [
-      { paragraphs: ['Este portfólio existe para apresentar o meu trabalho. Ele não tem cadastro nem formulários e não coleta dados pessoais de quem o visita.'] },
-      { title: 'Cookies e armazenamento no navegador', paragraphs: [
-        'O site não usa cookies próprios nem ferramentas de análise de tráfego, publicidade ou rastreamento.',
-        'Ele guarda apenas, no próprio navegador do visitante e durante a visita, informações temporárias de navegação, como o filtro de projetos escolhido e se a abertura já foi vista ao trocar de página. Essas informações não saem do dispositivo e podem ser apagadas a qualquer momento nas configurações do navegador.',
+      { paragraphs: [
+        'Esta Política de Privacidade explica como são tratadas as informações de quem visita o portfólio de Armenson Vicente (souvicente.com.br), em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD).',
       ] },
-      { title: 'Hospedagem', paragraphs: [
-        'O site é hospedado no GitHub Pages. Como acontece em qualquer servidor, o GitHub registra o endereço IP de quem acessa as páginas, por motivos de segurança. Esse registro é feito pelo GitHub, conforme a política de privacidade dele, e eu não tenho acesso a esses dados.',
+      { title: '1. Responsável', paragraphs: [
+        'O responsável por este site e pelo tratamento das informações aqui descritas é Armenson Vicente, designer gráfico, com atuação em Recife, Pernambuco, Brasil.',
       ] },
-      { title: 'Conteúdos de outras plataformas', paragraphs: [
-        'Alguns projetos têm vídeos do YouTube e do Instagram. Eles só são carregados quando o visitante clica para assistir; a partir desse momento, valem as políticas de privacidade dessas plataformas. O vídeo do YouTube usa o modo de privacidade aprimorada.',
-        'As fontes, as imagens e os demais arquivos do site são carregados do próprio site, sem serviços externos.',
+      { title: '2. Informações coletadas', paragraphs: [
+        'Este site não possui cadastro, formulários, área de login ou ferramentas de análise de audiência. Nenhum dado pessoal é solicitado ou coletado diretamente durante a navegação.',
       ] },
-      { title: 'Links externos', paragraphs: ['Os links para o LinkedIn, o Behance e outros sites abrem em uma nova aba e seguem as políticas de privacidade de cada plataforma.'] },
-      { title: 'Currículo em PDF', paragraphs: ['O currículo disponível para download contém o meu e-mail profissional, para facilitar o contato de recrutadores. Baixar o arquivo não envia nenhuma informação sua.'] },
-      { title: 'Contato por e-mail', paragraphs: ['Os botões de contato oferecem três caminhos: Gmail, Outlook ou o aplicativo de e-mail do seu dispositivo. As informações que você enviar por e-mail serão usadas apenas para responder à sua mensagem.'] },
+      { title: '3. Cookies e armazenamento local', paragraphs: [
+        'O site não utiliza cookies, nem ferramentas de publicidade ou rastreamento.',
+        'Para o funcionamento da navegação, são guardadas temporariamente no próprio navegador informações técnicas, como o filtro de projetos selecionado. Esses dados não identificam o visitante, não são enviados a nenhum servidor e são apagados ao encerrar a sessão de navegação.',
+      ] },
+      { title: '4. Hospedagem', paragraphs: [
+        'O site é hospedado no GitHub Pages, serviço do GitHub, Inc. Por motivos de segurança, o GitHub registra o endereço IP dos visitantes, conforme a sua própria política de privacidade. O responsável por este site não tem acesso a esses registros.',
+      ] },
+      { title: '5. Conteúdos de terceiros', paragraphs: [
+        'Alguns projetos apresentam vídeos do YouTube e do Instagram. Esses conteúdos só são carregados quando o visitante opta por reproduzi-los; a partir desse momento, aplicam-se as políticas de privacidade das respectivas plataformas. Os vídeos do YouTube utilizam o modo de privacidade aprimorada.',
+        'Os links para LinkedIn, Behance e outros sites externos abrem em uma nova aba e estão sujeitos às políticas de cada plataforma.',
+      ] },
+      { title: '6. Contato por e-mail', paragraphs: [
+        'O contato é feito pelo serviço de e-mail escolhido pelo visitante (Gmail, Outlook ou o aplicativo do próprio dispositivo). As informações enviadas dessa forma são utilizadas exclusivamente para responder à mensagem e não são compartilhadas com terceiros.',
+        'O currículo disponível para download contém o e-mail profissional do responsável pelo site. Baixar o arquivo não envia nenhuma informação do visitante.',
+      ] },
+      { title: '7. Direitos do titular', paragraphs: [
+        'Nos termos da LGPD, você pode solicitar a qualquer momento a confirmação, o acesso, a correção ou a exclusão dos dados pessoais que tenha enviado por e-mail. Basta fazer o pedido pelo botão "Entre em contato".',
+      ] },
+      { title: '8. Alterações desta política', paragraphs: [
+        'Esta política pode ser atualizada sempre que houver mudanças no site. A data da última atualização aparece no topo deste documento.',
+      ] },
     ],
   },
   {
