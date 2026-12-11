@@ -153,8 +153,10 @@ const sizeSteps = FONT_SCALES.length - 1;
     display: grid; place-items: center; padding: 0;
     background: #102f82; color: #fff; border: 0; border-radius: 14px; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), opacity 400ms ease;
   }
+  /* só aparece depois da abertura (pedido do Armenson, 11/12); até lá fica fora do Tab também */
+  html.intro-play:not(.intro-done) .a11y-fab { visibility: hidden; opacity: 0; }
   .a11y-fab svg { width: 62%; height: 62%; transition: transform 220ms cubic-bezier(0.2, 0, 0, 1); }
   @media (hover: hover) {
     .a11y-fab:hover { transform: scale(1.06); }
