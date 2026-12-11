@@ -181,14 +181,14 @@ const sizeSteps = FONT_SCALES.length - 1;
   .a11y-panel.is-open { opacity: 1; transform: none; }
   .a11y-panel :focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
 
-  /* Topo: faixa cinza-clara e baixa, com a estrela da identidade em branco.
+  /* Topo: faixa cinza-clara e baixa, com a estrela preta da identidade.
      No computador é a "alça" da janela: arrastando por ela, o painel vai para qualquer lugar da tela. */
   .a11y-head {
     flex: none; position: relative; display: flex; align-items: center; gap: 10px;
     min-height: 52px; padding: 4px 4px 4px 16px; background: #e6e4e0; color: #171717;
   }
   .a11y-grip { display: none; }
-  .a11y-star { flex: none; width: 20px; height: auto; filter: brightness(0) invert(1); }
+  .a11y-star { flex: none; width: 20px; height: auto; }
   .a11y-title { flex: 1; margin: 0; font-weight: 700; font-size: 16px; line-height: 1.2; letter-spacing: 0; }
   .a11y-title:focus { outline: none; }
   .a11y-title:focus-visible { outline: 2px solid #171717; outline-offset: 4px; border-radius: 4px; }
