@@ -44,21 +44,26 @@ const sizeSteps = FONT_SCALES.length - 1;
       <path d="M12.6 12.4h6.8v6.4l1 8.3M12.6 12.4v6.4l-1 8.3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
       <path d="M12.6 13.5h6.8v5.2h-6.8z" fill="currentColor" />
     </svg>
-    <span class="visually-hidden">Acessibilidade: abrir recursos de acessibilidade</span>
+    <span class="visually-hidden">Acessibilidade: abrir recursos assistivos</span>
   </button>
 
   <section id="a11y-panel" class="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden data-a11y-panel>
     <div class="a11y-head">
       <span class="a11y-grip" aria-hidden="true"></span>
-      <h2 id="a11y-title" class="a11y-title" tabindex="-1">Acessibilidade</h2>
+      <span class="a11y-badge" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false">
+      <circle cx="16" cy="6.6" r="2.9" fill="currentColor" />
+      <path d="M6.5 11.6h19" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M12.6 12.4h6.8v6.4l1 8.3M12.6 12.4v6.4l-1 8.3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M12.6 13.5h6.8v5.2h-6.8z" fill="currentColor" />
+    </svg></span>
+      <h2 id="a11y-title" class="a11y-title" tabindex="-1">Recursos assistivos</h2>
       <button type="button" class="a11y-close" data-a11y-close>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
-        <span class="visually-hidden">Fechar painel de acessibilidade</span>
+        <span class="visually-hidden">Fechar recursos assistivos</span>
       </button>
     </div>
 
     <div class="a11y-body" data-a11y-body>
-      <p class="a11y-intro">Personalize a navegação. As escolhas ficam salvas neste navegador e podem ser combinadas.</p>
 
       {CATEGORIES.map((cat) => (
         <section class="a11y-cat" aria-labelledby={`a11y-cat-${cat.id}`}>
@@ -179,27 +184,34 @@ const sizeSteps = FONT_SCALES.length - 1;
   .a11y-panel.is-open { opacity: 1; transform: none; }
   .a11y-panel :focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
 
+  /* Topo: faixa #171717 como a barra do site, com o símbolo no quadrado azul do botão */
   .a11y-head {
-    flex: none; position: relative; display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 14px 12px 14px 24px; border-bottom: 1px solid rgb(23 23 23 / 0.1); background: #fbfaf8;
+    flex: none; position: relative; display: flex; align-items: center; gap: 12px;
+    padding: 16px 12px 16px 20px; background: #171717; color: #fff;
   }
   .a11y-grip { display: none; }
-  .a11y-title { margin: 0; font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -0.005em; }
+  .a11y-badge {
+    flex: none; width: 34px; height: 34px; display: grid; place-items: center;
+    background: #102f82; color: #fff; border-radius: 9px;
+  }
+  .a11y-badge svg { width: 64%; height: 64%; }
+  .a11y-title { flex: 1; margin: 0; font-weight: 700; font-size: 19px; line-height: 1.2; letter-spacing: -0.005em; }
   .a11y-title:focus { outline: none; }
-  .a11y-title:focus-visible { outline: 2px solid #171717; outline-offset: 4px; border-radius: 4px; }
+  .a11y-title:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
   .a11y-close {
     flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
-    border: 0; border-radius: 50%; background: transparent; color: #171717; cursor: pointer;
+    border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer;
     transition: background-color 200ms ease;
   }
-  .a11y-close:hover { background: rgb(23 23 23 / 0.07); }
+  .a11y-close:hover { background: rgb(255 255 255 / 0.12); }
+  .a11y-panel .a11y-close:focus-visible { outline: 2px solid #fff; outline-offset: 0; }
   .a11y-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
   .a11y-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 24px; -webkit-overflow-scrolling: touch; }
-  .a11y-intro { margin: 0 4px 6px; font-size: 14px; line-height: 1.5; color: #4a4a4a; }
   .a11y-note { margin: 22px 4px 0; font-size: 12.5px; line-height: 1.5; color: #5c5c5c; }
 
   .a11y-cat { margin-top: 22px; }
+  .a11y-cat:first-child { margin-top: 4px; }
   .a11y-cat__title {
     margin: 0 4px 12px; font-weight: 500; font-size: 12px; line-height: 1.2;
     letter-spacing: 0.1em; text-transform: uppercase; color: #5c5c5c;
@@ -275,8 +287,8 @@ const sizeSteps = FONT_SCALES.length - 1;
       transition: transform 360ms cubic-bezier(0.2, 0, 0, 1), visibility 0s;
     }
     .a11y-panel.is-open { transform: none; }
-    .a11y-head { padding: 18px 10px 12px 20px; }
-    .a11y-grip { display: block; position: absolute; top: 7px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: rgb(23 23 23 / 0.2); }
+    .a11y-head { padding: 22px 10px 14px 16px; }
+    .a11y-grip { display: block; position: absolute; top: 7px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: rgb(255 255 255 / 0.35); }
     .a11y-body { padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); }
     .a11y-card { min-height: 96px; padding: 14px 8px 12px; }
   }
