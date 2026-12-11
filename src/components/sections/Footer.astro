@@ -80,7 +80,10 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     <hr class="foot__rule foot__rule--bottom" {...m('line-expand', { 'data-m-start': 'clamp(top 100%)', 'data-m-end': 'clamp(top 90%)' })} />
 
     <div class="foot__bar" {...m('fade-in', { 'data-m-start': 'clamp(top 100%)', 'data-m-end': 'clamp(top 92%)' })}>
-      <p class="foot__copy">© <span data-year>{year}</span> Armenson Vicente. Todos os direitos reservados. Marcas e projetos de clientes pertencem aos seus respectivos titulares.</p>
+      <div class="foot__legalid">
+        <p class="foot__copy">© <span data-year>{year}</span> Armenson Vicente. Todos os direitos reservados. Marcas e projetos de clientes pertencem aos seus respectivos titulares.</p>
+        <p class="foot__copy foot__cnpj"><span>Armenson Vicente da Silva</span> <span aria-hidden="true">·</span> <span>CNPJ 63.672.055/0001-68</span></p>
+      </div>
       <div class="foot__legal">
         <button type="button" class="foot__link foot__link--sm" data-info="privacidade"><span>Política de Privacidade</span></button>
         <button type="button" class="foot__link foot__link--sm" data-info="acessibilidade"><span>Acessibilidade</span></button>
@@ -162,6 +165,9 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
   /* ---------- Barra inferior ---------- */
   .foot__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
   .foot__copy { margin: 0; color: #9a9a9a; font-size: 13px; line-height: 1.4; }
+  .foot__legalid { display: flex; flex-direction: column; gap: 4px; }
+  .foot__cnpj { font-variant-numeric: tabular-nums; }
+  .foot__cnpj > span { white-space: nowrap; }
   .foot__legal { display: flex; align-items: center; gap: 8px 24px; flex-wrap: wrap; }
   .foot__link--sm { font-size: 13px; color: #bdbdbd; min-height: 40px; }
   .foot__top {
@@ -195,6 +201,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     .foot__legal { justify-content: center; gap: 0 20px; }
     .foot__top { order: 10; margin: 10px calc(50% - 22px) 0; }
     .foot__copy { text-align: center; }
+    .foot__cnpj > span { display: block; }
+    .foot__cnpj > span[aria-hidden] { display: none; }
     .foot__link--sm { min-height: 44px; }
   }
   @media (max-width: 380px) { .foot__grid { grid-template-columns: minmax(0, 1fr); } }
