@@ -1,0 +1,138 @@
+/* =====================================================================
+   Efeitos da ferramenta de acessibilidade (painel em components/ui/A11yWidget.astro).
+   Cada recurso é um atributo data-a11y-* no <html>, colocado pelo script do <head> (antes da pintura)
+   e atualizado pelo painel. Nada aqui atinge o próprio painel (.a11y), que continua legível sempre.
+   Sem atributo = site exatamente como foi desenhado.
+   ===================================================================== */
+
+/* Fonte de leitura facilitada: Atkinson Hyperlegible (Braille Institute, licença OFL), desenhada para
+   distinguir letras parecidas (I/l/1, O/0, b/d). Só é baixada quando o recurso é ativado. */
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/assets/fonts/atkinson-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/assets/fonts/atkinson-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* ---------- Controle de texto ---------- */
+html[data-a11y-font] body :not(.a11y, .a11y *, svg, svg *) {
+  font-family: 'Atkinson Hyperlegible', Verdana, Tahoma, sans-serif !important;
+}
+html[data-a11y-bold] body :not(.a11y, .a11y *, svg, svg *) { font-weight: 700 !important; }
+
+/* Texto alterado (tamanho, fonte, negrito, espaços): a foto do Sobre, que acompanha a altura do texto,
+   fica no tamanho original, sem invadir o texto */
+@media (min-width: 768px) {
+  html:is([data-a11y-font-size], [data-a11y-font], [data-a11y-bold], [data-a11y-letter], [data-a11y-line]) .about__photo { height: auto; width: calc(384 * var(--u)); }
+}
+/* rodapé no celular: uma coluna e quebra de linha nos links, para o texto ampliado caber */
+html[data-a11y-font-size] :is(.foot__list li, .foot__link) { min-width: 0; }
+html[data-a11y-font-size] .foot__link > span { overflow-wrap: anywhere; }
+@media (max-width: 767px) { html[data-a11y-font-size] .foot__grid { grid-template-columns: minmax(0, 1fr); } }
+/* Currículo, Habilidades: a "serpentina" de cápsulas é montada para o tamanho original do texto.
+   Com o texto ampliado, as cápsulas passam a quebrar linha normalmente (sem as curvas decorativas). */
+html[data-a11y-font-size] .sk { padding-inline: 0; }
+html[data-a11y-font-size] .sk__row { display: contents; }
+html[data-a11y-font-size] .sk[role='list'] { display: flex; flex-wrap: wrap; gap: 10px; }
+html[data-a11y-font-size] .sk--mob { display: none !important; }
+html[data-a11y-font-size] :is(.sk__link, .sk__cap, .sk__turn) { display: none !important; }
+html[data-a11y-font-size] .sk__pill { flex: 0 1 auto; max-width: 100%; height: auto; min-height: var(--rh); padding-block: 0.4em; white-space: normal; }
+
+/* Espaçamentos: o nível 3 alcança os valores do critério 1.4.12 da WCAG (letras 0,12em, palavras 0,16em, linhas 1,5+) */
+html[data-a11y-letter='1'] body :not(.a11y, .a11y *) { letter-spacing: 0.04em !important; word-spacing: 0.06em !important; }
+html[data-a11y-letter='2'] body :not(.a11y, .a11y *) { letter-spacing: 0.08em !important; word-spacing: 0.11em !important; }
+html[data-a11y-letter='3'] body :not(.a11y, .a11y *) { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+/* linhas: só blocos de leitura (o título do topo fica fora, ele é posicionado dentro da moldura das ondas) */
+html[data-a11y-line] body :is(p, li, dd, dt, blockquote, figcaption, label, td, th, h2, h3, h4, h5, h6):not(.a11y, .a11y *) { line-height: var(--a11y-lh) !important; }
+html[data-a11y-line='1'] { --a11y-lh: 1.5; }
+html[data-a11y-line='2'] { --a11y-lh: 1.8; }
+html[data-a11y-line='3'] { --a11y-lh: 2.1; }
+
+/* ---------- Contraste (um por vez) ---------- */
+/* Claro e escuro: o fundo da página vira uma cor sólida e todos os blocos ficam transparentes sobre ela
+   (assim nenhuma camada decorativa encobre o texto). Caixas que flutuam sobre a página (menu do celular,
+   modais) recebem o fundo sólido. A abertura e o próprio painel ficam de fora. */
+html[data-a11y-contrast='dark'] { --a11y-bg: #171717; --a11y-fg: #fff; --a11y-line: rgb(255 255 255 / 0.7); }
+html[data-a11y-contrast='light'] { --a11y-bg: #fff; --a11y-fg: #171717; --a11y-line: rgb(23 23 23 / 0.75); }
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body {
+  background: var(--a11y-bg) !important; color: var(--a11y-fg) !important;
+}
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body :not(.a11y, .a11y *, .splash, .splash *, img, video, picture, svg, svg *, iframe, .vfade, .vfade *) {
+  background-color: transparent !important; background-image: none !important; color: var(--a11y-fg) !important;
+  -webkit-text-fill-color: currentColor !important; border-color: var(--a11y-line) !important;
+}
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) :is(.nav, .nav__menu, .pm__box, .cm__box, dialog[open] .pm__head) {
+  background-color: var(--a11y-bg) !important;
+}
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .pm__box, html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .cm__box {
+  outline: 2px solid var(--a11y-fg);
+}
+/* elementos desenhados com fundo (traços do menu) e itens selecionados (filtro ativo, menu atual) */
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .nav__burger i { background-color: var(--a11y-fg) !important; }
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body [aria-pressed='true']:not(.a11y *) {
+  background-color: var(--a11y-fg) !important; color: var(--a11y-bg) !important;
+}
+/* contornos para botões continuarem visíveis sem os fundos originais */
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body :is(a.fbtn, button):not(.a11y *, .splash *) {
+  outline: 1.5px solid currentColor; outline-offset: -1.5px;
+}
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .fbtn__circle { opacity: 0 !important; }
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .fbtn:is(:hover, :focus-visible) { text-decoration: underline; }
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .vfade { display: none !important; }
+/* Ilustrações em traço preto (ondas, estrelas) viram traço branco no contraste escuro */
+html[data-a11y-contrast='dark'] :is(.hero__waves-media, img[src*='/illustrations/']):not(.splash *) { filter: invert(1); }
+/* A logomarca branca (barra e rodapé) vira preta no contraste claro */
+html[data-a11y-contrast='light'] img[src*='logomarca-branca'] { filter: invert(1); }
+
+/* ---------- Filtros de cor: contraste invertido + saturação (combináveis) ---------- */
+html[data-a11y-contrast='invert'] { --a11y-fi: invert(1) hue-rotate(180deg); }
+html[data-a11y-color='high'] { --a11y-fc: saturate(2); }
+html[data-a11y-color='low'] { --a11y-fc: saturate(0.4); }
+html[data-a11y-color='gray'] { --a11y-fc: grayscale(1); }
+/* Aplicado a cada bloco da página (não ao <html>): o painel e o botão azul ficam fora.
+   Modais abertos ficam na camada superior do navegador e por isso recebem o filtro direto. */
+html:is([data-a11y-contrast='invert'], [data-a11y-color]) body > :not(.a11y, script, style),
+html:is([data-a11y-contrast='invert'], [data-a11y-color]) dialog[open] {
+  filter: var(--a11y-fi,) var(--a11y-fc,);
+}
+/* o fundo de papel (fora dos blocos filtrados) entra já invertido */
+html[data-a11y-contrast='invert'] body { background: #171717 !important; }
+/* fotos, vídeos e capas voltam às cores reais no contraste invertido */
+/* (ilustrações em traço, ondas e logomarca são desenho: invertem junto com a página) */
+html[data-a11y-contrast='invert'] body :is(img, picture, iframe):not(.a11y *, [src*='/illustrations/'], [src*='logomarca'], picture img) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ---------- Destaques ---------- */
+/* Links: fundo amarelo + texto #171717 + sublinhado e contorno (não depende só da cor) */
+html[data-a11y-links] body a:not(.a11y *, .skip-link) {
+  background-color: #ffe45c !important; color: #171717 !important; -webkit-text-fill-color: #171717 !important;
+  text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 0.18em !important;
+  outline: 2px solid #171717 !important; outline-offset: 2px !important;
+}
+html[data-a11y-links] body a:not(.a11y *) svg { color: #171717 !important; }
+/* Títulos: moldura sólida em volta */
+html[data-a11y-headings] body :is(h1, h2, h3, h4, h5, h6):not(.a11y *, .visually-hidden) {
+  outline: 2px solid currentColor !important; outline-offset: 6px !important; border-radius: 2px;
+}
+
+/* ---------- Cursor ampliado (48 px, preto com borda branca: visível em fundo claro e escuro) ---------- */
+html[data-a11y-cursor], html[data-a11y-cursor] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3 41 24l-15.5 3.4L17.5 43z' fill='%23171717' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3, auto !important;
+}
+html[data-a11y-cursor] :is(a, button, [role='button'], label, summary, select),
+html[data-a11y-cursor] :is(a, button, [role='button'], label, summary, select) * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3 41 24l-15.5 3.4L17.5 43z' fill='%23102f82' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3, pointer !important;
+}
+html[data-a11y-cursor] :is(input[type='text'], input[type='email'], input[type='search'], textarea) { cursor: text !important; }
+
+/* ---------- Leitura em voz alta: textos clicáveis mostram que podem ser ouvidos ---------- */
+html[data-a11y-tts] body :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption, dd, dt):not(.a11y *):hover {
+  outline: 2px dashed rgb(16 47 130 / 0.7); outline-offset: 3px;
+}
+
+/* ---------- Pausar animações ---------- */
+/* Os scripts param a abertura, as ondas, as palavras do título, a faixa de recomendações e as animações
+   na rolagem (tudo no estado final). Aqui: nenhuma transição ou animação CSS no restante. */
+html[data-a11y-motion], html[data-a11y-motion] body { scroll-behavior: auto !important; }
+html[data-a11y-motion] *, html[data-a11y-motion] *::before, html[data-a11y-motion] *::after,
+html[data-a11y-motion] ::backdrop {
+  animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important; transition-delay: 0s !important;
+}

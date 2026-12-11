@@ -226,3 +226,12 @@ Aprovação da Fase 07 → Fase 08 (recomendações). Pendente: posição do bot
 - Placeholder "Contato" removido; botão Reduzir animações foi para a barra inferior.
 - Prévia: botão "Rever abertura" some quando o rodapé aparece (tools/inline.py). Prévia 1796792796-b578.
 - OS reduced-motion continua ignorado (decisão anterior do usuário); só o botão do site desliga animações.
+
+## 2026-12-11 — Ferramenta de acessibilidade (aguardando aprovação)
+- Botão azul fixo (#102F82, cor da referência do Armenson) na lateral direita, em todas as páginas; primeiro item do Tab.
+- Painel (src/components/ui/A11yWidget.astro): lateral direita no computador, sobe de baixo no celular; não modal (a página continua utilizável); ESC/X/botão azul fecham e o foco volta ao botão.
+- Recursos e níveis em src/config/a11y.ts; efeitos em src/styles/a11y.css (atributos data-a11y-* no <html>, aplicados no <head> antes da pintura); scripts em src/scripts/a11y/.
+- Tamanho do texto (100–200%) por elemento (o site usa px/--u): limites por área no config (título do topo, nome no Sobre/Currículo, barra). Com texto alterado, a foto do Sobre fica no tamanho original e as Habilidades do currículo viram cápsulas com quebra de linha.
+- Fonte facilitada: Atkinson Hyperlegible (OFL, @fontsource 5.3.1), baixada só quando ativada.
+- Pausar animações: evento av:motion → scripts/motion (disable/enable), opening (encerra), hero-ambient (para palavras e vídeo no 1º quadro). Preferência do sistema continua ignorada (decisão do Armenson, 11/12).
+- Correção estrutural: no celular as ondas alargavam a página em 18 px (dava para arrastar para o lado) → .hero overflow-x: clip.

@@ -8,7 +8,6 @@ export function initGallery() {
   const status = document.querySelector<HTMLElement>('[data-gallery-status]');
   if (!group || !items.length) return;
   const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-  const reduce = !document.documentElement.classList.contains('motion-on');
   let timer = 0;
 
   const apply = (filter: string, animate = true) => {
@@ -19,6 +18,8 @@ export function initGallery() {
     if (status) status.textContent = count ? `${count} ${count === 1 ? 'projeto' : 'projetos'} em ${label}` : `Nenhum projeto em ${label}`;
     try { sessionStorage.setItem(KEY, filter); } catch { /* sem storage */ }
 
+    // lido a cada troca: "Pausar animações" pode ser ligado/desligado a qualquer momento
+    const reduce = !document.documentElement.classList.contains('motion-on');
     window.clearTimeout(timer);
     const swap = () => {
       items.forEach((el) => {

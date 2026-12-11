@@ -4,6 +4,9 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/motion.css';
 import { opening, INTRO_KEY, MOTION_KEY } from '../config/motion';
+import { A11Y_KEY, PREF_KEYS } from '../config/a11y';
+import A11yWidget from '../components/ui/A11yWidget.astro';
+import '../styles/a11y.css';
 
 interface Props { title: string; description: string; intro?: boolean; }
 const { title, description, intro = false } = Astro.props;
@@ -42,7 +45,7 @@ const shareImg = new URL('/assets/brand/compartilhamento.jpg', Astro.site).href;
     <link rel="preload" href="/assets/fonts/hunters-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/metropolis-700.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Antes da pintura: a abertura é exibida em toda abertura da página -->
-    <script is:inline define:vars={{ key: INTRO_KEY, mkey: MOTION_KEY, failsafe: opening.failsafeMs, intro, navKey: NAV_KEY }}>
+    <script is:inline define:vars={{ key: INTRO_KEY, mkey: MOTION_KEY, failsafe: opening.failsafeMs, intro, navKey: NAV_KEY, akey: A11Y_KEY, akeys: PREF_KEYS }}>
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
@@ -58,17 +61,32 @@ const shareImg = new URL('/assets/brand/compartilhamento.jpg', Astro.site).href;
         if (!intro || internal) d.classList.add('page-in');
         // Se os scripts não carregarem, nada fica escondido
         setTimeout(function () { if (!window.__avReady) d.classList.add('anim-failsafe', 'intro-done'); }, failsafe);
-        // Animações sempre ligadas (pedido do Armenson), inclusive com "reduzir movimento" do sistema.
-        // O botão "Reduzir animações" foi removido (10/12): apaga a preferência antiga de quem já tinha usado.
+        // Preferências do painel de acessibilidade (src/config/a11y.ts): viram atributos data-a11y-* já aqui,
+        // antes da primeira pintura, para a página nunca aparecer sem elas.
+        var still = false;
+        try {
+          var p = JSON.parse(localStorage.getItem(akey) || '{}') || {};
+          akeys.forEach(function (k) {
+            var v = p[k];
+            if (v && (typeof v === 'number' || typeof v === 'string' || v === true))
+              d.setAttribute('data-a11y-' + k.replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); }), v === true ? 'on' : String(v));
+          });
+          still = p.motion === true;
+        } catch (e) {}
+        // Animações ligadas para todos, inclusive com "reduzir movimento" do sistema (decisão do Armenson, 11/12).
+        // Só desligam quando o visitante ativa "Pausar animações" no painel de acessibilidade.
+        // O antigo botão "Reduzir animações" foi removido (10/12): apaga a preferência antiga de quem já tinha usado.
         try { localStorage.removeItem(mkey); } catch (e) {}
-        d.classList.add('motion-on');
-        // A abertura roda sempre que a página é aberta (pedido do Armenson): não depende de visita anterior,
-        // nem de "movimento reduzido" do sistema. Pode ser pulada pelo botão.
-        if (intro && !internal) d.classList.add('intro-play');
+        if (!still) d.classList.add('motion-on');
+        // A abertura roda sempre que a página é aberta (pedido do Armenson), menos com "Pausar animações" ativo.
+        if (intro && !internal && !still) d.classList.add('intro-play');
       })();
     </script>
   </head>
   <body>
+    <!-- Botão e painel de acessibilidade (todas as páginas). Primeiro no código: é a primeira parada do Tab,
+         logo antes do "Pular para o conteúdo principal" (visualmente fica fixo na lateral direita). -->
+    <A11yWidget />
     <slot />
     <!-- Máscara suave na borda inferior da janela (decorativa) -->
     <div class="vfade" data-vfade aria-hidden="true"><i></i><i></i><i></i></div>

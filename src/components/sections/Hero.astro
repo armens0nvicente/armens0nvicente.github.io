@@ -24,6 +24,8 @@ import { heroCopy } from '../../data/hero-copy';
     <div class="hero__waves" aria-hidden="true">
       <video class="hero__waves-media hero__waves-video" src="assets/video/ondas_equilibrada.webm"
         autoplay muted loop playsinline preload="auto" width="1920" height="816"></video>
+      <!-- "Pausar animações" ativo (painel de acessibilidade): o vídeo nem começa, fica no 1º quadro -->
+      <script is:inline>if(!document.documentElement.classList.contains('motion-on')){var v=document.currentScript.previousElementSibling;v.removeAttribute('autoplay');v.pause();}</script>
       <!-- Safari (Mac e iPhone) não mostra a transparência do WebM: ali entra o 1º quadro do próprio vídeo, parado
            (decisão do Armenson). Nos outros navegadores esta imagem fica oculta e nem é baixada (loading lazy). -->
       <img class="hero__waves-media hero__waves-still" src="assets/video/ondas_equilibrada-quadro1.webp" alt=""
@@ -105,7 +107,9 @@ import { heroCopy } from '../../data/hero-copy';
 
   /* ---------- Mobile (proposta para aprovação) ---------- */
   @media (max-width: 767px) {
-    .hero { height: auto; padding: 18px 16px 52px; }
+    /* overflow-x: clip — a sobra das ondas além da borda da tela (invisível) não alarga mais a página no celular
+       (antes a página ficava 18 px mais larga que a tela: dava para arrastar para o lado) */
+    .hero { height: auto; padding: 18px 16px 52px; overflow-x: clip; }
     .hero__frame {
       position: relative; left: auto; top: auto; width: 100%;
       height: min(88vw, 390px);

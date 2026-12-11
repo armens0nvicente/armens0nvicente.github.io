@@ -3,6 +3,7 @@ import { opening as T, easings, INTRO_KEY } from '../config/motion';
 import { cubicBezier } from './cubic-bezier';
 import { enterButton, enterManualButtons, resetButton } from './buttons';
 import { heroTimeline, motionOn, startScrollMotion } from './motion';
+import { MOTION_EVENT } from '../config/a11y';
 
 /** Evento que reinicia a abertura (usado pela prévia de aprovação). */
 export const REPLAY_EVENT = 'av:replay-intro';
@@ -94,6 +95,8 @@ export function initOpening() {
   };
 
   skip?.addEventListener('click', () => finish(true));
+  // "Pausar animações" ativado durante a abertura: ela termina na hora (página no estado final)
+  document.addEventListener(MOTION_EVENT, (e) => { if ((e as CustomEvent).detail?.still) finish(false); });
 
   document.addEventListener(REPLAY_EVENT, () => {
     finish(false);

@@ -1,7 +1,8 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { presets, type Opts } from './presets';
-import { heroMotion as H, scrollMotion as S, MOTION_KEY } from '../../config/motion';
+import { heroMotion as H, scrollMotion as S } from '../../config/motion';
+import { MOTION_EVENT } from '../../config/a11y';
 import { enterButton } from '../buttons';
 import { initViewportFade, setViewportFade } from './viewport-fade';
 import { startHeroAmbient, setHeroAmbient } from '../hero-ambient';
@@ -147,17 +148,18 @@ export function heroTimeline() {
   return t;
 }
 
-/** Desliga tudo e mostra os estados finais (preferência do visitante). */
+/** Desliga tudo e mostra os estados finais ("Pausar animações" no painel de acessibilidade). */
 function disable() {
   heroTl?.progress(1);
-  setHeroAmbient(false);
   units.forEach((u) => { u.st?.kill(); u.tl.progress(1); });
   units.length = 0;
   scrollStarted = false;
   root.classList.remove('motion-on');
+  setHeroAmbient(false);
   setViewportFade(false);
   document.querySelectorAll('.fbtn[data-enter]').forEach(enterButton);
 }
+/** Volta às animações originais (recurso desativado). */
 function enable() {
   root.classList.add('motion-on');
   heroTimeline().progress(1); // a primeira dobra já está montada
@@ -168,35 +170,16 @@ function enable() {
 
 export function initMotion() {
   initViewportFade(motionOn());
-  initMotionToggle();
-  if (!motionOn()) return;
+  document.addEventListener(MOTION_EVENT, (e) => ((e as CustomEvent).detail?.still ? disable() : enable()));
 
   // Teclado: um elemento que recebe foco aparece imediatamente
   document.addEventListener('focusin', (e) => {
     const target = e.target as HTMLElement;
     units.forEach((u) => { if (u.el.contains(target)) u.tl.progress(1); });
   });
-  // Mudanças de layout (fontes, filtros, medidas do Sobre) recalculam os pontos de ativação
-  const refresh = () => ScrollTrigger.refresh();
+  // Mudanças de layout (fontes, filtros, medidas do Sobre, tamanho do texto) recalculam os pontos de ativação
+  const refresh = () => { if (scrollStarted) ScrollTrigger.refresh(); };
   document.fonts?.ready.then(refresh);
   window.addEventListener('load', refresh);
   window.addEventListener('av:layout', () => requestAnimationFrame(refresh));
-}
-
-/** Controle discreto "Reduzir animações" (lembrado no navegador). */
-function initMotionToggle() {
-  const btn = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
-  if (!btn) return;
-  const sync = () => {
-    const off = !motionOn();
-    btn.setAttribute('aria-pressed', String(off));
-    btn.textContent = off ? 'Ativar animações' : 'Reduzir animações';
-  };
-  sync();
-  btn.addEventListener('click', () => {
-    const off = motionOn();
-    try { localStorage.setItem(MOTION_KEY, off ? 'off' : 'on'); } catch { /* sem storage */ }
-    off ? disable() : enable();
-    sync();
-  });
 }
