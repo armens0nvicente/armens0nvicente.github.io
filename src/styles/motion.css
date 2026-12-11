@@ -48,26 +48,25 @@ html.anim-failsafe [data-m], html.anim-failsafe [data-m] > .work__link { opacity
   --b: 1;
 }
 .vfade[hidden] { display: none; }
-.vfade > i { position: absolute; inset: 0; pointer-events: none; }
-/* 3 camadas (antes 5): mesmo degradê de nitidez, com bem menos trabalho de desfoque a cada quadro */
-.vfade > i:nth-child(1) { -webkit-backdrop-filter: blur(calc(0.75px * var(--b))); backdrop-filter: blur(calc(0.75px * var(--b)));
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 50%, transparent 75%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 50%, transparent 75%); }
-.vfade > i:nth-child(2) { -webkit-backdrop-filter: blur(calc(2.25px * var(--b))); backdrop-filter: blur(calc(2.25px * var(--b)));
-  -webkit-mask-image: linear-gradient(to bottom, transparent 35%, #000 60%, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 35%, #000 60%, #000 80%, transparent 100%); }
-.vfade > i:nth-child(3) { -webkit-backdrop-filter: blur(calc(5.5px * var(--b))); backdrop-filter: blur(calc(5.5px * var(--b)));
-  -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000 100%); mask-image: linear-gradient(to bottom, transparent 65%, #000 100%); }
+.vfade > i { position: absolute; left: 0; right: 0; pointer-events: none; }
+/* 3 camadas (antes 5): mesmo degradê de nitidez, com bem menos trabalho de desfoque a cada quadro.
+   Cada camada ocupa só a faixa onde aparece (antes as 3 cobriam a faixa inteira e o navegador desfocava
+   também as partes escondidas pelo degradê). As posições do degradê foram recalculadas para a nova
+   altura de cada camada, então o resultado na tela é o mesmo, com cerca de 40% menos área desfocada. */
+.vfade > i:nth-child(1) { top: 0; height: 75%;
+  -webkit-backdrop-filter: blur(calc(0.75px * var(--b))); backdrop-filter: blur(calc(0.75px * var(--b)));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 40%, #000 66.667%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 40%, #000 66.667%, transparent 100%); }
+.vfade > i:nth-child(2) { top: 35%; bottom: 0;
+  -webkit-backdrop-filter: blur(calc(2.25px * var(--b))); backdrop-filter: blur(calc(2.25px * var(--b)));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38.462%, #000 69.231%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 38.462%, #000 69.231%, transparent 100%); }
+.vfade > i:nth-child(3) { top: 65%; bottom: 0;
+  -webkit-backdrop-filter: blur(calc(5.5px * var(--b))); backdrop-filter: blur(calc(5.5px * var(--b)));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 100%); }
 .vfade > i:nth-child(n+4) { display: none; }
 .vfade { contain: strict; transform: translateZ(0); }
 html:not(.motion-on) .vfade { display: none; }
 @media (max-width: 767px) { .vfade { height: 10vh; height: 10dvh; --b: 0.7; } }
 
-/* Controle "Reduzir animações" */
-.motion-toggle {
-  background: none; border: 0; padding: 6px 2px; cursor: pointer;
-  font: var(--fw-medium) 12px/1 var(--font-sans); letter-spacing: 0.04em; color: inherit; opacity: 0.7;
-  text-decoration: underline; text-underline-offset: 3px; text-transform: none;
-}
-.motion-toggle:hover { opacity: 1; }
 
 /* Durante a abertura: título, menu e estrelas do topo animam em camadas próprias */
 html.intro-play:not(.intro-done) :is(.hero [data-m], .hero .m-in, .nav [data-m]) { will-change: translate, scale, opacity; }

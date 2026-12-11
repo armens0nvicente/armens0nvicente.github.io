@@ -42,7 +42,9 @@ const shareImg = new URL('/assets/brand/compartilhamento.jpg', Astro.site).href;
     <meta name="twitter:image" content={shareImg} />
     <!-- Fontes da primeira viewport -->
     <link rel="preload" href="/assets/fonts/metropolis-300.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/hunters-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/metropolis-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/metropolis-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/vellago-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/metropolis-700.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Antes da pintura: a abertura é exibida em toda abertura da página -->
     <script is:inline define:vars={{ key: INTRO_KEY, mkey: MOTION_KEY, failsafe: opening.failsafeMs, intro, navKey: NAV_KEY, akey: A11Y_KEY, akeys: PREF_KEYS }}>
