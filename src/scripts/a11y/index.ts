@@ -2,6 +2,7 @@ import { A11Y_KEY, MOTION_EVENT, DEFAULT_PREFS, PREF_KEYS, FONT_SCALES, attrOf, 
 import { setTextSize, textScalePercent } from './text-size';
 import { setReadingGuide } from './reading-guide';
 import { setSpeech, speechSupported, speak } from './speech';
+import { initPanelDrag } from './drag';
 
 const root = document.documentElement;
 let prefs: A11yPrefs = { ...DEFAULT_PREFS };
@@ -155,6 +156,7 @@ export function initA11y() {
     if (returnFocus) fab!.focus({ preventScroll: true });
   }
   fab.addEventListener('click', () => (isOpen() ? close(true) : open()));
+  initPanelDrag(panel);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !isOpen() || document.querySelector('dialog[open]')) return;
     e.preventDefault();

@@ -76,7 +76,7 @@ html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .fbtn__circle
 html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .fbtn:is(:hover, :focus-visible) { text-decoration: underline; }
 html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .vfade { display: none !important; }
 /* Ilustrações em traço preto (ondas, estrelas) viram traço branco no contraste escuro */
-html[data-a11y-contrast='dark'] :is(.hero__waves-media, img[src*='/illustrations/']):not(.splash *) { filter: invert(1); }
+html[data-a11y-contrast='dark'] :is(.hero__waves-media, img[src*='/illustrations/']):not(.splash *, .a11y *) { filter: invert(1); }
 /* A logomarca branca (barra e rodapé) vira preta no contraste claro */
 html[data-a11y-contrast='light'] img[src*='logomarca-branca'] { filter: invert(1); }
 

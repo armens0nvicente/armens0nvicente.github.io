@@ -48,14 +48,9 @@ const sizeSteps = FONT_SCALES.length - 1;
   </button>
 
   <section id="a11y-panel" class="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden data-a11y-panel>
-    <div class="a11y-head">
+    <div class="a11y-head" data-a11y-drag>
       <span class="a11y-grip" aria-hidden="true"></span>
-      <span class="a11y-badge" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false">
-      <circle cx="16" cy="6.6" r="2.9" fill="currentColor" />
-      <path d="M6.5 11.6h19" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
-      <path d="M12.6 12.4h6.8v6.4l1 8.3M12.6 12.4v6.4l-1 8.3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M12.6 13.5h6.8v5.2h-6.8z" fill="currentColor" />
-    </svg></span>
+      <img class="a11y-star" src="/assets/illustrations/star.png" alt="" width="96" height="107" aria-hidden="true" />
       <h2 id="a11y-title" class="a11y-title" tabindex="-1">Recursos assistivos</h2>
       <button type="button" class="a11y-close" data-a11y-close>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
@@ -171,10 +166,12 @@ const sizeSteps = FONT_SCALES.length - 1;
 
   /* ---------- Painel ---------- */
   .a11y-panel {
-    position: fixed; z-index: 960; top: 12px; right: 12px; bottom: 12px;
-    width: min(400px, calc(100vw - 24px));
+    /* janela compacta, à direita e centralizada na altura; pode ser arrastada (scripts/a11y: translate) */
+    --ph: min(580px, calc(100dvh - 32px));
+    position: fixed; z-index: 960; right: 16px; top: 50%; margin-top: calc(var(--ph) / -2);
+    width: min(352px, calc(100vw - 32px)); height: var(--ph);
     display: flex; flex-direction: column; overflow: hidden;
-    background: #fbfaf8; color: #171717; border: 1px solid rgb(23 23 23 / 0.12); border-radius: 20px;
+    background: #fbfaf8; color: #171717; border: 1px solid rgb(23 23 23 / 0.14); border-radius: 18px;
     font-family: 'Metropolis', system-ui, sans-serif; font-size: 16px; line-height: 1.3; letter-spacing: normal;
     font-weight: 400; text-align: left;
     opacity: 0; transform: translateX(24px);
@@ -184,30 +181,32 @@ const sizeSteps = FONT_SCALES.length - 1;
   .a11y-panel.is-open { opacity: 1; transform: none; }
   .a11y-panel :focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
 
-  /* Topo: faixa #171717 como a barra do site, com o símbolo no quadrado azul do botão */
+  /* Topo: faixa cinza-clara e baixa, com a estrela da identidade em branco.
+     No computador é a "alça" da janela: arrastando por ela, o painel vai para qualquer lugar da tela. */
   .a11y-head {
-    flex: none; position: relative; display: flex; align-items: center; gap: 12px;
-    padding: 16px 12px 16px 20px; background: #171717; color: #fff;
+    flex: none; position: relative; display: flex; align-items: center; gap: 10px;
+    min-height: 52px; padding: 4px 4px 4px 16px; background: #e6e4e0; color: #171717;
   }
   .a11y-grip { display: none; }
-  .a11y-badge {
-    flex: none; width: 34px; height: 34px; display: grid; place-items: center;
-    background: #102f82; color: #fff; border-radius: 9px;
-  }
-  .a11y-badge svg { width: 64%; height: 64%; }
-  .a11y-title { flex: 1; margin: 0; font-weight: 700; font-size: 19px; line-height: 1.2; letter-spacing: -0.005em; }
+  .a11y-star { flex: none; width: 20px; height: auto; filter: brightness(0) invert(1); }
+  .a11y-title { flex: 1; margin: 0; font-weight: 700; font-size: 16px; line-height: 1.2; letter-spacing: 0; }
   .a11y-title:focus { outline: none; }
-  .a11y-title:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+  .a11y-title:focus-visible { outline: 2px solid #171717; outline-offset: 4px; border-radius: 4px; }
   .a11y-close {
     flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
-    border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer;
+    border: 0; border-radius: 50%; background: transparent; color: #171717; cursor: pointer;
     transition: background-color 200ms ease;
   }
-  .a11y-close:hover { background: rgb(255 255 255 / 0.12); }
-  .a11y-panel .a11y-close:focus-visible { outline: 2px solid #fff; outline-offset: 0; }
-  .a11y-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .a11y-close:hover { background: rgb(23 23 23 / 0.08); }
+  .a11y-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  @media (min-width: 768px) and (hover: hover) {
+    .a11y-head { cursor: grab; touch-action: none; user-select: none; }
+    .a11y-panel.is-dragging .a11y-head { cursor: grabbing; }
+    .a11y-head .a11y-close { cursor: pointer; }
+  }
+  .a11y-panel.is-dragging { transition: none; }
 
-  .a11y-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 24px; -webkit-overflow-scrolling: touch; }
+  .a11y-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px 16px 20px; -webkit-overflow-scrolling: touch; }
   .a11y-note { margin: 22px 4px 0; font-size: 12.5px; line-height: 1.5; color: #5c5c5c; }
 
   .a11y-cat { margin-top: 22px; }
@@ -216,22 +215,22 @@ const sizeSteps = FONT_SCALES.length - 1;
     margin: 0 4px 12px; font-weight: 500; font-size: 12px; line-height: 1.2;
     letter-spacing: 0.1em; text-transform: uppercase; color: #5c5c5c;
   }
-  .a11y-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .a11y-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .a11y-grid > li { display: flex; min-width: 0; }
 
   /* ---------- Cards ---------- */
   .a11y-card {
-    position: relative; flex: 1; min-width: 0; min-height: 104px;
+    position: relative; flex: 1; min-width: 0; min-height: 92px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    padding: 16px 10px 14px; margin: 0;
+    padding: 14px 8px 12px; margin: 0;
     background: #fff; color: #171717; border: 1px solid rgb(23 23 23 / 0.16); border-radius: 14px;
     font: inherit; text-align: center; cursor: pointer;
     transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
   }
   button.a11y-card:hover { border-color: #171717; }
   .a11y-card__icon { display: grid; place-items: center; }
-  .a11y-ico { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .a11y-card__label { font-weight: 500; font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+  .a11y-ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .a11y-card__label { font-weight: 500; font-size: 13.5px; line-height: 1.25; overflow-wrap: anywhere; }
   .a11y-card__hint { font-size: 12px; line-height: 1.35; color: #5c5c5c; }
   /* Estado: o card ativo inverte (#171717) E ganha a marca de seleção no canto (não depende só da cor).
      O inativo mostra um círculo vazio no mesmo lugar. */
@@ -280,15 +279,15 @@ const sizeSteps = FONT_SCALES.length - 1;
   @media (max-width: 767px) {
     .a11y-fab { --fab: 48px; right: 10px; border-radius: 12px; }
     .a11y-panel {
-      top: auto; left: 0; right: 0; bottom: 0; width: 100%;
-      height: min(78vh, 680px); height: min(78dvh, 680px); max-height: calc(100dvh - 24px);
+      top: auto; left: 0; right: 0; bottom: 0; width: 100%; margin-top: 0; translate: none !important;
+      height: min(66vh, 600px); height: min(66dvh, 600px); max-height: calc(100dvh - 24px);
       border-radius: 22px 22px 0 0; border-bottom: 0;
       transform: translateY(100%); opacity: 1;
       transition: transform 360ms cubic-bezier(0.2, 0, 0, 1), visibility 0s;
     }
     .a11y-panel.is-open { transform: none; }
-    .a11y-head { padding: 22px 10px 14px 16px; }
-    .a11y-grip { display: block; position: absolute; top: 7px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: rgb(255 255 255 / 0.35); }
+    .a11y-head { padding: 14px 4px 4px 16px; min-height: 60px; }
+    .a11y-grip { display: block; position: absolute; top: 7px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: rgb(23 23 23 / 0.22); }
     .a11y-body { padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); }
     .a11y-card { min-height: 96px; padding: 14px 8px 12px; }
   }
