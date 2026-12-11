@@ -24,8 +24,9 @@ def js(m):
         names, dep = mm.group(1), mm.group(2)
         chunk=open(os.path.join(dist,'_astro',dep)).read()
         ex=re.search(r'export\{([^}]*)\};?\s*$',chunk)
-        assert ex and 'import' not in chunk[:200], 'pedaco inesperado: '+dep
-        body=chunk[:ex.start()]
+        assert ex, 'pedaco inesperado: '+dep
+        # pedacos que importam outros pedacos (ex.: config/a11y): resolvidos do mesmo jeito, dentro do escopo
+        body=re.sub(r'import\{([^}]*)\}from"\./([\w.\-]+\.js)";?',merge,chunk[:ex.start()])
         ret=','.join(f'{x.split(" as ")[1].strip()}:{x.split(" as ")[0].strip()}' if ' as ' in x else f'{x.strip()}:{x.strip()}' for x in ex.group(1).split(','))
         binds=','.join(f'{x.split(" as ")[0].strip()}:{x.split(" as ")[1].strip()}' if ' as ' in x else x.strip() for x in names.split(','))
         return f'const {{{binds}}}=(()=>{{{body};return {{{ret}}}}})();'
