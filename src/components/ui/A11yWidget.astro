@@ -36,7 +36,7 @@ const icon = (n: IconName) => `<svg class="a11y-ico" viewBox="0 0 24 24" aria-hi
 const sizeSteps = FONT_SCALES.length - 1;
 ---
 <div class="a11y" data-a11y>
-  <!-- Botão flutuante (azul da referência, #102F82) com o símbolo de acessibilidade em branco -->
+  <!-- Botão flutuante preto (#171717, pedido do Armenson em 13/12; antes azul #102F82) com o símbolo de acessibilidade em branco -->
   <button type="button" class="a11y-fab" data-a11y-open aria-expanded="false" aria-controls="a11y-panel">
     <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
       <circle cx="16" cy="6.6" r="2.9" fill="currentColor" />
@@ -152,7 +152,9 @@ const sizeSteps = FONT_SCALES.length - 1;
     position: fixed; z-index: 950; right: 0; top: 40%;
     width: var(--fab); height: var(--fab); margin-top: calc(var(--fab) / -2);
     display: grid; place-items: center; padding: 0;
-    background: #102f82; color: #fff; border: 0; border-radius: 14px 0 0 14px; cursor: pointer;
+    background: #171717; color: #fff; border-radius: 14px 0 0 14px; cursor: pointer;
+    /* contorno branco fino: mantém o botão visível sobre o menu e o rodapé, que também são #171717 */
+    border: 1px solid rgb(255 255 255 / 0.6); border-right: 0;
     transform-origin: right center;
     -webkit-tap-highlight-color: transparent;
     transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), opacity 400ms ease;
@@ -165,8 +167,8 @@ const sizeSteps = FONT_SCALES.length - 1;
     .a11y-fab:hover svg { transform: scale(1.04); }
   }
   .a11y-fab:active { transform: scale(0.96); }
-  /* anel duplo (branco + azul): visível tanto no papel claro quanto no #171717 */
-  .a11y-fab:focus-visible { outline: 3px solid #102f82; outline-offset: -6px; box-shadow: inset 0 0 0 3px #fff; }
+  /* foco: anel branco por dentro (visível no papel claro e no #171717) */
+  .a11y-fab:focus-visible { outline: 2px solid #171717; outline-offset: -8px; box-shadow: inset 0 0 0 3px #fff; }
 
   /* ---------- Painel ---------- */
   .a11y-panel {
