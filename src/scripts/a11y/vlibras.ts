@@ -18,7 +18,7 @@ const SRC = 'https://vlibras.gov.br/app/vlibras-plugin.js';
 const ROOT = 'https://vlibras.gov.br/app';
 const APP_ID = 'vlibras-app-root';
 
-interface VLibrasWidgetGlobal { initBtn?: HTMLButtonElement; open?: () => void }
+interface VLibrasWidgetGlobal { initBtn?: HTMLButtonElement; open?: () => void; access?: HTMLElement }
 declare global {
   interface Window {
     VLibras?: { Widget: new (opts: Record<string, string>) => unknown };
@@ -63,13 +63,19 @@ function waitFor(test: () => boolean, ms: number) {
 }
 
 const appRoot = () => document.getElementById(APP_ID);
-export const librasOpen = () => appRoot()?.getAttribute('data-active') === 'true';
+/**
+ * Estado real da janela. Atenção: o atributo data-active da janela NÃO volta para "false" quando o visitante
+ * fecha pelo X (o VLibras só muda o estado interno). O sinal confiável é o botão oficial (escondido pelo
+ * site): o próprio VLibras o esconde (display: none) enquanto a janela está aberta e o mostra (flex) ao fechar.
+ */
+export const librasOpen = () => !!appRoot() && window.VLibrasWidget?.access?.style.display === 'none';
 
 /** Acompanha a janela do VLibras: avisa os botões e, ao fechar, devolve o foco para quem abriu. */
 let watching = false;
 let lastTrigger: HTMLElement | null = null;
 function watchApp() {
-  if (watching) return;
+  const access = window.VLibrasWidget?.access;
+  if (watching || !access) return;
   watching = true;
   let was = librasOpen();
   const check = () => {
@@ -84,19 +90,8 @@ function watchApp() {
       if (!a || a === document.body || a === appRoot()) (lastTrigger ?? triggers[0])?.focus({ preventScroll: true });
     }
   };
-  const mo = new MutationObserver(check);
-  const attach = () => {
-    const r = appRoot();
-    if (!r) return false;
-    mo.observe(r, { attributes: true, attributeFilter: ['data-active'] });
-    check();
-    return true;
-  };
-  // a janela só é criada na primeira abertura
-  if (!attach()) {
-    const bodyMo = new MutationObserver(() => { if (attach()) bodyMo.disconnect(); });
-    bodyMo.observe(document.body, { childList: true });
-  }
+  new MutationObserver(check).observe(access, { attributes: true, attributeFilter: ['style'] });
+  check();
 }
 
 /** Abre a tradução (pelos dois caminhos). Devolve false se o VLibras não pôde ser carregado. */
@@ -108,7 +103,8 @@ export async function openLibras(from?: HTMLElement | null): Promise<boolean> {
   if (!ok) return false;
   if (librasOpen()) return true;
   const w = window.VLibrasWidget!;
-  // initBtn é o elemento oficial exposto pela documentação; open() é o mesmo atalho usado por ele
+  // initBtn é o elemento oficial exposto pela documentação; open() é o mesmo atalho usado por ele.
+  // Ele reabre a janela também depois de fechada pelo X (o VLibras reage a cada novo aviso de "ativo").
   if (w.initBtn) w.initBtn.click(); else w.open?.();
   return true;
 }
