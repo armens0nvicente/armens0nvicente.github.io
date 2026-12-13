@@ -13,10 +13,41 @@ let active = false;
 let speaking: HTMLElement | null = null;
 let voice: SpeechSynthesisVoice | null = null;
 
+/**
+ * Escolhe a voz mais natural que o aparelho do visitante oferece em português.
+ * A voz vem do navegador/sistema (não do site): Edge tem as vozes "Natural" (Francisca, Thalita, Antonio),
+ * Chrome tem a do Google, iPhone/Mac têm as versões "aprimoradas" (Luciana etc.). Sem nenhuma delas,
+ * fica a primeira voz em português, como antes.
+ */
+function score(v: SpeechSynthesisVoice) {
+  const lang = v.lang.replace('_', '-').toLowerCase();
+  const n = v.name.toLowerCase();
+  let s = lang === 'pt-br' ? 100 : lang.startsWith('pt') ? 50 : -1000;
+  if (/natural|neural|online/.test(n)) s += 40;
+  if (/premium|enhanced|aprimorad|siri/.test(n)) s += 35;
+  if (/google/.test(n)) s += 30;
+  if (/francisca|thalita|antonio|luciana|fernanda|felipe/.test(n)) s += 20;
+  if (/espeak|desktop|\bmaria\b|\bdaniel\b|heloisa/.test(n) && !/natural|online/.test(n)) s -= 20;
+  return s;
+}
+
 function pickVoice() {
-  const voices = speechSynthesis.getVoices();
-  voice = voices.find((v) => v.lang === 'pt-BR' || v.lang === 'pt_BR')
-    ?? voices.find((v) => v.lang.toLowerCase().startsWith('pt')) ?? null;
+  const voices = speechSynthesis.getVoices().filter((v) => score(v) > 0);
+  voice = voices.sort((a, b) => score(b) - score(a))[0] ?? null;
+}
+
+/** Divide em frases (até ~220 caracteres): a entonação fica mais natural e o Chrome não corta leituras longas. */
+function chunks(text: string): string[] {
+  // só quebra depois de pontuação seguida de espaço (números como 63.672.055 ficam inteiros)
+  const parts = text.split(/(?<=[.!?…;:])\s+/).map((p) => p + ' ');
+  const out: string[] = [];
+  let cur = '';
+  for (const p of parts) {
+    if ((cur + p).length > 220 && cur) { out.push(cur.trim()); cur = ''; }
+    cur += p;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
 }
 
 function textOf(el: Element): string {
@@ -37,13 +68,17 @@ function mark(el: HTMLElement | null) {
 export function speak(text: string, el: HTMLElement | null = null) {
   if (!supported() || !text) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.slice(0, 4000));
-  u.lang = 'pt-BR';
-  if (voice) u.voice = voice;
-  u.rate = 1;
-  u.onend = u.onerror = () => { if (speaking === el) mark(null); };
+  const list = chunks(text.slice(0, 4000));
   mark(el);
-  speechSynthesis.speak(u);
+  list.forEach((t, i) => {
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = voice?.lang ?? 'pt-BR';
+    if (voice) u.voice = voice;
+    u.rate = 1;
+    if (i === list.length - 1) u.onend = () => { if (speaking === el) mark(null); };
+    u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled' && speaking === el) mark(null); };
+    speechSynthesis.speak(u);
+  });
 }
 
 export function stopSpeaking() {
