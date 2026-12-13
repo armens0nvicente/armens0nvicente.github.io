@@ -4,7 +4,7 @@
  */
 export const cv = {
   pageTitle: 'Currículo | Armenson Vicente',
-  description: 'Currículo de Armenson Vicente, designer multidisciplinar em Recife, Pernambuco.',
+  description: 'Currículo de Armenson Vicente, designer gráfico e ilustrador em Recife, Pernambuco.',
   intro: {
     over: 'Meu nome é',
     name: 'Armenson Vicente',
@@ -39,7 +39,7 @@ export const cv = {
     {
       // pedido do Armenson (10/12): datas corrigidas por ele (10/2024 a 03/2025); cargo e texto a partir do PDF do currículo
       company: 'Elife', role: 'Estagiário de CRM', period: '10/2024 - 03/2025', mode: 'América Latina',
-      desc: 'Gestão de relacionamento digital, community management e customer experience (CX) para marcas como Friboi, Seara, Delícia e Primor, com redação criativa e monitoramento da reputação das marcas.',
+      desc: 'Gestão de relacionamento digital, community management e Customer Experience (CX) para marcas como Friboi, Seara, Delícia e Primor, com redação criativa e monitoramento da reputação das marcas.',
     },
     {
       // texto a partir da resposta do Armenson (09/12): "fiz tudo o que um designer faz, mas voltado para hotéis e pousadas"

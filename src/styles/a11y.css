@@ -11,10 +11,10 @@
 @font-face { font-family: 'Atkinson Hyperlegible'; src: url('/assets/fonts/atkinson-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 
 /* ---------- Controle de texto ---------- */
-html[data-a11y-font] body :not(.a11y, .a11y *, svg, svg *) {
+html[data-a11y-font] body :not(.a11y, .a11y *, #vlibras-app-root, #vlibras-access-wrapper, svg, svg *) {
   font-family: 'Atkinson Hyperlegible', Verdana, Tahoma, sans-serif !important;
 }
-html[data-a11y-bold] body :not(.a11y, .a11y *, svg, svg *) { font-weight: 700 !important; }
+html[data-a11y-bold] body :not(.a11y, .a11y *, #vlibras-app-root, #vlibras-access-wrapper, svg, svg *) { font-weight: 700 !important; }
 
 /* Texto alterado (tamanho, fonte, negrito, espaços): a foto do Sobre, que acompanha a altura do texto,
    fica no tamanho original, sem invadir o texto */
@@ -35,11 +35,11 @@ html[data-a11y-font-size] :is(.sk__link, .sk__cap, .sk__turn) { display: none !i
 html[data-a11y-font-size] .sk__pill { flex: 0 1 auto; max-width: 100%; height: auto; min-height: var(--rh); padding-block: 0.4em; white-space: normal; }
 
 /* Espaçamentos: o nível 3 alcança os valores do critério 1.4.12 da WCAG (letras 0,12em, palavras 0,16em, linhas 1,5+) */
-html[data-a11y-letter='1'] body :not(.a11y, .a11y *) { letter-spacing: 0.04em !important; word-spacing: 0.06em !important; }
-html[data-a11y-letter='2'] body :not(.a11y, .a11y *) { letter-spacing: 0.08em !important; word-spacing: 0.11em !important; }
-html[data-a11y-letter='3'] body :not(.a11y, .a11y *) { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+html[data-a11y-letter='1'] body :not(.a11y, .a11y *, #vlibras-app-root, #vlibras-access-wrapper) { letter-spacing: 0.04em !important; word-spacing: 0.06em !important; }
+html[data-a11y-letter='2'] body :not(.a11y, .a11y *, #vlibras-app-root, #vlibras-access-wrapper) { letter-spacing: 0.08em !important; word-spacing: 0.11em !important; }
+html[data-a11y-letter='3'] body :not(.a11y, .a11y *, #vlibras-app-root, #vlibras-access-wrapper) { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
 /* linhas: só blocos de leitura (o título do topo fica fora, ele é posicionado dentro da moldura das ondas) */
-html[data-a11y-line] body :is(p, li, dd, dt, blockquote, figcaption, label, td, th, h2, h3, h4, h5, h6):not(.a11y, .a11y *) { line-height: var(--a11y-lh) !important; }
+html[data-a11y-line] body :is(p, li, dd, dt, blockquote, figcaption, label, td, th, h2, h3, h4, h5, h6):not(.a11y, .a11y *, #vlibras-app-root, #vlibras-access-wrapper) { line-height: var(--a11y-lh) !important; }
 html[data-a11y-line='1'] { --a11y-lh: 1.5; }
 html[data-a11y-line='2'] { --a11y-lh: 1.8; }
 html[data-a11y-line='3'] { --a11y-lh: 2.1; }
@@ -53,7 +53,7 @@ html[data-a11y-contrast='light'] { --a11y-bg: #fff; --a11y-fg: #171717; --a11y-l
 html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body {
   background: var(--a11y-bg) !important; color: var(--a11y-fg) !important;
 }
-html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body :not(.a11y, .a11y *, .splash, .splash *, img, video, picture, svg, svg *, iframe, .vfade, .vfade *) {
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body :not(.a11y, .a11y *, #vlibras-app-root, #vlibras-access-wrapper, .splash, .splash *, img, video, picture, svg, svg *, iframe, .vfade, .vfade *) {
   background-color: transparent !important; background-image: none !important; color: var(--a11y-fg) !important;
   -webkit-text-fill-color: currentColor !important; border-color: var(--a11y-line) !important;
 }
@@ -87,7 +87,7 @@ html[data-a11y-color='low'] { --a11y-fc: saturate(0.4); }
 html[data-a11y-color='gray'] { --a11y-fc: grayscale(1); }
 /* Aplicado a cada bloco da página (não ao <html>): o painel e o botão azul ficam fora.
    Modais abertos ficam na camada superior do navegador e por isso recebem o filtro direto. */
-html:is([data-a11y-contrast='invert'], [data-a11y-color]) body > :not(.a11y, script, style),
+html:is([data-a11y-contrast='invert'], [data-a11y-color]) body > :not(.a11y, script, style, #vlibras-app-root, #vlibras-access-wrapper),
 html:is([data-a11y-contrast='invert'], [data-a11y-color]) dialog[open] {
   filter: var(--a11y-fi,) var(--a11y-fc,);
 }
@@ -136,3 +136,9 @@ html[data-a11y-motion] ::backdrop {
   animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important; transition-delay: 0s !important;
 }
+
+/* ---------- VLibras ----------
+   O botão flutuante oficial do VLibras fica escondido: o site já tem o botão "Tradução para Libras", que o aciona
+   (scripts/a11y/vlibras.ts). A janela do VLibras (#vlibras-app-root) não é tocada: avatar, controles e créditos
+   ficam exatamente como a ferramenta oficial entrega. */
+#vlibras-access-wrapper { display: none !important; }

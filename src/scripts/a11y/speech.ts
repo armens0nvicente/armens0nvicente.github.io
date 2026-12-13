@@ -88,7 +88,7 @@ export function stopSpeaking() {
 
 const onClick = (e: MouseEvent) => {
   const t = e.target as HTMLElement;
-  if (!active || !t || t.closest('.a11y')) return;
+  if (!active || !t || t.closest('.a11y, #vlibras-app-root, #vlibras-access-wrapper')) return;
   const sel = window.getSelection()?.toString().trim();
   if (sel) return speak(sel);
   const img = t.closest('img[alt]') as HTMLImageElement | null;
@@ -98,7 +98,7 @@ const onClick = (e: MouseEvent) => {
 };
 const onFocus = (e: FocusEvent) => {
   const t = e.target as HTMLElement;
-  if (!active || !t?.matches?.('a, button, [role="button"], input, select, textarea, summary') || t.closest('.a11y')) return;
+  if (!active || !t?.matches?.('a, button, [role="button"], input, select, textarea, summary') || t.closest('.a11y, #vlibras-app-root, #vlibras-access-wrapper')) return;
   // só por teclado: no clique, o próprio clique já lê
   if (!t.matches(':focus-visible')) return;
   speak(textOf(t), t);

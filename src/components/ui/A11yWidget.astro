@@ -1,6 +1,7 @@
 ---
 /**
- * Ferramenta de acessibilidade: botão azul fixo na lateral direita + painel com os recursos.
+ * Ferramenta de acessibilidade: dois botões pretos fixos na lateral direita (Recursos assistivos e Tradução
+ * para Libras) + painel com os recursos. O botão de Libras abre o VLibras (scripts/a11y/vlibras.ts).
  * Recursos, categorias e níveis: src/config/a11y.ts · Efeitos na página: src/styles/a11y.css
  * Comportamento: src/scripts/a11y/ (estado, painel, tamanho do texto, régua/máscara, leitura em voz alta).
  *
@@ -9,6 +10,9 @@
  * Tudo aqui dentro fica fora dos efeitos visuais (contraste, fonte, tamanho), para o painel continuar legível.
  */
 import { CATEGORIES, FONT_SCALES, type IconName } from '../../config/a11y';
+
+/** Símbolo de Libras (Material Symbols "sign_language", Apache 2.0), viewBox 0 -960 960 960 */
+const LIBRAS_PATH = 'M456-39 101-72q-13-2-21-11.5T74-105q1-13 10.5-21t22.5-6l160 14 25-90-228-45q-12-2-19-12.5T40-288q2-12 12.5-19t22.5-5l234 46 23-82-266-74q-12-3-18-14t-3-23q3-12 14-18t23-3l266 74 22-79-182-95q-11-6-15-18t2-23q6-11 18-14.5t23 2.5l255 133 4-89q1-15 8-28t18-22q9-8 20-11t21-2q10 1 18 6t12 15l93 217q8 17 9 36t-4 38l-53 189q-15 54-60 85.5T456-39Zm249-280q5-19 9.5-38.5T711-395L603-646l69-28-84-204q-5-11 0-22.5t16-16.5q11-5 22.5-.5T643-901l110 266 60-66q10-11 23.5-16t27.5-4q12 1 22.5 5t18.5 12q8 8 10.5 17t-.5 19l-68 224q-5 18-16 33t-27 26l-99 66ZM499-682 393-836q-7-11-5-22.5t13-18.5q10-8 22-6t19 13l128 185q-17-6-35.5-5.5T499-682Zm-65 117-57-29-95-113q-8-10-7-22t11-20q10-8 22-7t20 11l110 132q-3 12-3.5 24t-.5 24Z';
 
 // Ícones de linha (24 × 24, traço 1,7), no mesmo desenho dos ícones do rodapé
 const ICONS: Record<IconName, string> = {
@@ -31,21 +35,33 @@ const ICONS: Record<IconName, string> = {
   speak: '<path d="M4 9.5h3l4.5-4v13L7 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.5 7.5 0 0 1 0 11"/>',
   motion: '<circle cx="12" cy="12" r="8.5"/><path d="M10 8.8v6.4M14 8.8v6.4"/>',
   reset: '<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/>',
+  // símbolo de Libras (mãos sinalizando): Material Symbols "sign_language", licença Apache 2.0
+  libras: `<g transform="translate(0 24) scale(.025)"><path d="${LIBRAS_PATH}" fill="currentColor" stroke="none"/></g>`,
 };
 const icon = (n: IconName) => `<svg class="a11y-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n]}</svg>`;
 const sizeSteps = FONT_SCALES.length - 1;
 ---
 <div class="a11y" data-a11y>
-  <!-- Botão flutuante preto (#171717, pedido do Armenson em 13/12; antes azul #102F82) com o símbolo de acessibilidade em branco -->
-  <button type="button" class="a11y-fab" data-a11y-open aria-expanded="false" aria-controls="a11y-panel">
-    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <circle cx="16" cy="6.6" r="2.9" fill="currentColor" />
-      <path d="M6.5 11.6h19" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
-      <path d="M12.6 12.4h6.8v6.4l1 8.3M12.6 12.4v6.4l-1 8.3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M12.6 13.5h6.8v5.2h-6.8z" fill="currentColor" />
-    </svg>
-    <span class="visually-hidden">Acessibilidade: abrir recursos assistivos</span>
-  </button>
+  <!-- Dois botões flutuantes pretos (#171717), empilhados na lateral direita: Recursos assistivos e Libras.
+       O nome visível aparece ao passar o mouse ou focar pelo teclado (.a11y-tip); para leitores de tela o nome
+       vem do texto escondido de cada botão. -->
+  <div class="a11y-dock" data-a11y-dock>
+    <button type="button" class="a11y-fab" data-a11y-open aria-expanded="false" aria-controls="a11y-panel">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="6.6" r="2.9" fill="currentColor" />
+        <path d="M6.5 11.6h19" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M12.6 12.4h6.8v6.4l1 8.3M12.6 12.4v6.4l-1 8.3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M12.6 13.5h6.8v5.2h-6.8z" fill="currentColor" />
+      </svg>
+      <span class="visually-hidden">Recursos assistivos</span>
+      <span class="a11y-tip" aria-hidden="true">Recursos assistivos</span>
+    </button>
+    <button type="button" class="a11y-fab a11y-fab--libras" data-libras-open aria-expanded="false">
+      <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d={LIBRAS_PATH} fill="currentColor" /></svg>
+      <span class="visually-hidden">Tradução para Libras (VLibras)</span>
+      <span class="a11y-tip" aria-hidden="true">Tradução para Libras</span>
+    </button>
+  </div>
 
   <section id="a11y-panel" class="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden data-a11y-panel>
     <div class="a11y-head" data-a11y-drag>
@@ -82,6 +98,17 @@ const sizeSteps = FONT_SCALES.length - 1;
                   </div>
                   <span class="a11y-dots" aria-hidden="true">{Array.from({ length: sizeSteps }, () => <i />)}</span>
                 </div></li>
+              );
+              if (f.kind === 'action') return (
+                <li class="a11y-wide">
+                  <button type="button" class="a11y-card a11y-card--action" data-a11y-action={f.key}
+                    aria-describedby={f.hint ? `a11y-hint-${f.key}` : undefined}>
+                    <span class="a11y-card__icon" set:html={icon(f.icon)} />
+                    <span class="a11y-card__label">{f.label}</span>
+                    {f.hint && <span id={`a11y-hint-${f.key}`} class="a11y-card__hint">{f.hint}</span>}
+                    <svg class="a11y-card__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                  </button>
+                </li>
               );
               if (f.kind === 'level') return (
                 <li>
@@ -145,30 +172,55 @@ const sizeSteps = FONT_SCALES.length - 1;
 </script>
 
 <style is:global>
-  /* ---------- Botão flutuante ---------- */
-  .a11y-fab {
+  /* ---------- Botões flutuantes (Recursos assistivos + Libras) ---------- */
+  /* Os dois ficam num "dock" encostado na borda direita, um pouco acima do meio (pedido do Armenson, 11/12),
+     com o mesmo tamanho, a mesma cor e 8 px entre eles. */
+  .a11y-dock {
     --fab: 52px;
-    /* encostado na borda direita, junto da barra de rolagem, um pouco acima do meio (pedido do Armenson, 11/12) */
     position: fixed; z-index: 950; right: 0; top: 40%;
-    width: var(--fab); height: var(--fab); margin-top: calc(var(--fab) / -2);
+    display: flex; flex-direction: column; gap: 8px;
+    transform: translateY(calc(var(--fab) * -1 - 4px)); /* o par fica centrado na mesma altura do botão antigo */
+    transition: opacity 400ms ease;
+  }
+  /* só aparecem depois da abertura (pedido do Armenson, 11/12); até lá ficam fora do Tab também */
+  html.intro-play:not(.intro-done) .a11y-dock { visibility: hidden; opacity: 0; }
+  .a11y-fab {
+    position: relative; flex: none;
+    width: var(--fab); height: var(--fab);
     display: grid; place-items: center; padding: 0;
     background: #171717; color: #fff; border-radius: 14px 0 0 14px; cursor: pointer;
     /* contorno branco fino: mantém o botão visível sobre o menu e o rodapé, que também são #171717 */
     border: 1px solid rgb(255 255 255 / 0.6); border-right: 0;
     transform-origin: right center;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), opacity 400ms ease;
+    transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
   }
-  /* só aparece depois da abertura (pedido do Armenson, 11/12); até lá fica fora do Tab também */
-  html.intro-play:not(.intro-done) .a11y-fab { visibility: hidden; opacity: 0; }
   .a11y-fab svg { width: 62%; height: 62%; transition: transform 220ms cubic-bezier(0.2, 0, 0, 1); }
+  .a11y-fab--libras svg { width: 56%; height: 56%; }
   @media (hover: hover) {
     .a11y-fab:hover { transform: scale(1.06); }
     .a11y-fab:hover svg { transform: scale(1.04); }
   }
   .a11y-fab:active { transform: scale(0.96); }
+  .a11y-fab[aria-busy='true'] svg { opacity: 0.55; }
   /* foco: anel branco por dentro (visível no papel claro e no #171717) */
   .a11y-fab:focus-visible { outline: 2px solid #171717; outline-offset: -8px; box-shadow: inset 0 0 0 3px #fff; }
+
+  /* Nome do botão ao passar o mouse ou focar pelo teclado: etiqueta preta à esquerda */
+  .a11y-tip {
+    position: absolute; right: calc(100% + 10px); top: 50%;
+    padding: 8px 12px; border-radius: 10px; white-space: nowrap; pointer-events: none;
+    background: #171717; color: #fff; border: 1px solid rgb(255 255 255 / 0.6);
+    font: 500 13px/1.2 'Metropolis', system-ui, sans-serif; letter-spacing: 0.01em;
+    opacity: 0; transform: translate(6px, -50%);
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (hover: hover) {
+    .a11y-fab:hover .a11y-tip { opacity: 1; transform: translate(0, -50%); transition-delay: 120ms; }
+  }
+  .a11y-fab:focus-visible .a11y-tip { opacity: 1; transform: translate(0, -50%); }
+  /* com o painel aberto, a etiqueta do botão de recursos sairia por cima dele */
+  .a11y-fab[aria-expanded='true'] .a11y-tip { display: none; }
 
   /* ---------- Painel ---------- */
   .a11y-panel {
@@ -252,6 +304,19 @@ const sizeSteps = FONT_SCALES.length - 1;
   }
   .a11y-panel .a11y-card[aria-pressed='true']:focus-visible { outline-color: #102f82; outline-width: 3px; }
 
+  /* Card de ação (Tradução para Libras): largo, ícone à esquerda e seta de "abrir" à direita */
+  .a11y-card--action {
+    flex-direction: row; justify-content: flex-start; flex-wrap: wrap; gap: 4px 12px;
+    min-height: 0; padding: 14px 44px 14px 14px; text-align: left;
+  }
+  .a11y-card--action .a11y-card__icon { grid-row: span 2; }
+  .a11y-card--action .a11y-card__label { flex: 1; font-size: 14px; font-weight: 700; }
+  .a11y-card--action .a11y-card__hint { flex-basis: 100%; padding-left: 36px; }
+  .a11y-card__go {
+    position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px;
+    fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  }
+
   /* Indicador de nível (pontos): preenchidos = nível atual. Também lido pelos leitores de tela. */
   .a11y-dots { display: flex; gap: 5px; }
   .a11y-dots i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0.55; }
@@ -283,7 +348,8 @@ const sizeSteps = FONT_SCALES.length - 1;
 
   /* ---------- Celular: o painel sobe a partir da parte de baixo ---------- */
   @media (max-width: 767px) {
-    .a11y-fab { --fab: 48px; right: 0; border-radius: 12px 0 0 12px; }
+    .a11y-dock { --fab: 48px; }
+    .a11y-fab { border-radius: 12px 0 0 12px; }
     .a11y-panel {
       top: auto; left: 0; right: 0; bottom: 0; width: 100%; margin-top: 0; translate: none !important;
       height: min(66vh, 600px); height: min(66dvh, 600px); max-height: calc(100dvh - 24px);

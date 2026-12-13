@@ -247,8 +247,8 @@ export const projects: Project[] = [
     filters: ['branding'],
     tools: ['Adobe Illustrator', 'Adobe Photoshop'],
     description: [
-      'Identidade visual criada para Monique Barros, psicóloga recém-formada que decidiu investir na própria marca como primeiro passo para começar a atender seus clientes.',
-      'O desafio foi equilibrar credibilidade profissional e sensibilidade. A proposta partiu de quatro pilares, modernidade, minimalismo, acessibilidade e afeto, e foi desenvolvida no Adobe Illustrator e no Photoshop.',
+      'Identidade visual criada para Monique Barros, psicóloga recém-formada que decidiu investir na própria marca como primeiro passo para começar a atender seus pacientes.',
+      'O desafio foi equilibrar credibilidade profissional e sensibilidade. A proposta partiu de quatro pilares (modernidade, minimalismo, acessibilidade e afeto) e foi desenvolvida no Adobe Illustrator e no Photoshop.',
     ],
     cover: { src: '/assets/projects/monique-barros/cartoes.webp', alt: 'Cartões de visita da marca Monique Barros, em coral e pêssego, com o símbolo da fênix de asas abertas.', width: 1167, height: 869 },
     coverPosition: 'center',
@@ -338,7 +338,7 @@ export const projects: Project[] = [
     filters: ['eventos'],
     description: [
       'O Link Festival é um evento dedicado à acessibilidade digital e à construção de experiências mais inclusivas. Na edição de 2025, participei do desenvolvimento e da produção do evento.',
-      'Criei materiais gráficos como posts, brindes e banners e apoiei a produção, aplicando a linguagem visual do festival em diferentes pontos de contato com o público.',
+      'Criei materiais gráficos, como posts, brindes e banners, e levei a linguagem visual do festival a diferentes pontos de contato com o público.',
     ],
     // cores tiradas das próprias peças do evento: fundo grafite e o degradê da faixa inferior da marca Link
     palette: { bg: '#1B191A', ink: '#FFFFFF', accent: '#FD9720', soft: '#2A2728' },

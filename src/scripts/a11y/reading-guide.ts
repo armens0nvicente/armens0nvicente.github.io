@@ -20,7 +20,7 @@ const onPointer = (e: PointerEvent) => move(e.clientY);
 const onFocus = (e: FocusEvent) => {
   const t = e.target as HTMLElement;
   // só foco por teclado (um toque/clique já posiciona pelo ponteiro)
-  if (!t?.getBoundingClientRect || t.closest('.a11y') || !t.matches(':focus-visible')) return;
+  if (!t?.getBoundingClientRect || t.closest('.a11y, #vlibras-app-root, #vlibras-access-wrapper') || !t.matches(':focus-visible')) return;
   const r = t.getBoundingClientRect();
   // espera a rolagem que o navegador faz ao focar
   requestAnimationFrame(() => { const r2 = t.getBoundingClientRect(); move(r2.top + Math.min(r2.height, 60) / 2 || r.top); });

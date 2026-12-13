@@ -1,5 +1,5 @@
 /**
- * Ferramenta de acessibilidade (botão azul + painel). Fonte única dos recursos, categorias e níveis.
+ * Ferramenta de acessibilidade (botões pretos de Recursos assistivos e de Libras + painel). Fonte única dos recursos, categorias e níveis.
  * As preferências ficam no localStorage (chave A11Y_KEY) e viram atributos data-a11y-* no <html>
  * (ex.: data-a11y-contrast="dark"), lidos pelo CSS em src/styles/a11y.css.
  * O script do <head> (BaseLayout) aplica esses atributos antes da primeira pintura: sem "piscar".
@@ -47,13 +47,15 @@ export const FONT_SCALE_LIMITS: [string, number][] = [
 
 export type IconName =
   | 'font' | 'bold' | 'letter' | 'line' | 'sun' | 'moon' | 'invert' | 'sat-high' | 'sat-low' | 'gray'
-  | 'link' | 'heading' | 'cursor' | 'ruler' | 'mask' | 'speak' | 'motion' | 'reset' | 'text-size';
+  | 'link' | 'heading' | 'cursor' | 'ruler' | 'mask' | 'speak' | 'motion' | 'reset' | 'text-size' | 'libras';
 
 export type Feature =
   | { kind: 'toggle'; key: 'font' | 'bold' | 'links' | 'headings' | 'cursor' | 'ruler' | 'mask' | 'tts' | 'motion'; label: string; icon: IconName; hint?: string }
   | { kind: 'level'; key: 'letter' | 'line'; label: string; icon: IconName; levels: number }
   | { kind: 'choice'; key: 'contrast' | 'color'; value: string; label: string; icon: IconName }
-  | { kind: 'size'; key: 'fontSize'; label: string; icon: IconName };
+  | { kind: 'size'; key: 'fontSize'; label: string; icon: IconName }
+  /** ação que não é preferência salva: abre outra ferramenta (ex.: VLibras) */
+  | { kind: 'action'; key: 'libras'; label: string; icon: IconName; hint?: string };
 
 export const CATEGORIES: { id: string; title: string; features: Feature[] }[] = [
   {
@@ -79,6 +81,7 @@ export const CATEGORIES: { id: string; title: string; features: Feature[] }[] = 
   },
   {
     id: 'navegacao', title: 'Navegação e leitura', features: [
+      { kind: 'action', key: 'libras', label: 'Tradução para Libras', icon: 'libras', hint: 'Abre o VLibras, tradutor oficial e gratuito.' },
       { kind: 'toggle', key: 'cursor', label: 'Cursor ampliado', icon: 'cursor' },
       { kind: 'toggle', key: 'ruler', label: 'Régua de leitura', icon: 'ruler' },
       { kind: 'toggle', key: 'mask', label: 'Máscara de leitura', icon: 'mask' },

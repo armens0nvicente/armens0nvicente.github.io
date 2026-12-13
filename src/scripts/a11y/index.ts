@@ -3,6 +3,7 @@ import { setTextSize, textScalePercent } from './text-size';
 import { setReadingGuide } from './reading-guide';
 import { setSpeech, speechSupported, speak } from './speech';
 import { initPanelDrag } from './drag';
+import { initLibras, openLibras } from './vlibras';
 
 const root = document.documentElement;
 let prefs: A11yPrefs = { ...DEFAULT_PREFS };
@@ -129,6 +130,10 @@ export function initA11y() {
       update({ fontSize: n }, `Tamanho do texto: ${textScalePercent(n)}%.`);
       // o botão pode ficar desativado no limite: o foco vai para o outro, sem se perder
       if (b.disabled) steps.find((s) => s !== b)?.focus();
+    } else if (b.dataset.a11yAction === 'libras') {
+      // fecha o painel para as duas janelas não ficarem uma sobre a outra; ao fechar o VLibras, o foco volta ao botão de recursos
+      close(false);
+      startLibras(fab!);
     } else if (b.hasAttribute('data-a11y-reset')) {
       update({ ...DEFAULT_PREFS }, 'Configurações originais restauradas.');
     } else if (b.hasAttribute('data-a11y-close')) {
@@ -162,6 +167,19 @@ export function initA11y() {
     e.preventDefault();
     close(panel.contains(document.activeElement) || document.activeElement === fab);
   });
+
+  // ---------- Tradução para Libras (VLibras) ----------
+  const librasBtn = wrap.querySelector<HTMLButtonElement>('[data-libras-open]');
+  async function startLibras(from: HTMLElement) {
+    announce('Abrindo a tradução para Libras.');
+    const ok = await openLibras(from);
+    if (!ok) announce('Não foi possível carregar o VLibras agora. Verifique a conexão e tente novamente.');
+  }
+  librasBtn?.addEventListener('click', () => {
+    if (isOpen()) close(false);
+    startLibras(librasBtn);
+  });
+  initLibras(librasBtn ? [librasBtn] : [], (on) => { if (!on) announce('Tradução para Libras fechada.'); });
 
   // outra aba mudou as preferências: acompanha
   window.addEventListener('storage', (e) => {

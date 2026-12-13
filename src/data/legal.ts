@@ -25,12 +25,14 @@ export const infoPages: InfoPage[] = [
       { title: '3. Cookies e armazenamento local', paragraphs: [
         'O site não utiliza cookies, nem ferramentas de publicidade ou rastreamento.',
         'Para o funcionamento da navegação, são guardadas temporariamente no próprio navegador informações técnicas, como o filtro de projetos selecionado. Esses dados não identificam o visitante, não são enviados a nenhum servidor e são apagados ao encerrar a sessão de navegação.',
+        'As preferências escolhidas nos recursos assistivos (como tamanho do texto ou contraste) também ficam guardadas apenas no navegador do visitante, para continuarem valendo nas próximas visitas. Elas podem ser apagadas a qualquer momento pela opção "Restaurar configurações originais".',
       ] },
       { title: '4. Hospedagem', paragraphs: [
         'O site é hospedado no GitHub Pages, serviço do GitHub, Inc. Por motivos de segurança, o GitHub registra o endereço IP dos visitantes, conforme a sua própria política de privacidade. O responsável por este site não tem acesso a esses registros.',
       ] },
       { title: '5. Conteúdos de terceiros', paragraphs: [
         'Alguns projetos apresentam vídeos do YouTube e do Instagram. Esses conteúdos só são carregados quando o visitante opta por reproduzi-los; a partir desse momento, aplicam-se as políticas de privacidade das respectivas plataformas. Os vídeos do YouTube utilizam o modo de privacidade aprimorada.',
+        'A tradução para Libras utiliza o VLibras, ferramenta gratuita do Governo Federal. Ela só é carregada quando o visitante aciona a tradução; a partir desse momento, aplicam-se os termos e a política de privacidade do VLibras, que pede o consentimento do próprio visitante antes de coletar dados de uso.',
         'Os links para LinkedIn, Behance e outros sites externos abrem em uma nova aba e estão sujeitos às políticas de cada plataforma.',
       ] },
       { title: '6. Contato por e-mail', paragraphs: [
@@ -50,8 +52,13 @@ export const infoPages: InfoPage[] = [
     title: 'Acessibilidade',
     updated: 'Atualizada em dezembro de 2026',
     sections: [
-      { paragraphs: ['A acessibilidade digital faz parte da minha trajetória profissional, de campanhas como a do Itaú com a Hand Talk ao Link Festival. Por isso, quero que este portfólio também seja fácil de navegar para todas as pessoas.'] },
+      { paragraphs: [
+        'Acredito em um design que vai além do visual. Por isso, este portfólio conta com recursos assistivos e tradução automática para Libras, em busca de uma navegação mais inclusiva e acessível.',
+        'A acessibilidade digital faz parte da minha trajetória profissional, de campanhas como a do Itaú com a Hand Talk ao Link Festival, e quero que este site reflita esse compromisso.',
+      ] },
       { title: 'Recursos disponíveis neste site', list: [
+        'Botão "Recursos assistivos", na lateral direita da tela, com ajustes de texto, contraste, cores, cursor, régua e máscara de leitura, leitura em voz alta e pausa das animações. As escolhas ficam salvas no navegador.',
+        'Botão "Tradução para Libras", que abre o VLibras, tradutor automático oficial e gratuito do Governo Federal. A tradução também pode ser aberta pelo painel de recursos assistivos.',
         'Atalho "Pular para o conteúdo principal" para quem navega pelo teclado.',
         'Links, botões, cards de projeto e janelas acessíveis pelo teclado, com indicação visível de foco.',
         'Janelas de projetos e de informações que fecham pelo X, pela tecla Esc ou com um clique fora, devolvendo o foco para onde ele estava.',
@@ -61,7 +68,7 @@ export const infoPages: InfoPage[] = [
         'Faixa de recomendações que pausa com o mouse, com o foco do teclado ou com o toque.',
         'Vídeos de outras plataformas carregados só quando o visitante escolhe assistir.',
       ] },
-      { title: 'Limitações conhecidas', paragraphs: ['Este site ainda não passou por uma avaliação técnica completa de conformidade com as diretrizes WCAG, por isso não declaro conformidade total. Algumas peças dos projetos são imagens que contêm texto; os textos alternativos resumem esse conteúdo. As ondas e as palavras do topo da página ficam em movimento contínuo, sem opção de pausa.'] },
+      { title: 'Limitações conhecidas', paragraphs: ['Este site ainda não passou por uma avaliação técnica completa de conformidade com as diretrizes WCAG, por isso não declaro conformidade total. Algumas peças dos projetos são imagens que contêm texto; os textos alternativos resumem esse conteúdo. As animações do site ficam ativas por padrão e podem ser pausadas pela opção "Pausar animações" dos recursos assistivos. A tradução para Libras é automática e não substitui o trabalho de intérpretes humanos.'] },
       { title: 'Encontrou alguma dificuldade?', paragraphs: ['Se algo atrapalhou a sua navegação, me conte. Sua mensagem me ajuda a melhorar o site.'] },
     ],
   },
