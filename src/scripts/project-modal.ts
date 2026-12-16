@@ -1,5 +1,6 @@
 import type { Project, ContentBlock, Media } from '../data/projects';
-import { infoPages } from '../data/legal';
+import type { InfoPage } from '../data/legal';
+import { ui } from '../i18n/client';
 import { contact } from '../config/contact';
 
 /**
@@ -15,6 +16,7 @@ let dialog: HTMLDialogElement | null = null;
 let opener: HTMLElement | null = null;
 let closing = 0;
 let projects: Item[] = [];
+let infoPages: InfoPage[] = [];
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const color = (p: Item, v?: string) => (!v ? '' : v in (p.palette ?? {}) ? `var(--p-${v})` : v);
@@ -57,7 +59,7 @@ function linkButton(href: string, label: string, light = false, newTab = true) {
     + arrow(d).replace('%', 'fbtn__arr--in')
     + `<span class="fbtn__lw"><span class="fbtn__label">${esc(label)}</span></span><span class="fbtn__circle" aria-hidden="true"></span>`
     + arrow(d).replace('%', 'fbtn__arr--out')
-    + `<span class="visually-hidden">${newTab ? ' (abre em nova aba)' : ' (abre as opções de contato)'}</span></a>`;
+    + `<span class="visually-hidden">${newTab ? ui().newTab : ui().contactOpts}</span></a>`;
 }
 
 function block(p: Item, b: ContentBlock): string {
@@ -87,9 +89,9 @@ function block(p: Item, b: ContentBlock): string {
         // o player externo só carrega quando a pessoa clica (nada do YouTube/Instagram é baixado antes disso)
         const inner = b.poster
           ? `<img src="${esc(b.poster)}" alt="" loading="eager" fetchpriority="high" decoding="async"><span class="pb-video__icon" aria-hidden="true"></span>`
-          : `<span class="pb-video__icon" aria-hidden="true"></span><span class="pb-video__hint">Toque para carregar o vídeo</span>`;
-        const frame = `<button type="button" class="pb-video__play${b.poster ? '' : ' pb-video__play--plain'}" data-embed="${esc(b.embed)}" data-title="${esc(b.title)}" aria-label="Reproduzir vídeo: ${esc(b.title)}">${inner}</button>`;
-        const watch = b.watch ? `<a class="pb-video__watch" href="${esc(b.watch)}" target="_blank" rel="noopener noreferrer">${esc(b.watchLabel ?? 'Assistir no YouTube ↗')}</a>` : '';
+          : `<span class="pb-video__icon" aria-hidden="true"></span><span class="pb-video__hint">${ui().tapVideo}</span>`;
+        const frame = `<button type="button" class="pb-video__play${b.poster ? '' : ' pb-video__play--plain'}" data-embed="${esc(b.embed)}" data-title="${esc(b.title)}" aria-label="${esc(ui().playVideo + b.title)}">${inner}</button>`;
+        const watch = b.watch ? `<a class="pb-video__watch" href="${esc(b.watch)}" target="_blank" rel="noopener noreferrer">${esc(b.watchLabel ?? ui().watchYouTube)}</a>` : '';
         const tall = (b.height ?? 9) > (b.width ?? 16);
         return `<div class="pb pb-video${tall ? ' pb-video--tall' : ''}"${style(p, b.bg)}><div class="pb-video__frame" style="--ar:${b.width ?? 16} / ${b.height ?? 9}">${frame}</div>${watch}</div>`;
       }
@@ -120,10 +122,10 @@ function render(p: Item) {
   q('[data-pm-title]').textContent = p.title;
   q('[data-pm-desc]').innerHTML = p.description.map((t) => `<p>${esc(t)}</p>`).join('');
   const meta: string[] = [];
-  if (p.client) meta.push(`<div><dt>Cliente</dt><dd>${esc(p.client)}</dd></div>`);
-  if (p.role) meta.push(`<div><dt>Minha atuação</dt><dd>${esc(p.role)}</dd></div>`);
-  meta.push(`<div><dt>Categoria</dt><dd>${esc(p.category)}</dd></div>`);
-  if (p.tools?.length) meta.push(`<div><dt>${p.tools.length > 1 ? 'Ferramentas' : 'Ferramenta'}</dt><dd>${esc(p.tools.join(', ').replace(/, ([^,]*)$/, ' e $1'))}</dd></div>`);
+  if (p.client) meta.push(`<div><dt>${ui().client}</dt><dd>${esc(p.client)}</dd></div>`);
+  if (p.role) meta.push(`<div><dt>${ui().role}</dt><dd>${esc(p.role)}</dd></div>`);
+  meta.push(`<div><dt>${ui().category}</dt><dd>${esc(p.category)}</dd></div>`);
+  if (p.tools?.length) meta.push(`<div><dt>${p.tools.length > 1 ? ui().tools : ui().tool}</dt><dd>${esc(p.tools.join(', ').replace(/, ([^,]*)$/, `${ui().and}$1`))}</dd></div>`);
   q('[data-pm-meta]').innerHTML = meta.join('');
   // botões do projeto (case, feedback...): logo abaixo da descrição
   const links = q('[data-pm-links]');
@@ -138,7 +140,7 @@ function render(p: Item) {
   html += (p.documents ?? []).map((d) => `<div class="pb pb-pages__dl"><a href="${esc(d.href)}" download>${esc(d.label)}</a></div>`).join('');
   // Só na prévia de aprovação (projetos ainda sem material): aviso neutro em vez de imagens inventadas
   if (!p.cover && !p.gallery?.length && !blocks.some((b) => b.type !== 'stats' && b.type !== 'link') && !p.links?.length) {
-    html += '<p class="pb-pending">Prévia: as imagens deste projeto entram aqui quando os materiais forem enviados.</p>';
+    html += `<p class="pb-pending">${ui().pending}</p>`;
   }
   content.innerHTML = html;
   q('[data-pm-scroll]').scrollTop = 0;
@@ -181,7 +183,7 @@ export function openInfo(id: string, from?: HTMLElement) {
   meta.innerHTML = '';
   meta.hidden = true;
   const links = q('[data-pm-links]');
-  links.innerHTML = linkButton(contact.mailto, 'Entre em contato', false, false);
+  links.innerHTML = linkButton(contact.mailto, ui().contactBtn, false, false);
   links.hidden = false;
   const content = q('[data-pm-content]');
   content.removeAttribute('style');
@@ -226,6 +228,7 @@ export function initProjectModal() {
   const data = document.getElementById('project-data');
   if (!dialog || !data) return;
   try { projects = JSON.parse(data.textContent || '[]'); } catch { projects = []; }
+  try { infoPages = JSON.parse(document.getElementById('info-data')?.textContent || '[]'); } catch { infoPages = []; }
 
   document.querySelectorAll<HTMLElement>('[data-project]').forEach((card) => {
     card.addEventListener('click', () => openProject(card.dataset.project!, card));

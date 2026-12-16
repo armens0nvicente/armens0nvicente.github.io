@@ -6,6 +6,16 @@
  * - Teclado: ao focar um link ou botão, lê o nome dele.
  * - Partes ocultas para leitores de tela (aria-hidden) não são lidas; textos só para eles (visually-hidden) são.
  */
+import { pageLang } from '../../i18n/client';
+
+/** Idioma da voz = idioma da página (pt-BR, en, es). */
+const VOICE_LANG = { pt: 'pt-br', en: 'en-us', es: 'es-es' } as const;
+const NAMES = {
+  pt: /francisca|thalita|antonio|luciana|fernanda|felipe/,
+  en: /aria|jenny|guy|samantha|ava|allison|google us/,
+  es: /elvira|alvaro|dalia|jorge|monica|paulina|google espa/,
+};
+
 const BLOCK = 'p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption, dd, dt, td, th, label, button, a, [role="button"]';
 const supported = () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 
@@ -22,11 +32,12 @@ let voice: SpeechSynthesisVoice | null = null;
 function score(v: SpeechSynthesisVoice) {
   const lang = v.lang.replace('_', '-').toLowerCase();
   const n = v.name.toLowerCase();
-  let s = lang === 'pt-br' ? 100 : lang.startsWith('pt') ? 50 : -1000;
+  const pl = pageLang();
+  let s = lang === VOICE_LANG[pl] ? 100 : lang.startsWith(pl) ? 60 : -1000;
   if (/natural|neural|online/.test(n)) s += 40;
   if (/premium|enhanced|aprimorad|siri/.test(n)) s += 35;
   if (/google/.test(n)) s += 30;
-  if (/francisca|thalita|antonio|luciana|fernanda|felipe/.test(n)) s += 20;
+  if (NAMES[pl].test(n)) s += 20;
   if (/espeak|desktop|\bmaria\b|\bdaniel\b|heloisa/.test(n) && !/natural|online/.test(n)) s -= 20;
   return s;
 }
@@ -72,7 +83,7 @@ export function speak(text: string, el: HTMLElement | null = null) {
   mark(el);
   list.forEach((t, i) => {
     const u = new SpeechSynthesisUtterance(t);
-    u.lang = voice?.lang ?? 'pt-BR';
+    u.lang = voice?.lang ?? document.documentElement.lang ?? 'pt-BR';
     if (voice) u.voice = voice;
     u.rate = 1;
     if (i === list.length - 1) u.onend = () => { if (speaking === el) mark(null); };

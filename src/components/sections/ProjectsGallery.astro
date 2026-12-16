@@ -1,7 +1,10 @@
 ---
 // Galeria de projetos. Dados em src/data/projects.ts; o modal de cada projeto em ProjectModal.astro.
 import { existsSync } from 'node:fs';
-import { filters, visibleProjects, previewDemo } from '../../data/projects';
+import { filters as filtersPt, visibleProjects, previewDemo } from '../../data/projects';
+import { langOf, t, tr } from '../../i18n';
+const lang = langOf(Astro.url);
+const filters = tr(lang, filtersPt);
 // Versão leve da capa (640 px, "-640.webp" ao lado do arquivo): o card mostra no máximo ~620 px,
 // então o navegador baixa e decodifica bem menos durante a rolagem. Sem ela, usa só a capa original.
 const small = (src: string) => {
@@ -10,20 +13,20 @@ const small = (src: string) => {
 };
 const SIZES = '(max-width: 639px) calc(100vw - 32px), (max-width: 999px) 46vw, 30vw';
 import ProjectModal from './ProjectModal.astro';
-const items = visibleProjects();
+const items = tr(lang, visibleProjects());
 const usedFilters = filters.filter((f) => items.some((p) => p.filters.includes(f.id)));
 ---
 <section id="projetos" class="gallery" aria-labelledby="gallery-title">
   <div class="gallery__wrap">
     <div class="gallery__eyebrow">
-      <p>Meu universo criativo</p>
+      <p>{t(lang, 'Meu universo criativo')}</p>
       <img src="/assets/illustrations/star.png" alt="" width="96" height="107" aria-hidden="true" loading="lazy" />
     </div>
-    <h2 id="gallery-title" class="gallery__title">Ideias que ganharam vida.</h2>
+    <h2 id="gallery-title" class="gallery__title">{t(lang, 'Ideias que ganharam vida.')}</h2>
 
     {usedFilters.length > 1 && (
-      <div class="gallery__filters" role="group" aria-label="Filtrar projetos por categoria" data-filters>
-        <button type="button" class="gallery__filter" aria-pressed="true" data-filter="todos">Todos</button>
+      <div class="gallery__filters" role="group" aria-label={t(lang, 'Filtrar projetos por categoria')} data-filters>
+        <button type="button" class="gallery__filter" aria-pressed="true" data-filter="todos">{t(lang, 'Todos')}</button>
         {usedFilters.map((f) => (
           <button type="button" class="gallery__filter" aria-pressed="false" data-filter={f.id}>{f.label}</button>
         ))}
@@ -53,13 +56,13 @@ const usedFilters = filters.filter((f) => items.some((p) => p.filters.includes(f
                 </span>
                 <svg class="work__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg>
               </span>
-              <span class="visually-hidden">Abrir projeto</span>
+              <span class="visually-hidden">{t(lang, 'Abrir projeto')}</span>
             </button>
           </li>
         ))}
       </ul>
     )}
-    <p class="gallery__empty" data-gallery-empty hidden>Ainda não há projetos publicados nesta categoria.</p>
+    <p class="gallery__empty" data-gallery-empty hidden>{t(lang, 'Ainda não há projetos publicados nesta categoria.')}</p>
 
     <hr class="gallery__rule gallery__rule--end" />
     <div class="gallery__end" aria-hidden="true">

@@ -7,29 +7,58 @@ import { opening, INTRO_KEY, MOTION_KEY } from '../config/motion';
 import { A11Y_KEY, PREF_KEYS } from '../config/a11y';
 import A11yWidget from '../components/ui/A11yWidget.astro';
 import '../styles/a11y.css';
+import { langOf, path, t, LANGS, HTML_LANG, OG_LOCALE } from '../i18n';
 
 interface Props { title: string; description: string; intro?: boolean; }
 const { title, description, intro = false } = Astro.props;
 const NAV_KEY = 'av-nav-internal';
+const lang = langOf(Astro.url);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+// mesma página nos outros idiomas (para o Google mostrar a versão certa a cada pessoa)
+const basePath = lang === 'pt' ? Astro.url.pathname : Astro.url.pathname.slice(3) || '/';
+const alternates = LANGS.map((l) => ({ l, href: new URL(path(l, basePath), Astro.site).href }));
 const shareImg = new URL('/assets/brand/compartilhamento.jpg', Astro.site).href;
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang={HTML_LANG[lang]}>
   <head>
     <meta charset="utf-8" />
+    {lang === 'pt' && Astro.url.pathname === '/' && (
+      /* Primeira visita pela página inicial em português: se o navegador da pessoa estiver em inglês ou espanhol,
+         abre direto a versão no idioma dela. A escolha feita no seletor PT/EN/ES fica salva e sempre vale mais.
+         Robôs de busca não são redirecionados (cada versão tem o seu endereço). */
+      <script is:inline>
+        (function () {
+          try {
+            if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp|linkedin/i.test(navigator.userAgent)) return;
+            var saved = localStorage.getItem('av-lang');
+            var want = saved;
+            if (!want) {
+              var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+              for (var i = 0; i < list.length && !want; i++) {
+                var l = String(list[i]).slice(0, 2).toLowerCase();
+                if (l === 'pt' || l === 'en' || l === 'es') want = l;
+              }
+            }
+            if (want === 'en' || want === 'es') location.replace('/' + want + '/' + location.search + location.hash);
+          } catch (e) {}
+        })();
+      </script>
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#171717" />
     <link rel="canonical" href={pageUrl} />
+    {alternates.map((a) => <link rel="alternate" hreflang={HTML_LANG[a.l]} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
     <!-- Ícone da aba: logomarca (cabeça) do Armenson -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Prévia ao compartilhar o link (WhatsApp, LinkedIn etc.) -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
     <meta property="og:site_name" content="Armenson Vicente" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -37,7 +66,7 @@ const shareImg = new URL('/assets/brand/compartilhamento.jpg', Astro.site).href;
     <meta property="og:image" content={shareImg} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Portfolio — Armenson Vicente, com ondas desenhadas em traço." />
+    <meta property="og:image:alt" content={t(lang, 'Portfolio — Armenson Vicente, com ondas desenhadas em traço.')} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={shareImg} />
     <!-- Fontes da primeira viewport -->

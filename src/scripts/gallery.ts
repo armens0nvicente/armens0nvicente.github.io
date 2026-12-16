@@ -1,3 +1,4 @@
+import { ui } from '../i18n/client';
 /** Filtros da galeria: mostra só os projetos da categoria, sem recarregar. Estado lembrado na sessão. */
 const KEY = 'av-gallery-filter';
 
@@ -15,7 +16,7 @@ export function initGallery() {
     const show = (el: HTMLElement) => filter === 'todos' || (el.dataset.categories ?? '').split(' ').includes(filter);
     const count = items.filter(show).length;
     const label = buttons.find((b) => b.dataset.filter === filter)?.textContent?.trim() ?? '';
-    if (status) status.textContent = count ? `${count} ${count === 1 ? 'projeto' : 'projetos'} em ${label}` : `Nenhum projeto em ${label}`;
+    if (status) status.textContent = count ? ui().projectCount(count, label) : ui().noProjects(label);
     try { sessionStorage.setItem(KEY, filter); } catch { /* sem storage */ }
 
     // lido a cada troca: "Pausar animações" pode ser ligado/desligado a qualquer momento

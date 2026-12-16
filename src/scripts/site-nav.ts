@@ -2,6 +2,8 @@
  * Barra de navegação fixa: menu do celular, item ativo (página inicial), troca suave entre páginas
  * e chegada em uma seção vinda da outra página (ex.: Currículo → Projetos) sem repetir a abertura.
  */
+import { ui } from '../i18n/client';
+
 export const NAV_KEY = 'av-nav-internal';
 
 const mark = () => { try { sessionStorage.setItem(NAV_KEY, String(Date.now())); } catch { /* sem storage */ } };
@@ -18,7 +20,7 @@ export function initSiteNav() {
   const setOpen = (open: boolean, focusToggle = false) => {
     nav.classList.toggle('is-open', open);
     toggle?.setAttribute('aria-expanded', String(open));
-    if (label) label.textContent = open ? 'Fechar menu' : 'Abrir menu';
+    if (label) label.textContent = open ? ui().menuClose : ui().menuOpen;
     if (!open && focusToggle) toggle?.focus();
   };
   toggle?.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
@@ -30,6 +32,10 @@ export function initSiteNav() {
   });
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   matchMedia('(min-width: 768px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
+
+  // ---------- Seletor de idioma: a escolha fica salva e vale nas próximas visitas ----------
+  nav.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
+    a.addEventListener('click', () => { try { localStorage.setItem('av-lang', a.dataset.lang!); } catch { /* sem storage */ } }));
 
   // ---------- Troca entre páginas: leve fade, sem repetir a abertura ----------
   document.querySelectorAll<HTMLAnchorElement>('a[data-xpage]').forEach((a) =>

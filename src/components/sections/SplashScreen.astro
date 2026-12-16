@@ -1,4 +1,6 @@
 ---
+import { langOf, t } from '../../i18n';
+const lang = langOf(Astro.url);
 // Splash + split reveal. Só aparece quando <html> recebe .intro-play.
 ---
 <div class="splash" data-splash>
@@ -10,7 +12,7 @@
     <!-- pedido do Armenson (10/12): a cabeça da logomarca substitui a lua -->
     <img class="splash__moon" data-moon src="/assets/illustrations/splash-cabeca.webp" alt="" width="400" height="430" decoding="async" fetchpriority="high" />
   </div>
-  <button type="button" class="splash__skip" data-skip>Pular introdução</button>
+  <button type="button" class="splash__skip" data-skip>{t(lang, 'Pular introdução')}</button>
 </div>
 
 <style>

@@ -5,7 +5,10 @@
  * scripts/project-modal.ts a partir de src/data/projects.ts, só quando o projeto é aberto
  * (as imagens internas não são baixadas com a página).
  */
-import { visibleProjects, formatDate } from '../../data/projects';
+import { visibleProjects } from '../../data/projects';
+import { infoPages } from '../../data/legal';
+import { langOf, t, tr, formatDate } from '../../i18n';
+const lang = langOf(Astro.url);
 import { profile } from '../../data/profile';
 import { existsSync } from 'node:fs';
 
@@ -26,8 +29,10 @@ const withSmall = (v: unknown): unknown => {
 interface Props { projects?: boolean; }
 // projects={false}: páginas sem galeria (Currículo) usam o modal só para Privacidade/Acessibilidade
 const { projects: withProjects = true } = Astro.props;
-const data = (withProjects ? visibleProjects() : []).map((p) => withSmall({ ...p, dateLabel: formatDate(p.date) }));
+const data = tr(lang, withProjects ? visibleProjects() : []).map((p) => withSmall({ ...p, dateLabel: formatDate(p.date, lang) }));
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
+// Política de Privacidade e Acessibilidade, já no idioma da página
+const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
 ---
 <dialog id="project-modal" class="pm" aria-labelledby="pm-title" data-pm>
   <article class="pm__box" data-pm-box>
@@ -37,7 +42,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
         <p class="pm__name">{profile.name}</p>
         <p class="pm__date"><time data-pm-date></time></p>
       </div>
-      <button type="button" class="pm__close" data-pm-close aria-label="Fechar projeto">
+      <button type="button" class="pm__close" data-pm-close aria-label={t(lang, 'Fechar projeto')}>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </header>
@@ -53,6 +58,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
   </article>
 </dialog>
 <script is:inline type="application/json" id="project-data" set:html={json}></script>
+<script is:inline type="application/json" id="info-data" set:html={info}></script>
 
 <style is:global>
   /* ---------- Caixa externa (igual para todos os projetos) ---------- */

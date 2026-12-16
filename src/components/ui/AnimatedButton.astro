@@ -5,6 +5,7 @@
  * a seta da direita sai e outra entra pela esquerda, e os cantos passam de cápsula para 12 px.
  * Entrada (briefing 10.2): o botão se abre a partir do centro, com o texto deslizando para a direita.
  */
+import { langOf, t } from '../../i18n';
 type Icon = 'arrow' | 'external' | 'download';
 interface Props {
   href: string;
@@ -19,7 +20,7 @@ interface Props {
 }
 const { href, label, icon = 'arrow', variant = 'dark', enter = 'view', download = false, external = false, class: cls = '', ...rest } = Astro.props;
 const extra = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
-const srSuffix = external ? ' (abre em nova aba)' : download ? ' (PDF)' : '';
+const srSuffix = external ? t(langOf(Astro.url), ' (abre em nova aba)') : download ? ' (PDF)' : '';
 const paths = {
   arrow: 'M5 12h14M12 5l7 7-7 7',            // ArrowRight
   external: 'M7 17 17 7M7 7h10v10',          // ArrowUpRight

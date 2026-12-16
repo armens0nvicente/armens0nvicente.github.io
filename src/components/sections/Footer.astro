@@ -5,7 +5,11 @@
  * Surgimento: usa o mesmo sistema de animações do site (data-m, acompanhando a rolagem e reversível).
  * Os pontos de ativação usam clamp(): no fim da página tudo chega ao estado final, mesmo sem espaço para rolar.
  */
-import { contact } from '../../config/contact';
+import { contact as contactPt } from '../../config/contact';
+import { langOf, t, tr, path } from '../../i18n';
+const lang = langOf(Astro.url);
+const contact = tr(lang, contactPt);
+const HOME = path(lang, '/');
 import ContactModal from './ContactModal.astro';
 
 interface Props { page?: 'home' | 'curriculo'; }
@@ -24,13 +28,13 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 <footer class="foot" data-dark>
   <div class="foot__wrap">
     <section id="contato" class="foot__cta" aria-labelledby="foot-cta-title">
-      <h2 id="foot-cta-title" class="foot__title" {...m('fade-up')}>Vamos criar algo juntos?</h2>
-      <p class="foot__sub" {...m('fade-up', { 'data-m-start': 'clamp(top 99%)', 'data-m-end': 'clamp(top 82%)' })}>Novos projetos, oportunidades e boas conexões.</p>
+      <h2 id="foot-cta-title" class="foot__title" {...m('fade-up')}>{t(lang, 'Vamos criar algo juntos?')}</h2>
+      <p class="foot__sub" {...m('fade-up', { 'data-m-start': 'clamp(top 99%)', 'data-m-end': 'clamp(top 82%)' })}>{t(lang, 'Novos projetos, oportunidades e boas conexões.')}</p>
       <div {...m('fade-up', { 'data-m-end': 'clamp(top 84%)' })}>
         <a class="foot__btn" href={contact.mailto}>
-          <span>Entre em contato</span>
+          <span>{t(lang, 'Entre em contato')}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
-          <span class="visually-hidden"> (abre as opções de contato)</span>
+          <span class="visually-hidden">{t(lang, ' (abre as opções de contato)')}</span>
         </a>
       </div>
     </section>
@@ -39,34 +43,34 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
     <div class="foot__grid">
       <div class="foot__id">
-        <img class="foot__logo" src="/assets/brand/vicente-logomarca-branca.webp" alt="Vicente Designer — logomarca de Armenson Vicente"
+        <img class="foot__logo" src="/assets/brand/vicente-logomarca-branca.webp" alt={t(lang, 'Vicente Designer — logomarca de Armenson Vicente')}
           width="1412" height="471" loading="lazy" decoding="async" {...m('slide-right')} />
-        <p class="foot__sign" {...m('fade-up')}>Design com identidade, impacto e propósito.</p>
+        <p class="foot__sign" {...m('fade-up')}>{t(lang, 'Design com identidade, impacto e propósito.')}</p>
       </div>
 
       <nav class="foot__col" aria-labelledby="foot-nav-title" {...group()}>
-        <h2 id="foot-nav-title" class="foot__h" data-m="fade-up">Navegação</h2>
+        <h2 id="foot-nav-title" class="foot__h" data-m="fade-up">{t(lang, 'Navegação')}</h2>
         <ul class="foot__list" data-m="fade-up">
           {home
-            ? <li><a class="foot__link" href="#conteudo" data-to-top><span>Início</span></a></li>
-            : <li><a class="foot__link" href="/" data-xpage><span>Início</span></a></li>}
-          <li><a class="foot__link" href={home ? '#sobre' : '/#sobre'} data-xpage={home ? undefined : ''}><span>Sobre mim</span></a></li>
-          <li><a class="foot__link" href={home ? '#projetos' : '/#projetos'} data-xpage={home ? undefined : ''}><span>Projetos</span></a></li>
-          <li><a class="foot__link" href="/curriculo/" data-xpage={home ? '' : undefined} aria-current={home ? undefined : 'page'}><span>Currículo</span></a></li>
+            ? <li><a class="foot__link" href="#conteudo" data-to-top><span>{t(lang, 'Início')}</span></a></li>
+            : <li><a class="foot__link" href={HOME} data-xpage><span>{t(lang, 'Início')}</span></a></li>}
+          <li><a class="foot__link" href={home ? '#sobre' : `${HOME}#sobre`} data-xpage={home ? undefined : ''}><span>{t(lang, 'Sobre mim')}</span></a></li>
+          <li><a class="foot__link" href={home ? '#projetos' : `${HOME}#projetos`} data-xpage={home ? undefined : ''}><span>{t(lang, 'Projetos')}</span></a></li>
+          <li><a class="foot__link" href={path(lang, '/curriculo/')} data-xpage={home ? '' : undefined} aria-current={home ? undefined : 'page'}><span>{t(lang, 'Currículo')}</span></a></li>
           {/* No rodapé a pessoa já está na área de contato: o link abre direto as opções de contato (pedido de 10/12) */}
-          <li><a class="foot__link" href={contact.mailto}><span>Contato</span><span class="visually-hidden"> (abre as opções de contato)</span></a></li>
+          <li><a class="foot__link" href={contact.mailto}><span>{t(lang, 'Contato')}</span><span class="visually-hidden">{t(lang, ' (abre as opções de contato)')}</span></a></li>
         </ul>
       </nav>
 
       <div class="foot__col" {...group()}>
-        <h2 class="foot__h" data-m="fade-up">Conecte-se</h2>
+        <h2 class="foot__h" data-m="fade-up">{t(lang, 'Conecte-se')}</h2>
         <ul class="foot__list foot__list--icons" data-m="fade-up">
           <li><a class="foot__link" href={contact.linkedin} {...ext}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
-            <span>LinkedIn</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <span>LinkedIn</span><span class="visually-hidden">{t(lang, ' (abre em nova aba)')}</span></a></li>
           <li><a class="foot__link" href={contact.behance} {...ext}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 6h5.25a2.75 2.75 0 0 1 0 5.5H2.5zM2.5 11.5h6a3.25 3.25 0 0 1 0 6.5h-6z" /><path d="M14 14.25h7.25a3.6 3.6 0 1 0-1.05 2.55" /><path d="M15.25 7.5h4.5" /></svg>
-            <span>Behance</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <span>Behance</span><span class="visually-hidden">{t(lang, ' (abre em nova aba)')}</span></a></li>
           <li><a class="foot__link" href={contact.mailto}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
             <span>E-mail</span></a></li>
@@ -81,13 +85,13 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
     <div class="foot__bar" {...m('fade-in', { 'data-m-start': 'clamp(top 100%)', 'data-m-end': 'clamp(top 92%)' })}>
       <div class="foot__legalid">
-        <p class="foot__copy">© <span data-year>{year}</span> Armenson Vicente. Todos os direitos reservados. Marcas e projetos de clientes pertencem aos seus respectivos titulares.</p>
-        <p class="foot__copy foot__cnpj">Armenson Vicente da Silva, inscrito no <span>CNPJ/MF sob o nº 63.672.055/0001-68.</span></p>
+        <p class="foot__copy">© <span data-year>{year}</span> Armenson Vicente. {t(lang, 'Todos os direitos reservados. Marcas e projetos de clientes pertencem aos seus respectivos titulares.')}</p>
+        <p class="foot__copy foot__cnpj">{t(lang, 'Armenson Vicente da Silva, inscrito no')} <span>{t(lang, 'CNPJ/MF sob o nº 63.672.055/0001-68.')}</span></p>
       </div>
       <div class="foot__legal">
-        <button type="button" class="foot__link foot__link--sm" data-info="privacidade"><span>Política de Privacidade</span></button>
-        <button type="button" class="foot__link foot__link--sm" data-info="acessibilidade"><span>Acessibilidade</span></button>
-        <a class="foot__top" href="#conteudo" data-to-top aria-label="Voltar ao topo da página">
+        <button type="button" class="foot__link foot__link--sm" data-info="privacidade"><span>{t(lang, 'Política de Privacidade')}</span></button>
+        <button type="button" class="foot__link foot__link--sm" data-info="acessibilidade"><span>{t(lang, 'Acessibilidade')}</span></button>
+        <a class="foot__top" href="#conteudo" data-to-top aria-label={t(lang, 'Voltar ao topo da página')}>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>
         </a>
       </div>

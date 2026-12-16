@@ -1,6 +1,8 @@
 ---
 // Sobre mim — referência 04 / composição enviada em 08/12. Coordenadas em --u (px da referência 03).
-import { profile } from '../../data/profile';
+import { profile as profilePt } from '../../data/profile';
+import { langOf, tr } from '../../i18n';
+const profile = tr(langOf(Astro.url), profilePt);
 import StarGroup from '../ui/StarGroup.astro';
 ---
 <section id="sobre" class="about" aria-labelledby="about-name">

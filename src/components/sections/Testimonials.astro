@@ -5,16 +5,19 @@
  * Mesmo comportamento: faixa infinita para a esquerda (44 px/s), pausa com o mouse em cima,
  * bordas esmaecidas. A cópia da lista (para o loop sem emenda) fica escondida dos leitores de tela.
  */
-import { testimonials } from '../../data/testimonials';
+import { testimonials as testimonialsPt } from '../../data/testimonials';
+import { langOf, t, tr } from '../../i18n';
+const lang = langOf(Astro.url);
+const testimonials = tr(lang, testimonialsPt);
 const sets = [0, 1];
 ---
 <section id="recomendacoes" class="tst" aria-labelledby="tst-title">
   <div class="tst__wrap">
     <div class="tst__eyebrow">
-      <p>Recomendações</p>
+      <p>{t(lang, 'Recomendações')}</p>
       <img src="/assets/illustrations/star.png" alt="" width="96" height="107" aria-hidden="true" loading="lazy" />
     </div>
-    <h2 id="tst-title" class="tst__title">Quem já trabalhou comigo.</h2>
+    <h2 id="tst-title" class="tst__title">{t(lang, 'Quem já trabalhou comigo.')}</h2>
     <hr class="tst__rule" />
   </div>
 

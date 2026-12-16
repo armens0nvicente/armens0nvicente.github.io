@@ -1,6 +1,9 @@
 ---
 import AnimatedButton from '../ui/AnimatedButton.astro';
-import { heroCopy } from '../../data/hero-copy';
+import { heroCopy as heroPt } from '../../data/hero-copy';
+import { langOf, t, tr } from '../../i18n';
+const lang = langOf(Astro.url);
+const heroCopy = tr(lang, heroPt);
 // Hero — referência 03. Coordenadas em --u (1 px da referência de 1306 px).
 ---
 
@@ -9,26 +12,26 @@ import { heroCopy } from '../../data/hero-copy';
     <div class="hero__inner">
       <div class="hero__content">
         <!-- Quem é, logo na primeira dobra (pedido do Armenson, 10/12) -->
-        <p class="hero__who" data-m="fade-up" data-m-hero data-m-dist="10" data-m-dur="1.1"><span class="hero__who-n">Armenson Vicente</span><span class="hero__who-s" aria-hidden="true">·</span><span class="hero__who-r">Designer Gráfico &amp; Ilustrador</span></p>
+        <p class="hero__who" data-m="fade-up" data-m-hero data-m-dist="10" data-m-dur="1.1"><span class="hero__who-n">Armenson Vicente</span><span class="hero__who-s" aria-hidden="true">·</span><span class="hero__who-r">{t(lang, 'Designer Gráfico & Ilustrador')}</span></p>
         <h1 id="hero-title" class="hero__title" data-hero-title>
           {/* Leitores de tela leem a frase completa uma única vez; as palavras animadas ficam ocultas para eles */}
           <span class="visually-hidden">{heroCopy.lead} {heroCopy.spoken}</span>
           <span class="hero__l1" aria-hidden="true" data-m="fade-up" data-m-hero data-m-dist="14" data-m-dur="1.1">{heroCopy.lead}</span>
           <span class="hero__l2" aria-hidden="true" data-m="fade-up" data-m-hero data-m-dist="10" data-m-dur="1.1"><span class="rot" data-rotator>{heroCopy.words.map((w, i) => <span class="rot__w" data-active={i === 0 ? '' : undefined}>{w}</span>)}</span></span>
         </h1>
-        <AnimatedButton class="hero__btn" href="#projetos" label="Ver projetos" enter="manual" data-hero-btn />
+        <AnimatedButton class="hero__btn" href="#projetos" label={t(lang, 'Ver projetos')} enter="manual" data-hero-btn />
       </div>
     </div>
     <!-- Ondas animadas: o arquivo WebM original do autor (assets-recebidos/009), local, sem conversão.
          Só a tag de vídeo nativa: sem script, sem imagem parada, sem pausas automáticas. -->
     <div class="hero__waves" aria-hidden="true">
-      <video class="hero__waves-media hero__waves-video" src="assets/video/ondas_equilibrada.webm"
+      <video class="hero__waves-media hero__waves-video" src="/assets/video/ondas_equilibrada.webm"
         autoplay muted loop playsinline preload="auto" width="1920" height="816"></video>
       <!-- "Pausar animações" ativo (painel de acessibilidade): o vídeo nem começa, fica no 1º quadro -->
       <script is:inline>if(!document.documentElement.classList.contains('motion-on')){var v=document.currentScript.previousElementSibling;v.removeAttribute('autoplay');v.pause();}</script>
       <!-- Safari (Mac e iPhone) não mostra a transparência do WebM: ali entra o 1º quadro do próprio vídeo, parado
            (decisão do Armenson). Nos outros navegadores esta imagem fica oculta e nem é baixada (loading lazy). -->
-      <img class="hero__waves-media hero__waves-still" src="assets/video/ondas_equilibrada-quadro1.webp" alt=""
+      <img class="hero__waves-media hero__waves-still" src="/assets/video/ondas_equilibrada-quadro1.webp" alt=""
         width="1920" height="816" loading="lazy" decoding="async" />
     </div>
   </div>

@@ -9,7 +9,10 @@
  * tocar num texto para ouvir, usar a régua). Fecha pelo X, pela tecla ESC ou pelo próprio botão azul.
  * Tudo aqui dentro fica fora dos efeitos visuais (contraste, fonte, tamanho), para o painel continuar legível.
  */
-import { CATEGORIES, FONT_SCALES, type IconName } from '../../config/a11y';
+import { CATEGORIES as CATEGORIES_PT, FONT_SCALES, type IconName } from '../../config/a11y';
+import { langOf, t, tr } from '../../i18n';
+const lang = langOf(Astro.url);
+const CATEGORIES = tr(lang, CATEGORIES_PT);
 
 /** Símbolo de Libras (duas mãos sinalizando, com marcas de movimento), redesenhado em vetor a partir da
  *  referência enviada pelo Armenson (13/12). Definido uma vez (#a11y-libras-ico) e reutilizado no card do painel. */
@@ -54,16 +57,16 @@ const sizeSteps = FONT_SCALES.length - 1;
         <path d="M12.6 12.4h6.8v6.4l1 8.3M12.6 12.4v6.4l-1 8.3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M12.6 13.5h6.8v5.2h-6.8z" fill="currentColor" />
       </svg>
-      <span class="visually-hidden">Recursos assistivos</span>
-      <span class="a11y-tip" aria-hidden="true">Recursos assistivos</span>
+      <span class="visually-hidden">{t(lang, 'Recursos assistivos')}</span>
+      <span class="a11y-tip" aria-hidden="true">{t(lang, 'Recursos assistivos')}</span>
     </button>
     <button type="button" class="a11y-fab a11y-fab--libras" data-libras-open aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <defs><symbol id="a11y-libras-ico" viewBox="0 0 24 24"><path d={LIBRAS_PATH} fill-rule="evenodd" /></symbol></defs>
         <use href="#a11y-libras-ico" fill="currentColor" />
       </svg>
-      <span class="visually-hidden">Tradução para Libras (VLibras)</span>
-      <span class="a11y-tip" aria-hidden="true">Tradução para Libras</span>
+      <span class="visually-hidden">{t(lang, 'Tradução para Libras (VLibras)')}</span>
+      <span class="a11y-tip" aria-hidden="true">{t(lang, 'Tradução para Libras')}</span>
     </button>
   </div>
 
@@ -71,10 +74,10 @@ const sizeSteps = FONT_SCALES.length - 1;
     <div class="a11y-head" data-a11y-drag>
       <span class="a11y-grip" aria-hidden="true"></span>
       <img class="a11y-star" src="/assets/illustrations/star.png" alt="" width="96" height="107" aria-hidden="true" />
-      <h2 id="a11y-title" class="a11y-title" tabindex="-1">Recursos assistivos</h2>
+      <h2 id="a11y-title" class="a11y-title" tabindex="-1">{t(lang, 'Recursos assistivos')}</h2>
       <button type="button" class="a11y-close" data-a11y-close>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
-        <span class="visually-hidden">Fechar recursos assistivos</span>
+        <span class="visually-hidden">{t(lang, 'Fechar recursos assistivos')}</span>
       </button>
     </div>
 
@@ -92,12 +95,12 @@ const sizeSteps = FONT_SCALES.length - 1;
                   <div class="a11y-size">
                     <button type="button" class="a11y-step" data-a11y-step="-1" aria-describedby="a11y-size-value">
                       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12h12" /></svg>
-                      <span class="visually-hidden">Diminuir texto</span>
+                      <span class="visually-hidden">{t(lang, 'Diminuir texto')}</span>
                     </button>
                     <output id="a11y-size-value" class="a11y-size__value" data-a11y-size-value aria-live="off">100%</output>
                     <button type="button" class="a11y-step" data-a11y-step="1" aria-describedby="a11y-size-value">
                       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12h12M12 6v12" /></svg>
-                      <span class="visually-hidden">Aumentar texto</span>
+                      <span class="visually-hidden">{t(lang, 'Aumentar texto')}</span>
                     </button>
                   </div>
                   <span class="a11y-dots" aria-hidden="true">{Array.from({ length: sizeSteps }, () => <i />)}</span>
@@ -120,7 +123,7 @@ const sizeSteps = FONT_SCALES.length - 1;
                     <span class="a11y-card__icon" set:html={icon(f.icon)} />
                     <span class="a11y-card__label">{f.label}</span>
                     <span class="a11y-dots" aria-hidden="true">{Array.from({ length: f.levels }, () => <i />)}</span>
-                    <span class="visually-hidden" data-a11y-state>: desativado</span>
+                    <span class="visually-hidden" data-a11y-state>{t(lang, ': desativado')}</span>
                     <span class="a11y-check" aria-hidden="true"></span>
                   </button>
                 </li>
@@ -151,14 +154,14 @@ const sizeSteps = FONT_SCALES.length - 1;
       ))}
 
       <section class="a11y-cat" aria-labelledby="a11y-cat-config">
-        <h3 id="a11y-cat-config" class="a11y-cat__title">Configurações</h3>
+        <h3 id="a11y-cat-config" class="a11y-cat__title">{t(lang, 'Configurações')}</h3>
         <button type="button" class="a11y-reset" data-a11y-reset>
           <span set:html={icon('reset')} />
-          <span>Restaurar configurações originais</span>
+          <span>{t(lang, 'Restaurar configurações originais')}</span>
         </button>
       </section>
 
-      <p class="a11y-note">Esta ferramenta complementa, mas não substitui, os recursos de acessibilidade do seu navegador e do seu dispositivo.</p>
+      <p class="a11y-note">{t(lang, 'Esta ferramenta complementa, mas não substitui, os recursos de acessibilidade do seu navegador e do seu dispositivo.')}</p>
     </div>
   </section>
 

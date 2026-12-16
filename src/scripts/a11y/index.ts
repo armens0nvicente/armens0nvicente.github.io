@@ -1,3 +1,4 @@
+import { ui } from '../../i18n/client';
 import { A11Y_KEY, MOTION_EVENT, DEFAULT_PREFS, PREF_KEYS, FONT_SCALES, attrOf, type A11yPrefs } from '../../config/a11y';
 import { setTextSize, textScalePercent } from './text-size';
 import { setReadingGuide } from './reading-guide';
@@ -81,7 +82,7 @@ export function initA11y() {
       b.setAttribute('aria-pressed', String(n > 0));
       dots(b, n);
       const st = b.querySelector('[data-a11y-state]');
-      if (st) st.textContent = n ? `: nível ${n} de ${max}` : ': desativado';
+      if (st) st.textContent = ': ' + (n ? ui().level(n, max) : ui().off);
     });
     const l = prefs.fontSize;
     if (sizeValue) sizeValue.textContent = `${textScalePercent(l)}%`;
@@ -104,7 +105,7 @@ export function initA11y() {
     const b = panel.querySelector<HTMLButtonElement>('[data-a11y-toggle="tts"]');
     const hint = b?.querySelector<HTMLElement>('[data-a11y-hint]');
     if (b) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
-    if (hint) hint.textContent = 'Indisponível neste navegador.';
+    if (hint) hint.textContent = ui().unavailable;
     if (prefs.tts) update({ tts: false }, '');
   }
 
@@ -115,19 +116,19 @@ export function initA11y() {
     if (b.dataset.a11yToggle) {
       const k = b.dataset.a11yToggle as keyof A11yPrefs;
       const on = !prefs[k];
-      update({ [k]: on } as Partial<A11yPrefs>, `${labelOf(b)} ${on ? 'ativado' : 'desativado'}.`);
-      if (k === 'tts' && on) speak('Leitura em voz alta ativada. Clique ou toque em um texto para ouvir.');
+      update({ [k]: on } as Partial<A11yPrefs>, `${labelOf(b)} ${on ? ui().on : ui().off}.`);
+      if (k === 'tts' && on) speak(ui().ttsOn);
     } else if (b.dataset.a11yChoice) {
       const k = b.dataset.a11yChoice as 'contrast' | 'color';
       const v = prefs[k] === b.dataset.value ? '' : b.dataset.value!;
-      update({ [k]: v } as Partial<A11yPrefs>, `${labelOf(b)} ${v ? 'ativado' : 'desativado'}.`);
+      update({ [k]: v } as Partial<A11yPrefs>, `${labelOf(b)} ${v ? ui().on : ui().off}.`);
     } else if (b.dataset.a11yLevel) {
       const k = b.dataset.a11yLevel as 'letter' | 'line';
       const n = (prefs[k] + 1) % (Number(b.dataset.levels) + 1);
-      update({ [k]: n } as Partial<A11yPrefs>, n ? `${labelOf(b)}: nível ${n} de ${b.dataset.levels}.` : `${labelOf(b)} desativado.`);
+      update({ [k]: n } as Partial<A11yPrefs>, n ? `${labelOf(b)}: ${ui().level(n, Number(b.dataset.levels))}.` : `${labelOf(b)} ${ui().off}.`);
     } else if (b.dataset.a11yStep) {
       const n = Math.max(0, Math.min(FONT_SCALES.length - 1, prefs.fontSize + Number(b.dataset.a11yStep)));
-      update({ fontSize: n }, `Tamanho do texto: ${textScalePercent(n)}%.`);
+      update({ fontSize: n }, `${ui().textSize}: ${textScalePercent(n)}%.`);
       // o botão pode ficar desativado no limite: o foco vai para o outro, sem se perder
       if (b.disabled) steps.find((s) => s !== b)?.focus();
     } else if (b.dataset.a11yAction === 'libras') {
@@ -135,7 +136,7 @@ export function initA11y() {
       close(false);
       startLibras(fab!);
     } else if (b.hasAttribute('data-a11y-reset')) {
-      update({ ...DEFAULT_PREFS }, 'Configurações originais restauradas.');
+      update({ ...DEFAULT_PREFS }, ui().reset);
     } else if (b.hasAttribute('data-a11y-close')) {
       close(true);
     }
@@ -171,15 +172,15 @@ export function initA11y() {
   // ---------- Tradução para Libras (VLibras) ----------
   const librasBtn = wrap.querySelector<HTMLButtonElement>('[data-libras-open]');
   async function startLibras(from: HTMLElement) {
-    announce('Abrindo a tradução para Libras.');
+    announce(ui().librasOpening);
     const ok = await openLibras(from);
-    if (!ok) announce('Não foi possível carregar o VLibras agora. Verifique a conexão e tente novamente.');
+    if (!ok) announce(ui().librasFail);
   }
   librasBtn?.addEventListener('click', () => {
     if (isOpen()) close(false);
     startLibras(librasBtn);
   });
-  initLibras(librasBtn ? [librasBtn] : [], (on) => { if (!on) announce('Tradução para Libras fechada.'); });
+  initLibras(librasBtn ? [librasBtn] : [], (on) => { if (!on) announce(ui().librasClosed); });
 
   // outra aba mudou as preferências: acompanha
   window.addEventListener('storage', (e) => {
