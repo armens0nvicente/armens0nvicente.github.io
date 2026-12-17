@@ -77,6 +77,10 @@ export default {
     "Diseñador Gráfico Freelance",
   "Elaboração de artes em diversos formatos para as redes sociais da Divina Pharma, aumentando a presença da marca neste meio.":
     "Elaboración de piezas en diversos formatos para las redes sociales de Divina Pharma, aumentando la presencia de la marca en este medio.",
+  "Monitor em Direção de Arte":
+    "Monitor de Dirección de Arte",
+  "Apoio à direção de arte e à conceituação criativa, com layouts para redes sociais e desdobramento de peças para diferentes formatos digitais, seguindo diretrizes de identidade visual.":
+    "Apoyo a la dirección de arte y a la conceptualización creativa, con layouts para redes sociales y adaptación de piezas a diferentes formatos digitales, siguiendo las directrices de identidad visual.",
   "Instituto Cervantes de Recife":
     "Instituto Cervantes de Recife",
   "Estágio em Publicidade e Propaganda":

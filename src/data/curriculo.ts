@@ -55,6 +55,11 @@ export const cv = {
       company: 'Instituto Cervantes de Recife', role: 'Estágio em Publicidade e Propaganda', period: '10/2021 - 09/2023', mode: 'Recife, PE - Brasil',
       desc: 'Desenvolvimento de materiais gráficos, campanhas institucionais, conteúdos para redes sociais e comunicação visual voltada à divulgação de atividades culturais e educacionais.',
     },
+    {
+      // pedido do Armenson (17/12): texto a partir do currículo em PDF
+      company: 'Sementes Comunicação', role: 'Monitor em Direção de Arte', period: '03/2021 - 07/2021', mode: 'Recife, PE - Brasil',
+      desc: 'Apoio à direção de arte e à conceituação criativa, com layouts para redes sociais e desdobramento de peças para diferentes formatos digitais, seguindo diretrizes de identidade visual.',
+    },
   ] as { company: string; role: string; period: string; mode: string; desc: string }[],
 
   /** Habilidades: cada linha é um trecho do caminho (as pílulas se ligam por linhas e estrelas, em "zigue-zague"). */
