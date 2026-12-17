@@ -71,6 +71,12 @@ export default {
     "Junior Graphic Designer",
   "Atuação completa em design gráfico voltada para hotéis e pousadas, criando peças e materiais de comunicação para os clientes da agência.":
     "Full-scope graphic design work for hotels and inns, creating pieces and communication materials for the agency's clients.",
+  "Divina Pharma":
+    "Divina Pharma",
+  "Designer Gráfico Freelancer":
+    "Freelance Graphic Designer",
+  "Elaboração de artes em diversos formatos para as redes sociais da Divina Pharma, aumentando a presença da marca neste meio.":
+    "Created artwork in a range of formats for Divina Pharma's social media, increasing the brand's presence on these channels.",
   "Instituto Cervantes de Recife":
     "Instituto Cervantes de Recife",
   "Estágio em Publicidade e Propaganda":

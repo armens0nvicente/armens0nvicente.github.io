@@ -71,6 +71,12 @@ export default {
     "Diseñador Gráfico Júnior",
   "Atuação completa em design gráfico voltada para hotéis e pousadas, criando peças e materiais de comunicação para os clientes da agência.":
     "Trabajo integral de diseño gráfico para hoteles y posadas, creando piezas y materiales de comunicación para los clientes de la agencia.",
+  "Divina Pharma":
+    "Divina Pharma",
+  "Designer Gráfico Freelancer":
+    "Diseñador Gráfico Freelance",
+  "Elaboração de artes em diversos formatos para as redes sociais da Divina Pharma, aumentando a presença da marca neste meio.":
+    "Elaboración de piezas en diversos formatos para las redes sociales de Divina Pharma, aumentando la presencia de la marca en este medio.",
   "Instituto Cervantes de Recife":
     "Instituto Cervantes de Recife",
   "Estágio em Publicidade e Propaganda":

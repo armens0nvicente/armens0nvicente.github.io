@@ -47,6 +47,11 @@ export const cv = {
       desc: 'Atuação completa em design gráfico voltada para hotéis e pousadas, criando peças e materiais de comunicação para os clientes da agência.',
     },
     {
+      // pedido do Armenson (17/12): freela, dados e texto do anexo dele (local não informado, campo vazio não aparece)
+      company: 'Divina Pharma', role: 'Designer Gráfico Freelancer', period: '09/2023 - 12/2023', mode: '',
+      desc: 'Elaboração de artes em diversos formatos para as redes sociais da Divina Pharma, aumentando a presença da marca neste meio.',
+    },
+    {
       company: 'Instituto Cervantes de Recife', role: 'Estágio em Publicidade e Propaganda', period: '10/2021 - 09/2023', mode: 'Recife, PE - Brasil',
       desc: 'Desenvolvimento de materiais gráficos, campanhas institucionais, conteúdos para redes sociais e comunicação visual voltada à divulgação de atividades culturais e educacionais.',
     },
