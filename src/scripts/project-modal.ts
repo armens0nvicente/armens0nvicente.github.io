@@ -79,7 +79,7 @@ function block(p: Item, b: ContentBlock): string {
     case 'band':
       return `<p class="pb pb-band" style="--g:linear-gradient(90deg, ${b.gradient.map(esc).join(', ')});${b.color ? `color:${esc(color(p, b.color))}` : ''}">${esc(b.text)}</p>`;
     case 'text':
-      return `<div class="pb pb-text${b.align === 'center' ? ' pb-text--center' : ''}"${style(p, b.bg, b.color)}>${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${b.body.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
+      return `<div class="pb pb-text${b.align ? ` pb-text--${b.align}` : ''}"${style(p, b.bg, b.color)}>${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${b.body.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
     case 'highlight':
       return `<p class="pb pb-highlight"${style(p, b.bg, b.color)}>${esc(b.text)}</p>`;
     case 'pages':

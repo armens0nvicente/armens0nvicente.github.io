@@ -607,6 +607,12 @@ export default {
     "Purple",
   "Coral da marca":
     "Brand coral",
+  "Espaço livre":
+    "Free space",
+  "Mockup: adesivo redondo da campanha Espaço livre, para ser quem você é, colado no peito de um moletom azul.":
+    "Mockup: round sticker from the campaign Espaço livre, para ser quem você é (Free space to be who you are), stuck on the chest of a blue sweatshirt.",
+  "Painel da identidade da campanha: marca do Instituto Cervantes sobre as ondas do arco-íris, faixas com as cores da paleta, tipografia Metropolis, cartaz Espaço livre e adesivo redondo no moletom azul.":
+    "Campaign identity board: the Instituto Cervantes logo over the rainbow waves, stripes with the palette colors, Metropolis typeface, the Espaço livre poster and the round sticker on the blue sweatshirt.",
   "Campanha na rua":
     "Campaign on the streets",
   "21ª Parada da Diversidade":
