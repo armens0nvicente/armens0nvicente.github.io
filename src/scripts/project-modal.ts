@@ -104,6 +104,12 @@ function block(p: Item, b: ContentBlock): string {
         + `<figcaption><span class="pb-quote__avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg></span>`
         + `<span><strong>${esc(b.author)}</strong>${b.role ? `<span>${esc(b.role)}</span>` : ''}</span></figcaption></div></figure>`;
     }
+    case 'colors': {
+      // texto claro ou escuro dentro de cada faixa, conforme a luminosidade da cor
+      const ink = (h: string) => { const n = parseInt(h.slice(1), 16); const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; return l > 0.62 ? '#171717' : '#FFFFFF'; };
+      return `<div class="pb pb-colors"${style(p, b.bg, b.color)}>${b.title ? `<h3>${esc(b.title)}</h3>` : ''}<ul class="pb-colors__list">${b.colors.map((c) =>
+        `<li style="background:${esc(c.hex)};color:${ink(c.hex)}"><span class="pb-colors__name">${esc(c.name)}</span><span class="pb-colors__hex">${esc(c.hex)}</span></li>`).join('')}</ul></div>`;
+    }
     case 'stats':
       return `<div class="pb pb-stats"${style(p, b.bg, b.color)}><div class="pb-stats__grid">${b.items.map((s) => `<p style="margin:0"><span class="pb-stats__v">${esc(s.value)}</span><span class="pb-stats__l">${esc(s.label)}</span></p>`).join('')}</div>${b.note ? `<p class="pb-stats__note">${esc(b.note)}</p>` : ''}</div>`;
     case 'link':
