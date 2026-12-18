@@ -591,6 +591,30 @@ export default {
     "June 28 post, International LGBTQIA+ Pride Day, celebrate love today and always, over colorful waves.",
   "Cartaz vertical Espaço livre, para ser quem você é, sobre ondas coloridas, com a marca do Instituto Cervantes Recife.":
     "Vertical poster Free space, to be who you are, over colorful waves, with the Instituto Cervantes Recife brand.",
+  "Paleta da campanha":
+    "Campaign palette",
+  "Vermelho":
+    "Red",
+  "Laranja":
+    "Orange",
+  "Amarelo":
+    "Yellow",
+  "Verde-água":
+    "Aqua green",
+  "Azul":
+    "Blue",
+  "Roxo":
+    "Purple",
+  "Coral da marca":
+    "Brand coral",
+  "Campanha na rua":
+    "Campaign on the streets",
+  "21ª Parada da Diversidade":
+    "21st Diversity Parade",
+  "Avenida Boa Viagem, Zona Sul do Recife.":
+    "Avenida Boa Viagem, South Zone of Recife.",
+  "Post 21ª Parada da Diversidade, Avenida Boa Viagem, Zona Sul do Recife: foto do evento vista do alto de um trio, com a multidão na avenida, bandeiras do arco-íris, prédios, coqueiros e o mar, com a marca do Instituto Cervantes Recife.":
+    "21st Diversity Parade (Parada da Diversidade) post, Avenida Boa Viagem, South Zone of Recife: photo of the event taken from the top of a parade truck, with the crowd on the avenue, rainbow flags, buildings, palm trees and the sea, with the Instituto Cervantes Recife logo.",
   "Mapa — Tabaobi Smart Hotel":
     "Map — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":

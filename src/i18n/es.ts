@@ -591,6 +591,30 @@ export default {
     "Publicación 28 de junio, Día Internacional del Orgullo LGBTQIA+, celebra el amor hoy y siempre, sobre olas de colores.",
   "Cartaz vertical Espaço livre, para ser quem você é, sobre ondas coloridas, com a marca do Instituto Cervantes Recife.":
     "Cartel vertical Espacio libre, para ser quien eres, sobre olas de colores, con la marca del Instituto Cervantes Recife.",
+  "Paleta da campanha":
+    "Paleta de la campaña",
+  "Vermelho":
+    "Rojo",
+  "Laranja":
+    "Naranja",
+  "Amarelo":
+    "Amarillo",
+  "Verde-água":
+    "Verde agua",
+  "Azul":
+    "Azul",
+  "Roxo":
+    "Morado",
+  "Coral da marca":
+    "Coral de la marca",
+  "Campanha na rua":
+    "La campaña en la calle",
+  "21ª Parada da Diversidade":
+    "21.ª Marcha de la Diversidad",
+  "Avenida Boa Viagem, Zona Sul do Recife.":
+    "Avenida Boa Viagem, Zona Sur de Recife.",
+  "Post 21ª Parada da Diversidade, Avenida Boa Viagem, Zona Sul do Recife: foto do evento vista do alto de um trio, com a multidão na avenida, bandeiras do arco-íris, prédios, coqueiros e o mar, com a marca do Instituto Cervantes Recife.":
+    "Post de la 21.ª Marcha de la Diversidad (Parada da Diversidade), Avenida Boa Viagem, Zona Sur de Recife: foto del evento desde lo alto de un camión de la marcha, con la multitud en la avenida, banderas arcoíris, edificios, cocoteros y el mar, con la marca del Instituto Cervantes Recife.",
   "Mapa — Tabaobi Smart Hotel":
     "Mapa — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":
