@@ -36,7 +36,7 @@ export type ContentBlock =
   | { type: 'feature'; image: Media; title: string; body: string[]; bg?: string; color?: string; titleColor?: string; titleGradient?: string[]; layout?: 'stack' | 'split'; kicker?: string }
   /** Faixa com uma frase da própria peça sobre um degradê (como a faixa inferior das artes do Link). */
   | { type: 'band'; text: string; gradient: string[]; color?: string }
-  | { type: 'text'; title?: string; body: string[]; bg?: string; color?: string; align?: 'left' | 'center' }
+  | { type: 'text'; title?: string; body: string[]; bg?: string; color?: string; align?: 'left' | 'center' | 'offset' }
   | { type: 'highlight'; text: string; bg?: string; color?: string }
   | { type: 'pages'; pages: Media[]; title?: string; download?: { href: string; label: string } }
   | { type: 'video'; title: string; src?: string; embed?: string; poster?: string; width?: number; height?: number; watch?: string; watchLabel?: string; bg?: string }
@@ -233,7 +233,10 @@ export const projects: Project[] = [
       { type: 'image', image: { src: '/assets/projects/instituto-cervantes/banner.webp', alt: 'Banner com a marca do Instituto Cervantes em branco sobre ondas coloridas nas cores do arco-íris, com textura granulada.', width: 1500, height: 715 } },
       { type: 'text', title: 'Instituto Cervantes de Recife | Orgulho 2022', body: ['Considerado como o mês do Orgulho LGBTQIAP+, junho celebra a diversidade e ressalta a importância da luta por direitos, respeito e representatividade da comunidade LGBTQIAP+. Por isso, não deixe de celebrar o amor hoje e sempre!'], bg: 'accent', color: '#FFFFFF' },
       { type: 'image', image: { src: '/assets/projects/instituto-cervantes/espaco-livre.webp', alt: 'Peça Espaço livre, para ser quem você é: homem sorridente de barba, com arco-íris pintado no rosto e moletom azul com adesivo da campanha, sobre ondas coloridas.', width: 1206, height: 879 } },
-      { type: 'colors', title: 'Paleta da campanha', bg: 'bg', colors: [
+      { type: 'image', image: { src: '/assets/projects/instituto-cervantes/mockup-adesivo.webp', alt: 'Mockup: adesivo redondo da campanha Espaço livre, para ser quem você é, colado no peito de um moletom azul.', width: 1254, height: 940 } },
+      { type: 'text', align: 'offset', bg: '#171717', color: '#FFFFFF', title: 'Espaço livre', body: ['Campanha desenvolvida para o Instituto Cervantes de Recife em celebração ao mês do Orgulho LGBTQIAP+, com o conceito “Espaço livre para ser quem você é”.'] },
+      { type: 'image', bg: '#171717', image: { src: '/assets/projects/instituto-cervantes/apresentacao.webp', alt: 'Painel da identidade da campanha: marca do Instituto Cervantes sobre as ondas do arco-íris, faixas com as cores da paleta, tipografia Metropolis, cartaz Espaço livre e adesivo redondo no moletom azul.', width: 2800, height: 2432 } },
+      { type: 'colors', title: 'Paleta da campanha', bg: '#171717', color: '#FFFFFF', colors: [
         { name: 'Vermelho', hex: '#DB3637' }, { name: 'Laranja', hex: '#EB6E32' }, { name: 'Amarelo', hex: '#F2BD36' },
         { name: 'Verde-água', hex: '#95D1BD' }, { name: 'Azul', hex: '#394D8A' }, { name: 'Roxo', hex: '#7B58A1' },
         { name: 'Coral da marca', hex: '#E84A32' },

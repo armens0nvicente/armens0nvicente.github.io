@@ -607,6 +607,12 @@ export default {
     "Morado",
   "Coral da marca":
     "Coral de la marca",
+  "Espaço livre":
+    "Espacio libre",
+  "Mockup: adesivo redondo da campanha Espaço livre, para ser quem você é, colado no peito de um moletom azul.":
+    "Mockup: pegatina redonda de la campaña Espaço livre, para ser quem você é (Espacio libre para ser quien eres), pegada en el pecho de una sudadera azul.",
+  "Painel da identidade da campanha: marca do Instituto Cervantes sobre as ondas do arco-íris, faixas com as cores da paleta, tipografia Metropolis, cartaz Espaço livre e adesivo redondo no moletom azul.":
+    "Panel de la identidad de la campaña: la marca del Instituto Cervantes sobre las ondas del arcoíris, franjas con los colores de la paleta, tipografía Metropolis, el cartel Espaço livre y la pegatina redonda en la sudadera azul.",
   "Campanha na rua":
     "La campaña en la calle",
   "21ª Parada da Diversidade":

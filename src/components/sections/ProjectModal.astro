@@ -183,6 +183,10 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pb-band { padding: 11px 16px; background: var(--g); font-weight: var(--fw-bold); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; line-height: 1.3; }
   .pb-text { padding: 40px 20px; }
   .pb-text--center { text-align: center; }
+  /* Texto editorial: coluna estreita deslocada para a direita, como nas apresentações do Behance */
+  .pb-text--offset { padding: 64px 36px 72px 38%; }
+  .pb-text--offset h3 { font-size: 15px; margin-bottom: 14px; }
+  .pb-text--offset p { font-size: 14.5px; line-height: 1.7; }
   .pb-text h3 { margin: 0 0 12px; font-weight: var(--fw-bold); font-size: 22px; line-height: 1.2; }
   .pb-text p { margin: 0; font-size: 15.5px; line-height: 1.6; }
   .pb-text p + p { margin-top: 0.7em; }
@@ -248,6 +252,7 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
     .pb-rings::before { right: -140px; top: -140px; }
     .pb-rings::after { left: -140px; bottom: -140px; }
     .pb-stats__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .pb-text--offset { padding: 44px 20px 48px; }
     .pb-colors { padding: 32px 16px 36px; }
     .pb-colors__list { grid-auto-flow: row; }
     .pb-colors__list li { min-height: 0; flex-direction: row; justify-content: space-between; align-items: center; padding: 18px 16px; }
