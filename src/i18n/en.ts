@@ -481,16 +481,12 @@ export default {
     "Deaf September campaign video on Instagram",
   "Assistir no Instagram ↗":
     "Watch on Instagram ↗",
-  "Arte do Setembro Surdo: personagem 3D sinalizando em Libras dentro do símbolo de código \"</>\" com um asterisco amarelo, sobre fundo azul com arcos.":
-    "Deaf September artwork: a 3D character signing in Libras inside the code symbol \"</>\" with a yellow asterisk, on a blue background with arcs.",
   "Para uma pessoa surda, o crescimento profissional também depende diretamente do acesso à comunicação. Se eu não tenho acesso às reuniões, discussões, treinamentos, cursos e decisões, como vou adquirir conhecimentos e habilidades para crescer?":
     "For a Deaf person, professional growth also depends directly on access to communication. If I don't have access to meetings, discussions, training, courses and decisions, how will I acquire the knowledge and skills to grow?",
   "Darley Goulart":
     "Darley Goulart",
   "Educador de Línguas de Sinais e HandTalker surdo":
     "Sign Language Educator and Deaf HandTalker",
-  "Post do Setembro Surdo com a pergunta \"Quem faz parte dessa história?\".":
-    "Deaf September post with the question \"Quem faz parte dessa história?\" (Who is part of this story?).",
   "Tons de Pitanga":
     "Tons de Pitanga",
   "Ilustrações da identidade visual (direção de arte de Luiz Felipe)":
@@ -613,6 +609,14 @@ export default {
     "Mockup: open coral folder with the logo in peach on the cover and an inner pocket patterned with outlined phoenixes.",
   "Mockup: mão segurando uma xícara pêssego com a fênix em coral, sobre pires, com café.":
     "Mockup: hand holding a peach cup with the coral phoenix, on a saucer, with coffee.",
+  "Mockup: notebook com a landing page Pessoas surdas na liderança: desafios, oportunidades e o papel das empresas, com dois personagens 3D da Hand Talk e os primeiros dados do material.":
+    "Mockup: laptop showing the landing page Pessoas surdas na liderança (Deaf people in leadership): challenges, opportunities and the role of companies, with two Hand Talk 3D characters and the first figures from the material.",
+  "Mockup: três telas do e-mail da campanha Setembro Surdo, com a abertura, os tópicos do material Pessoas surdas na liderança e a citação de Darley Goulart.":
+    "Mockup: three screens of the Setembro Surdo campaign email, with the opening, the topics of the Pessoas surdas na liderança (Deaf people in leadership) material and the quote by Darley Goulart.",
+  "Mockup: dois celulares com posts da Hand Talk, no Instagram o post Este post é um palco, com personagem 3D sinalizando, e no LinkedIn a citação de Darley Goulart com o botão Acessar gratuitamente.":
+    "Mockup: two phones with Hand Talk posts: on Instagram, the post Este post é um palco (This post is a stage) with a 3D character signing; on LinkedIn, the quote by Darley Goulart with the Acessar gratuitamente (Access for free) button.",
+  "Ver a landing page":
+    "See the landing page",
   "Mapa — Tabaobi Smart Hotel":
     "Map — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":

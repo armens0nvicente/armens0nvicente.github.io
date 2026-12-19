@@ -429,11 +429,13 @@ export const projects: Project[] = [
     contentBlocks: [
       { type: 'image', bg: 'bg', image: { src: '/assets/projects/setembro-surdo/banner.webp', alt: 'Banner do Setembro Surdo: dois personagens 3D sinalizando em Libras ao redor do título "Setembro Surdo – Da resistência ao protagonismo", sobre fundo azul.', width: 851, height: 315 } },
       { type: 'video', title: 'Vídeo da campanha Setembro Surdo no Instagram', embed: 'https://www.instagram.com/reel/DcwYeAvjlQw/embed/', watch: 'https://www.instagram.com/reel/DcwYeAvjlQw/', watchLabel: 'Assistir no Instagram ↗', width: 9, height: 16, bg: 'bg' },
-      { type: 'image', bg: 'bg', image: { src: '/assets/projects/setembro-surdo/arte-codigo.webp', alt: 'Arte do Setembro Surdo: personagem 3D sinalizando em Libras dentro do símbolo de código "</>" com um asterisco amarelo, sobre fundo azul com arcos.', width: 900, height: 600 } },
       { type: 'quote', bg: 'bg', color: 'ink', accent: 'accent', card: '#0F4067',
         text: 'Para uma pessoa surda, o crescimento profissional também depende diretamente do acesso à comunicação. Se eu não tenho acesso às reuniões, discussões, treinamentos, cursos e decisões, como vou adquirir conhecimentos e habilidades para crescer?',
         author: 'Darley Goulart', role: 'Educador de Línguas de Sinais e HandTalker surdo' },
-      { type: 'image', bg: 'bg', inset: true, image: { src: '/assets/projects/setembro-surdo/post-quem-faz-parte.webp', alt: 'Post do Setembro Surdo com a pergunta "Quem faz parte dessa história?".', width: 461, height: 427 } },
+      { type: 'image', image: { src: '/assets/projects/setembro-surdo/mockup-landing-page.webp', alt: 'Mockup: notebook com a landing page Pessoas surdas na liderança: desafios, oportunidades e o papel das empresas, com dois personagens 3D da Hand Talk e os primeiros dados do material.', width: 1536, height: 1024 } },
+      { type: 'link', bg: 'bg', light: true, href: 'https://acessibilidade.handtalk.me/landing-page-pessoas-surdas-na-lideranca', label: 'Ver a landing page' },
+      { type: 'image', image: { src: '/assets/projects/setembro-surdo/mockup-emails.webp', alt: 'Mockup: três telas do e-mail da campanha Setembro Surdo, com a abertura, os tópicos do material Pessoas surdas na liderança e a citação de Darley Goulart.', width: 1536, height: 1024 } },
+      { type: 'image', image: { src: '/assets/projects/setembro-surdo/mockup-redes-sociais.webp', alt: 'Mockup: dois celulares com posts da Hand Talk, no Instagram o post Este post é um palco, com personagem 3D sinalizando, e no LinkedIn a citação de Darley Goulart com o botão Acessar gratuitamente.', width: 1536, height: 1024 } },
     ],
   },
 ];
