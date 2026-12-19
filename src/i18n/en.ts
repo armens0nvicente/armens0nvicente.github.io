@@ -593,8 +593,12 @@ export default {
     "Vertical poster Free space, to be who you are, over colorful waves, with the Instituto Cervantes Recife brand.",
   "Mockup: banner vertical Espaço livre, para ser quem você é, pendurado por um cordão numa parede branca, com a marca do Instituto Cervantes Recife.":
     "Mockup: vertical Espaço livre, para ser quem você é (Free space to be who you are) banner hanging by a cord on a white wall, with the Instituto Cervantes Recife logo.",
-  "Painel da campanha: caderno Celebre o amor hoje e sempre com marcador de página; crachá, cordão e adesivos Espaço livre e Amor em todas as cores; post da 21ª Parada da Diversidade na Avenida Boa Viagem.":
-    "Campaign board: Celebre o amor hoje e sempre (Celebrate love today and always) notebook with a bookmark; ID badge, lanyard and the stickers Espaço livre (Free space) and Amor em todas as cores (Love in every color); 21st Diversity Parade post on Avenida Boa Viagem.",
+  "Mockup: caderno com a capa Celebre o amor hoje e sempre e marcador de página com a marca do Instituto Cervantes, sobre fundo verde menta.":
+    "Mockup: notebook with the cover Celebre o amor hoje e sempre (Celebrate love today and always) and a bookmark with the Instituto Cervantes logo, on a mint green background.",
+  "Mockup: crachá com as ondas do arco-íris e a marca do Instituto Cervantes Recife, cordão colorido e dois adesivos redondos, Espaço livre e Amor em todas as cores.":
+    "Mockup: ID badge with the rainbow waves and the Instituto Cervantes Recife logo, a colorful lanyard and two round stickers, Espaço livre (Free space) and Amor em todas as cores (Love in every color).",
+  "Post 21ª Parada da Diversidade, Avenida Boa Viagem, Zona Sul do Recife: foto do evento vista do alto de um trio, com a multidão na avenida, bandeiras do arco-íris, prédios, coqueiros e o mar, com a marca do Instituto Cervantes Recife.":
+    "21st Diversity Parade (Parada da Diversidade) post, Avenida Boa Viagem, South Zone of Recife: photo of the event taken from the top of a parade truck, with the crowd on the avenue, rainbow flags, buildings, palm trees and the sea, with the Instituto Cervantes Recife logo.",
   "Mockup: mão segurando um celular com o post 28 de junho, Dia Internacional do Orgulho LGBTQIA+, no perfil do Instituto Cervantes Recife no Instagram.":
     "Mockup: hand holding a phone showing the June 28, International LGBTQIA+ Pride Day post on the Instituto Cervantes Recife Instagram profile.",
   "Mockup: ecobag com as ondas do arco-íris e a marca do Instituto Cervantes, segurada contra uma parede laranja iluminada pelo sol.":

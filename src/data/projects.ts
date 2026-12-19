@@ -30,7 +30,7 @@ export interface Palette {
  */
 export type ContentBlock =
   | { type: 'image'; image: Media; caption?: string; inset?: boolean; bg?: string }
-  | { type: 'images'; layout: 'duo' | 'trio' | 'grid' | 'cards'; images: Media[]; caption?: string; bg?: string }
+  | { type: 'images'; layout: 'duo' | 'trio' | 'grid'; images: Media[]; caption?: string; bg?: string }
   | { type: 'shapes'; images: Media[]; shapes: ('circle' | 'arch' | 'pill' | 'square' | 'rounded')[]; bg?: string; layout?: 'row' | 'collage'; positions?: string[]; label?: string; rings?: boolean; color?: string }
   /** Imagem isolada com título e descrição logo abaixo (página "design em contexto"). */
   | { type: 'feature'; image: Media; title: string; body: string[]; bg?: string; color?: string; titleColor?: string; titleGradient?: string[]; layout?: 'stack' | 'split'; kicker?: string }
@@ -232,11 +232,11 @@ export const projects: Project[] = [
       { type: 'text', title: 'Instituto Cervantes de Recife | Orgulho 2022', body: ['Considerado como o mês do Orgulho LGBTQIAP+, junho celebra a diversidade e ressalta a importância da luta por direitos, respeito e representatividade da comunidade LGBTQIAP+. Por isso, não deixe de celebrar o amor hoje e sempre!'], bg: 'accent', color: '#FFFFFF' },
       { type: 'image', image: { src: '/assets/projects/instituto-cervantes/espaco-livre.webp', alt: 'Peça Espaço livre, para ser quem você é: homem sorridente de barba, com arco-íris pintado no rosto e moletom azul com adesivo da campanha, sobre ondas coloridas.', width: 1206, height: 879 } },
       { type: 'image', image: { src: '/assets/projects/instituto-cervantes/mockup-banner.webp', alt: 'Mockup: banner vertical Espaço livre, para ser quem você é, pendurado por um cordão numa parede branca, com a marca do Instituto Cervantes Recife.', width: 1536, height: 1024 } },
-      { type: 'image', bg: '#171717', image: { src: '/assets/projects/instituto-cervantes/apresentacao.webp', sm: '/assets/projects/instituto-cervantes/apresentacao-1400.webp', alt: 'Painel da campanha: caderno Celebre o amor hoje e sempre com marcador de página; crachá, cordão e adesivos Espaço livre e Amor em todas as cores; post da 21ª Parada da Diversidade na Avenida Boa Viagem.', width: 2800, height: 1628 } },
-      { type: 'images', layout: 'cards', bg: '#171717', images: [
-        { src: '/assets/projects/instituto-cervantes/mockup-celular.webp', alt: 'Mockup: mão segurando um celular com o post 28 de junho, Dia Internacional do Orgulho LGBTQIA+, no perfil do Instituto Cervantes Recife no Instagram.', width: 1536, height: 1024 },
-        { src: '/assets/projects/instituto-cervantes/mockup-ecobag.webp', alt: 'Mockup: ecobag com as ondas do arco-íris e a marca do Instituto Cervantes, segurada contra uma parede laranja iluminada pelo sol.', width: 1536, height: 1024 },
-      ] },
+      { type: 'image', image: { src: '/assets/projects/instituto-cervantes/mockup-caderno.webp', alt: 'Mockup: caderno com a capa Celebre o amor hoje e sempre e marcador de página com a marca do Instituto Cervantes, sobre fundo verde menta.', width: 1536, height: 1024 } },
+      { type: 'image', image: { src: '/assets/projects/instituto-cervantes/mockup-cracha.webp', alt: 'Mockup: crachá com as ondas do arco-íris e a marca do Instituto Cervantes Recife, cordão colorido e dois adesivos redondos, Espaço livre e Amor em todas as cores.', width: 1536, height: 1024 } },
+      { type: 'image', image: { src: '/assets/projects/instituto-cervantes/mockup-celular.webp', alt: 'Mockup: mão segurando um celular com o post 28 de junho, Dia Internacional do Orgulho LGBTQIA+, no perfil do Instituto Cervantes Recife no Instagram.', width: 1536, height: 1024 } },
+      { type: 'image', image: { src: '/assets/projects/instituto-cervantes/mockup-ecobag.webp', alt: 'Mockup: ecobag com as ondas do arco-íris e a marca do Instituto Cervantes, segurada contra uma parede laranja iluminada pelo sol.', width: 1536, height: 1024 } },
+      { type: 'image', image: { src: '/assets/projects/instituto-cervantes/parada-da-diversidade.webp', alt: 'Post 21ª Parada da Diversidade, Avenida Boa Viagem, Zona Sul do Recife: foto do evento vista do alto de um trio, com a multidão na avenida, bandeiras do arco-íris, prédios, coqueiros e o mar, com a marca do Instituto Cervantes Recife.', width: 1080, height: 1080 } },
     ],
   },
   {
