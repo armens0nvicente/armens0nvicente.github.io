@@ -591,6 +591,40 @@ export default {
     "Publicación 28 de junio, Día Internacional del Orgullo LGBTQIA+, celebra el amor hoy y siempre, sobre olas de colores.",
   "Cartaz vertical Espaço livre, para ser quem você é, sobre ondas coloridas, com a marca do Instituto Cervantes Recife.":
     "Cartel vertical Espacio libre, para ser quien eres, sobre olas de colores, con la marca del Instituto Cervantes Recife.",
+  "Paleta da campanha":
+    "Paleta de la campaña",
+  "Vermelho":
+    "Rojo",
+  "Laranja":
+    "Naranja",
+  "Amarelo":
+    "Amarillo",
+  "Verde-água":
+    "Verde agua",
+  "Azul":
+    "Azul",
+  "Roxo":
+    "Morado",
+  "Coral da marca":
+    "Coral de la marca",
+  "Mockup: cartaz vertical Espaço livre, para ser quem você é, fixado na parede de um corredor iluminado pela luz do dia.":
+    "Mockup: cartel vertical Espaço livre, para ser quem você é (Espacio libre para ser quien eres) colgado en la pared de un pasillo iluminado por la luz del día.",
+  "Mockups: crachá com as ondas da campanha e a marca do Instituto Cervantes em faixa coral, preso a um cordão azul, e xícara coral com a estampa Espaço livre, para ser quem você é.":
+    "Mockups: credencial con las ondas de la campaña y la marca del Instituto Cervantes en una franja coral, sujeta a un cordón azul, y taza coral con el estampado Espaço livre, para ser quem você é.",
+  "Espaço livre":
+    "Espacio libre",
+  "Mockup: adesivo redondo da campanha Espaço livre, para ser quem você é, colado no peito de um moletom azul.":
+    "Mockup: pegatina redonda de la campaña Espaço livre, para ser quem você é (Espacio libre para ser quien eres), pegada en el pecho de una sudadera azul.",
+  "Painel da identidade da campanha: marca do Instituto Cervantes sobre as ondas do arco-íris, faixas com as cores da paleta, tipografia Metropolis, cartaz Espaço livre e adesivo redondo no moletom azul.":
+    "Panel de la identidad de la campaña: la marca del Instituto Cervantes sobre las ondas del arcoíris, franjas con los colores de la paleta, tipografía Metropolis, el cartel Espaço livre y la pegatina redonda en la sudadera azul.",
+  "Campanha na rua":
+    "La campaña en la calle",
+  "21ª Parada da Diversidade":
+    "21.ª Marcha de la Diversidad",
+  "Avenida Boa Viagem, Zona Sul do Recife.":
+    "Avenida Boa Viagem, Zona Sur de Recife.",
+  "Post 21ª Parada da Diversidade, Avenida Boa Viagem, Zona Sul do Recife: foto do evento vista do alto de um trio, com a multidão na avenida, bandeiras do arco-íris, prédios, coqueiros e o mar, com a marca do Instituto Cervantes Recife.":
+    "Post de la 21.ª Marcha de la Diversidad (Parada da Diversidade), Avenida Boa Viagem, Zona Sur de Recife: foto del evento desde lo alto de un camión de la marcha, con la multitud en la avenida, banderas arcoíris, edificios, cocoteros y el mar, con la marca del Instituto Cervantes Recife.",
   "Mapa — Tabaobi Smart Hotel":
     "Mapa — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":

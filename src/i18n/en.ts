@@ -591,6 +591,40 @@ export default {
     "June 28 post, International LGBTQIA+ Pride Day, celebrate love today and always, over colorful waves.",
   "Cartaz vertical Espaço livre, para ser quem você é, sobre ondas coloridas, com a marca do Instituto Cervantes Recife.":
     "Vertical poster Free space, to be who you are, over colorful waves, with the Instituto Cervantes Recife brand.",
+  "Paleta da campanha":
+    "Campaign palette",
+  "Vermelho":
+    "Red",
+  "Laranja":
+    "Orange",
+  "Amarelo":
+    "Yellow",
+  "Verde-água":
+    "Aqua green",
+  "Azul":
+    "Blue",
+  "Roxo":
+    "Purple",
+  "Coral da marca":
+    "Brand coral",
+  "Mockup: cartaz vertical Espaço livre, para ser quem você é, fixado na parede de um corredor iluminado pela luz do dia.":
+    "Mockup: vertical Espaço livre, para ser quem você é (Free space to be who you are) poster hung on the wall of a hallway lit by daylight.",
+  "Mockups: crachá com as ondas da campanha e a marca do Instituto Cervantes em faixa coral, preso a um cordão azul, e xícara coral com a estampa Espaço livre, para ser quem você é.":
+    "Mockups: ID badge with the campaign waves and the Instituto Cervantes logo on a coral band, attached to a blue lanyard, and a coral mug printed with Espaço livre, para ser quem você é.",
+  "Espaço livre":
+    "Free space",
+  "Mockup: adesivo redondo da campanha Espaço livre, para ser quem você é, colado no peito de um moletom azul.":
+    "Mockup: round sticker from the campaign Espaço livre, para ser quem você é (Free space to be who you are), stuck on the chest of a blue sweatshirt.",
+  "Painel da identidade da campanha: marca do Instituto Cervantes sobre as ondas do arco-íris, faixas com as cores da paleta, tipografia Metropolis, cartaz Espaço livre e adesivo redondo no moletom azul.":
+    "Campaign identity board: the Instituto Cervantes logo over the rainbow waves, stripes with the palette colors, Metropolis typeface, the Espaço livre poster and the round sticker on the blue sweatshirt.",
+  "Campanha na rua":
+    "Campaign on the streets",
+  "21ª Parada da Diversidade":
+    "21st Diversity Parade",
+  "Avenida Boa Viagem, Zona Sul do Recife.":
+    "Avenida Boa Viagem, South Zone of Recife.",
+  "Post 21ª Parada da Diversidade, Avenida Boa Viagem, Zona Sul do Recife: foto do evento vista do alto de um trio, com a multidão na avenida, bandeiras do arco-íris, prédios, coqueiros e o mar, com a marca do Instituto Cervantes Recife.":
+    "21st Diversity Parade (Parada da Diversidade) post, Avenida Boa Viagem, South Zone of Recife: photo of the event taken from the top of a parade truck, with the crowd on the avenue, rainbow flags, buildings, palm trees and the sea, with the Instituto Cervantes Recife logo.",
   "Mapa — Tabaobi Smart Hotel":
     "Map — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":

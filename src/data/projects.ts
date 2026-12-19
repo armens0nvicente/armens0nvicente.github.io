@@ -36,10 +36,12 @@ export type ContentBlock =
   | { type: 'feature'; image: Media; title: string; body: string[]; bg?: string; color?: string; titleColor?: string; titleGradient?: string[]; layout?: 'stack' | 'split'; kicker?: string }
   /** Faixa com uma frase da própria peça sobre um degradê (como a faixa inferior das artes do Link). */
   | { type: 'band'; text: string; gradient: string[]; color?: string }
-  | { type: 'text'; title?: string; body: string[]; bg?: string; color?: string; align?: 'left' | 'center' }
+  | { type: 'text'; title?: string; body: string[]; bg?: string; color?: string; align?: 'left' | 'center' | 'offset' }
   | { type: 'highlight'; text: string; bg?: string; color?: string }
   | { type: 'pages'; pages: Media[]; title?: string; download?: { href: string; label: string } }
   | { type: 'video'; title: string; src?: string; embed?: string; poster?: string; width?: number; height?: number; watch?: string; watchLabel?: string; bg?: string }
+  /** Paleta de cores: faixas lado a lado com nome e código hexadecimal de cada cor. */
+  | { type: 'colors'; title?: string; colors: { name: string; hex: string }[]; bg?: string; color?: string }
   | { type: 'stats'; items: { value: string; label: string }[]; note?: string; bg?: string; color?: string }
   | { type: 'link'; href: string; label: string; bg?: string; light?: boolean }
   /** Citação com foto genérica (ícone de usuário), nome e função. */
@@ -231,10 +233,23 @@ export const projects: Project[] = [
       { type: 'image', image: { src: '/assets/projects/instituto-cervantes/banner.webp', alt: 'Banner com a marca do Instituto Cervantes em branco sobre ondas coloridas nas cores do arco-íris, com textura granulada.', width: 1500, height: 715 } },
       { type: 'text', title: 'Instituto Cervantes de Recife | Orgulho 2022', body: ['Considerado como o mês do Orgulho LGBTQIAP+, junho celebra a diversidade e ressalta a importância da luta por direitos, respeito e representatividade da comunidade LGBTQIAP+. Por isso, não deixe de celebrar o amor hoje e sempre!'], bg: 'accent', color: '#FFFFFF' },
       { type: 'image', image: { src: '/assets/projects/instituto-cervantes/espaco-livre.webp', alt: 'Peça Espaço livre, para ser quem você é: homem sorridente de barba, com arco-íris pintado no rosto e moletom azul com adesivo da campanha, sobre ondas coloridas.', width: 1206, height: 879 } },
+      { type: 'image', image: { src: '/assets/projects/instituto-cervantes/mockup-adesivo.webp', alt: 'Mockup: adesivo redondo da campanha Espaço livre, para ser quem você é, colado no peito de um moletom azul.', width: 1254, height: 940 } },
+      { type: 'text', align: 'offset', bg: '#171717', color: '#FFFFFF', title: 'Espaço livre', body: ['Campanha desenvolvida para o Instituto Cervantes de Recife em celebração ao mês do Orgulho LGBTQIAP+, com o conceito “Espaço livre para ser quem você é”.'] },
+      { type: 'image', bg: '#171717', image: { src: '/assets/projects/instituto-cervantes/apresentacao.webp', alt: 'Painel da identidade da campanha: marca do Instituto Cervantes sobre as ondas do arco-íris, faixas com as cores da paleta, tipografia Metropolis, cartaz Espaço livre e adesivo redondo no moletom azul.', width: 2800, height: 2432 } },
+      { type: 'image', image: { src: '/assets/projects/instituto-cervantes/mockup-banner-parede.webp', alt: 'Mockup: cartaz vertical Espaço livre, para ser quem você é, fixado na parede de um corredor iluminado pela luz do dia.', width: 1448, height: 1086 } },
+      { type: 'image', bg: '#171717', image: { src: '/assets/projects/instituto-cervantes/mockups-cracha-xicara.webp', alt: 'Mockups: crachá com as ondas da campanha e a marca do Instituto Cervantes em faixa coral, preso a um cordão azul, e xícara coral com a estampa Espaço livre, para ser quem você é.', width: 2800, height: 1760 } },
+      { type: 'colors', title: 'Paleta da campanha', bg: '#171717', color: '#FFFFFF', colors: [
+        { name: 'Vermelho', hex: '#DB3637' }, { name: 'Laranja', hex: '#EB6E32' }, { name: 'Amarelo', hex: '#F2BD36' },
+        { name: 'Verde-água', hex: '#95D1BD' }, { name: 'Azul', hex: '#394D8A' }, { name: 'Roxo', hex: '#7B58A1' },
+        { name: 'Coral da marca', hex: '#E84A32' },
+      ] },
       { type: 'images', layout: 'duo', bg: 'accent', images: [
         { src: '/assets/projects/instituto-cervantes/dia-do-orgulho.webp', alt: 'Post 28 de junho, Dia Internacional do Orgulho LGBTQIA+, celebre o amor hoje e sempre, sobre ondas coloridas.', width: 872, height: 879 },
         { src: '/assets/projects/instituto-cervantes/cartaz.webp', alt: 'Cartaz vertical Espaço livre, para ser quem você é, sobre ondas coloridas, com a marca do Instituto Cervantes Recife.', width: 617, height: 877 },
       ] },
+      { type: 'feature', layout: 'split', bg: '#171717', color: '#FFFFFF', kicker: 'Campanha na rua',
+        image: { src: '/assets/projects/instituto-cervantes/parada-da-diversidade.webp', alt: 'Post 21ª Parada da Diversidade, Avenida Boa Viagem, Zona Sul do Recife: foto do evento vista do alto de um trio, com a multidão na avenida, bandeiras do arco-íris, prédios, coqueiros e o mar, com a marca do Instituto Cervantes Recife.', width: 1080, height: 1080 },
+        title: '21ª Parada da Diversidade', body: ['Avenida Boa Viagem, Zona Sul do Recife.'] },
     ],
   },
   {

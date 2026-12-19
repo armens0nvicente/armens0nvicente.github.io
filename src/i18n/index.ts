@@ -45,7 +45,7 @@ export function t(lang: Lang, s: string): string {
 /** Campos que nunca são texto para ler (endereços, cores, ids, nomes de ferramentas). */
 const SKIP = new Set(['id', 'src', 'sm', 'href', 'embed', 'watch', 'poster', 'date', 'filters', 'gradient', 'titleGradient',
   'palette', 'positions', 'shapes', 'layout', 'type', 'bg', 'color', 'accent', 'card', 'coverPosition', 'tools',
-  'titleColor', 'pdf', 'icon', 'key', 'value', 'kind', 'width', 'height']);
+  'titleColor', 'pdf', 'icon', 'key', 'value', 'kind', 'width', 'height', 'hex', 'align']);
 
 /** Traduz todos os textos de um objeto (projetos, currículo, políticas...), sem mexer em endereços e cores. */
 export function tr<T>(lang: Lang, v: T, key = ''): T {
