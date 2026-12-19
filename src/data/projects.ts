@@ -263,6 +263,11 @@ export const projects: Project[] = [
       { type: 'image', image: { src: '/assets/projects/monique-barros/versoes.webp', alt: 'Versões do logotipo, vertical e horizontal, em coral sobre pêssego e em pêssego sobre coral.', width: 1659, height: 818 } },
       { type: 'image', image: { src: '/assets/projects/monique-barros/variacoes.webp', alt: 'Selo circular com o nome Monique Barros, psicóloga clínica, e o símbolo da fênix sobre fundos coral, rosa, pêssego e dourado.', width: 1661, height: 824 } },
       { type: 'image', image: { src: '/assets/projects/monique-barros/cartoes.webp', alt: 'Cartões de visita em coral e pêssego, com o símbolo da fênix, dispostos em diagonal.', width: 1167, height: 869 } },
+      { type: 'image', image: { src: '/assets/projects/monique-barros/mockup-letreiro.webp', alt: 'Mockup: letreiro em relevo coral na parede pêssego, com a fênix e o nome Monique Barros, Psicóloga Clínica.', width: 1536, height: 1024 } },
+      { type: 'image', image: { src: '/assets/projects/monique-barros/mockup-cartoes.webp', alt: 'Mockup: dois maços de cartões de visita, um coral com a fênix em pêssego e outro pêssego com a fênix e o nome em coral.', width: 1536, height: 1024 } },
+      { type: 'image', image: { src: '/assets/projects/monique-barros/mockup-papelaria.webp', alt: 'Mockup: papel timbrado pêssego com a marca no topo e fênix em traço no canto, ao lado de um envelope coral com a fênix.', width: 1536, height: 1024 } },
+      { type: 'image', image: { src: '/assets/projects/monique-barros/mockup-pasta.webp', alt: 'Mockup: pasta coral aberta com a marca em pêssego na capa e bolso interno estampado com fênix em traço.', width: 1536, height: 1024 } },
+      { type: 'image', image: { src: '/assets/projects/monique-barros/mockup-xicara.webp', alt: 'Mockup: mão segurando uma xícara pêssego com a fênix em coral, sobre pires, com café.', width: 1536, height: 1024 } },
     ],
   },
   {

@@ -603,6 +603,16 @@ export default {
     "Mockup: mano sosteniendo un móvil con la publicación 28 de junio, Día Internacional del Orgullo LGBTQIA+, en el perfil de Instagram del Instituto Cervantes Recife.",
   "Mockup: ecobag com as ondas do arco-íris e a marca do Instituto Cervantes, segurada contra uma parede laranja iluminada pelo sol.":
     "Mockup: bolsa de tela con las ondas del arcoíris y la marca del Instituto Cervantes, sostenida contra una pared naranja iluminada por el sol.",
+  "Mockup: letreiro em relevo coral na parede pêssego, com a fênix e o nome Monique Barros, Psicóloga Clínica.":
+    "Mockup: letrero en relieve coral en una pared melocotón, con el fénix y el nombre Monique Barros, Psicóloga Clínica.",
+  "Mockup: dois maços de cartões de visita, um coral com a fênix em pêssego e outro pêssego com a fênix e o nome em coral.":
+    "Mockup: dos pilas de tarjetas de visita, una coral con el fénix en melocotón y otra melocotón con el fénix y el nombre en coral.",
+  "Mockup: papel timbrado pêssego com a marca no topo e fênix em traço no canto, ao lado de um envelope coral com a fênix.":
+    "Mockup: papel membretado melocotón con la marca arriba y fénix en trazo en la esquina, junto a un sobre coral con el fénix.",
+  "Mockup: pasta coral aberta com a marca em pêssego na capa e bolso interno estampado com fênix em traço.":
+    "Mockup: carpeta coral abierta con la marca en melocotón en la portada y bolsillo interior estampado con fénix en trazo.",
+  "Mockup: mão segurando uma xícara pêssego com a fênix em coral, sobre pires, com café.":
+    "Mockup: mano sosteniendo una taza melocotón con el fénix en coral, sobre un platillo, con café.",
   "Mapa — Tabaobi Smart Hotel":
     "Mapa — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":

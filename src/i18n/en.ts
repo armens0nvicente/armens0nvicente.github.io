@@ -603,6 +603,16 @@ export default {
     "Mockup: hand holding a phone showing the June 28, International LGBTQIA+ Pride Day post on the Instituto Cervantes Recife Instagram profile.",
   "Mockup: ecobag com as ondas do arco-íris e a marca do Instituto Cervantes, segurada contra uma parede laranja iluminada pelo sol.":
     "Mockup: tote bag with the rainbow waves and the Instituto Cervantes logo, held against a sunlit orange wall.",
+  "Mockup: letreiro em relevo coral na parede pêssego, com a fênix e o nome Monique Barros, Psicóloga Clínica.":
+    "Mockup: coral relief sign on a peach wall, with the phoenix and the name Monique Barros, Psicóloga Clínica (Clinical Psychologist).",
+  "Mockup: dois maços de cartões de visita, um coral com a fênix em pêssego e outro pêssego com a fênix e o nome em coral.":
+    "Mockup: two stacks of business cards, one coral with the phoenix in peach and one peach with the phoenix and the name in coral.",
+  "Mockup: papel timbrado pêssego com a marca no topo e fênix em traço no canto, ao lado de um envelope coral com a fênix.":
+    "Mockup: peach letterhead with the logo at the top and outlined phoenixes in the corner, next to a coral envelope with the phoenix.",
+  "Mockup: pasta coral aberta com a marca em pêssego na capa e bolso interno estampado com fênix em traço.":
+    "Mockup: open coral folder with the logo in peach on the cover and an inner pocket patterned with outlined phoenixes.",
+  "Mockup: mão segurando uma xícara pêssego com a fênix em coral, sobre pires, com café.":
+    "Mockup: hand holding a peach cup with the coral phoenix, on a saucer, with coffee.",
   "Mapa — Tabaobi Smart Hotel":
     "Map — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":
