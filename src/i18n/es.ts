@@ -607,6 +607,10 @@ export default {
     "Morado",
   "Coral da marca":
     "Coral de la marca",
+  "Mockup: cartaz vertical Espaço livre, para ser quem você é, fixado na parede de um corredor iluminado pela luz do dia.":
+    "Mockup: cartel vertical Espaço livre, para ser quem você é (Espacio libre para ser quien eres) colgado en la pared de un pasillo iluminado por la luz del día.",
+  "Mockups: crachá com as ondas da campanha e a marca do Instituto Cervantes em faixa coral, preso a um cordão azul, e xícara coral com a estampa Espaço livre, para ser quem você é.":
+    "Mockups: credencial con las ondas de la campaña y la marca del Instituto Cervantes en una franja coral, sujeta a un cordón azul, y taza coral con el estampado Espaço livre, para ser quem você é.",
   "Espaço livre":
     "Espacio libre",
   "Mockup: adesivo redondo da campanha Espaço livre, para ser quem você é, colado no peito de um moletom azul.":

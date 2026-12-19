@@ -607,6 +607,10 @@ export default {
     "Purple",
   "Coral da marca":
     "Brand coral",
+  "Mockup: cartaz vertical Espaço livre, para ser quem você é, fixado na parede de um corredor iluminado pela luz do dia.":
+    "Mockup: vertical Espaço livre, para ser quem você é (Free space to be who you are) poster hung on the wall of a hallway lit by daylight.",
+  "Mockups: crachá com as ondas da campanha e a marca do Instituto Cervantes em faixa coral, preso a um cordão azul, e xícara coral com a estampa Espaço livre, para ser quem você é.":
+    "Mockups: ID badge with the campaign waves and the Instituto Cervantes logo on a coral band, attached to a blue lanyard, and a coral mug printed with Espaço livre, para ser quem você é.",
   "Espaço livre":
     "Free space",
   "Mockup: adesivo redondo da campanha Espaço livre, para ser quem você é, colado no peito de um moletom azul.":
