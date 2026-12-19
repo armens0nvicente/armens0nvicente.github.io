@@ -49,8 +49,10 @@ function pickVoice() {
 
 /** Divide em frases (até ~220 caracteres): a entonação fica mais natural e o Chrome não corta leituras longas. */
 function chunks(text: string): string[] {
-  // só quebra depois de pontuação seguida de espaço (números como 63.672.055 ficam inteiros)
-  const parts = text.split(/(?<=[.!?…;:])\s+/).map((p) => p + ' ');
+  // só quebra depois de pontuação seguida de espaço (números como 63.672.055 ficam inteiros).
+  // Sem "lookbehind" (?<=…) na expressão: iPhones com iOS 16.0–16.3 não entendem essa sintaxe e,
+  // por causa dela, o script inteiro do painel de acessibilidade (e do botão de Libras) deixava de funcionar.
+  const parts = (text.match(/[^]*?[.!?…;:](?=\s|$)|[^]+$/g) ?? [text]).map((p) => p.trim() + ' ').filter((p) => p.trim());
   const out: string[] = [];
   let cur = '';
   for (const p of parts) {

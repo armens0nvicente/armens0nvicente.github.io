@@ -49,8 +49,15 @@ export function initHeroAmbient() {
   words = [...document.querySelectorAll<HTMLElement>('[data-rotator] .rot__w')];
   video = document.querySelector<HTMLVideoElement>('.hero__waves-video');
   if (!motionOn()) stopWaves();
-  // segurança: se a abertura não chamar o início, começa sozinho
-  window.setTimeout(startHeroAmbient, 9000);
+  // segurança: se a abertura não chamar o início, começa sozinho.
+  // Enquanto a abertura ainda está na tela (ex.: site aberto numa aba em segundo plano, que só começa
+  // a abertura quando a pessoa entra na aba), espera: as palavras não trocam escondidas atrás dela.
+  const fallback = () => {
+    const r = document.documentElement;
+    if (r.classList.contains('intro-play') && !r.classList.contains('intro-done')) window.setTimeout(fallback, 2000);
+    else startHeroAmbient();
+  };
+  window.setTimeout(fallback, 9000);
 }
 
 /** Chamado ao fim da montagem do topo: a partir daqui as palavras alternam para sempre. */

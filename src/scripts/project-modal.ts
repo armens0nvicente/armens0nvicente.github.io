@@ -212,15 +212,22 @@ export function closeProject() {
   dialog.classList.remove('is-open');
   dialog.classList.add('is-closing');
   const reduce = !document.documentElement.classList.contains('motion-on');
-  closing = window.setTimeout(() => {
-    dialog!.classList.remove('is-closing');
-    dialog!.close();
-    // para qualquer vídeo que esteja tocando
-    dialog!.querySelectorAll('.pb-video iframe, .pb-video video').forEach((v) => v.remove());
-    lockPage(false);
-    opener?.focus({ preventScroll: true });
-    opener = null;
-  }, reduce ? 0 : DURATION);
+  closing = window.setTimeout(() => dialog!.close(), reduce ? 0 : DURATION); // o resto acontece em onClosed
+}
+
+/**
+ * Arrumação depois que o modal fecha, por qualquer caminho: X, ESC, clique fora ou o próprio navegador
+ * (o botão/gesto "voltar" do Android e um segundo ESC rápido podem fechar o <dialog> direto, sem passar
+ * pela animação). Sem isto, nesses casos a página de fundo ficava travada, sem rolar.
+ */
+function onClosed() {
+  window.clearTimeout(closing);
+  dialog!.classList.remove('is-open', 'is-closing');
+  // para qualquer vídeo que esteja tocando
+  dialog!.querySelectorAll('.pb-video iframe, .pb-video video').forEach((v) => v.remove());
+  lockPage(false);
+  opener?.focus({ preventScroll: true });
+  opener = null;
 }
 
 export function initProjectModal() {
@@ -238,6 +245,7 @@ export function initProjectModal() {
     card.addEventListener('focus', pre);
   });
   dialog.querySelector('[data-pm-close]')?.addEventListener('click', closeProject);
+  dialog.addEventListener('close', onClosed);
   // ESC: fecha com a mesma animação
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeProject(); });
   // clique no fundo escuro (fora da caixa)
