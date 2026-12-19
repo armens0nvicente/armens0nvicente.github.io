@@ -591,44 +591,14 @@ export default {
     "Publicación 28 de junio, Día Internacional del Orgullo LGBTQIA+, celebra el amor hoy y siempre, sobre olas de colores.",
   "Cartaz vertical Espaço livre, para ser quem você é, sobre ondas coloridas, com a marca do Instituto Cervantes Recife.":
     "Cartel vertical Espacio libre, para ser quien eres, sobre olas de colores, con la marca del Instituto Cervantes Recife.",
-  "Paleta da campanha":
-    "Paleta de la campaña",
-  "Vermelho":
-    "Rojo",
-  "Laranja":
-    "Naranja",
-  "Amarelo":
-    "Amarillo",
-  "Verde-água":
-    "Verde agua",
-  "Azul":
-    "Azul",
-  "Roxo":
-    "Morado",
-  "Coral da marca":
-    "Coral de la marca",
-  "Espaço livre":
-    "Espacio libre",
-  "Painel da identidade da campanha: marca do Instituto Cervantes sobre as ondas do arco-íris, faixas com as cores da paleta, tipografia Metropolis, cartaz Espaço livre e ecobag com as ondas e a marca.":
-    "Panel de la identidad de la campaña: la marca del Instituto Cervantes sobre las ondas del arcoíris, franjas con los colores de la paleta, tipografía Metropolis, el cartel Espaço livre y una bolsa de tela con las ondas y la marca.",
   "Mockup: banner vertical Espaço livre, para ser quem você é, pendurado por um cordão numa parede branca, com a marca do Instituto Cervantes Recife.":
     "Mockup: banderola vertical Espaço livre, para ser quem você é (Espacio libre para ser quien eres) colgada de un cordón en una pared blanca, con la marca del Instituto Cervantes Recife.",
-  "Mockup: caderno com a capa Celebre o amor hoje e sempre e marcador de página com a marca do Instituto Cervantes, sobre fundo verde menta.":
-    "Mockup: cuaderno con la portada Celebre o amor hoje e sempre (Celebra el amor hoy y siempre) y un marcapáginas con la marca del Instituto Cervantes, sobre fondo verde menta.",
-  "Mockup: crachá com as ondas do arco-íris e a marca do Instituto Cervantes Recife, cordão colorido e dois adesivos redondos, Espaço livre e Amor em todas as cores.":
-    "Mockup: credencial con las ondas del arcoíris y la marca del Instituto Cervantes Recife, cordón de colores y dos pegatinas redondas, Espaço livre (Espacio libre) y Amor em todas as cores (Amor en todos los colores).",
+  "Painel da campanha: caderno Celebre o amor hoje e sempre com marcador de página; paleta com Vermelho #DB3637, Laranja #EB6E32, Amarelo #F2BD36, Verde-água #95D1BD, Azul #394D8A, Roxo #7B58A1 e Coral da marca #E84A32; tipografia Metropolis; post da 21ª Parada da Diversidade na Avenida Boa Viagem; crachá, cordão e adesivos Espaço livre e Amor em todas as cores.":
+    "Panel de la campaña: cuaderno Celebre o amor hoje e sempre (Celebra el amor hoy y siempre) con marcapáginas; paleta con Rojo #DB3637, Naranja #EB6E32, Amarillo #F2BD36, Verde agua #95D1BD, Azul #394D8A, Morado #7B58A1 y Coral de la marca #E84A32; tipografía Metropolis; publicación de la 21.ª Marcha de la Diversidad en la Avenida Boa Viagem; credencial, cordón y las pegatinas Espaço livre (Espacio libre) y Amor em todas as cores (Amor en todos los colores).",
   "Mockup: mão segurando um celular com o post 28 de junho, Dia Internacional do Orgulho LGBTQIA+, no perfil do Instituto Cervantes Recife no Instagram.":
     "Mockup: mano sosteniendo un móvil con la publicación 28 de junio, Día Internacional del Orgullo LGBTQIA+, en el perfil de Instagram del Instituto Cervantes Recife.",
   "Mockup: ecobag com as ondas do arco-íris e a marca do Instituto Cervantes, segurada contra uma parede laranja iluminada pelo sol.":
     "Mockup: bolsa de tela con las ondas del arcoíris y la marca del Instituto Cervantes, sostenida contra una pared naranja iluminada por el sol.",
-  "Campanha na rua":
-    "La campaña en la calle",
-  "21ª Parada da Diversidade":
-    "21.ª Marcha de la Diversidad",
-  "Avenida Boa Viagem, Zona Sul do Recife.":
-    "Avenida Boa Viagem, Zona Sur de Recife.",
-  "Post 21ª Parada da Diversidade, Avenida Boa Viagem, Zona Sul do Recife: foto do evento vista do alto de um trio, com a multidão na avenida, bandeiras do arco-íris, prédios, coqueiros e o mar, com a marca do Instituto Cervantes Recife.":
-    "Post de la 21.ª Marcha de la Diversidad (Parada da Diversidade), Avenida Boa Viagem, Zona Sur de Recife: foto del evento desde lo alto de un camión de la marcha, con la multitud en la avenida, banderas arcoíris, edificios, cocoteros y el mar, con la marca del Instituto Cervantes Recife.",
   "Mapa — Tabaobi Smart Hotel":
     "Mapa — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":

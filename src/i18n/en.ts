@@ -591,44 +591,14 @@ export default {
     "June 28 post, International LGBTQIA+ Pride Day, celebrate love today and always, over colorful waves.",
   "Cartaz vertical Espaço livre, para ser quem você é, sobre ondas coloridas, com a marca do Instituto Cervantes Recife.":
     "Vertical poster Free space, to be who you are, over colorful waves, with the Instituto Cervantes Recife brand.",
-  "Paleta da campanha":
-    "Campaign palette",
-  "Vermelho":
-    "Red",
-  "Laranja":
-    "Orange",
-  "Amarelo":
-    "Yellow",
-  "Verde-água":
-    "Aqua green",
-  "Azul":
-    "Blue",
-  "Roxo":
-    "Purple",
-  "Coral da marca":
-    "Brand coral",
-  "Espaço livre":
-    "Free space",
-  "Painel da identidade da campanha: marca do Instituto Cervantes sobre as ondas do arco-íris, faixas com as cores da paleta, tipografia Metropolis, cartaz Espaço livre e ecobag com as ondas e a marca.":
-    "Campaign identity board: the Instituto Cervantes logo over the rainbow waves, stripes with the palette colors, Metropolis typeface, the Espaço livre poster and a tote bag with the waves and the logo.",
   "Mockup: banner vertical Espaço livre, para ser quem você é, pendurado por um cordão numa parede branca, com a marca do Instituto Cervantes Recife.":
     "Mockup: vertical Espaço livre, para ser quem você é (Free space to be who you are) banner hanging by a cord on a white wall, with the Instituto Cervantes Recife logo.",
-  "Mockup: caderno com a capa Celebre o amor hoje e sempre e marcador de página com a marca do Instituto Cervantes, sobre fundo verde menta.":
-    "Mockup: notebook with the cover Celebre o amor hoje e sempre (Celebrate love today and always) and a bookmark with the Instituto Cervantes logo, on a mint green background.",
-  "Mockup: crachá com as ondas do arco-íris e a marca do Instituto Cervantes Recife, cordão colorido e dois adesivos redondos, Espaço livre e Amor em todas as cores.":
-    "Mockup: ID badge with the rainbow waves and the Instituto Cervantes Recife logo, a colorful lanyard and two round stickers, Espaço livre (Free space) and Amor em todas as cores (Love in every color).",
+  "Painel da campanha: caderno Celebre o amor hoje e sempre com marcador de página; paleta com Vermelho #DB3637, Laranja #EB6E32, Amarelo #F2BD36, Verde-água #95D1BD, Azul #394D8A, Roxo #7B58A1 e Coral da marca #E84A32; tipografia Metropolis; post da 21ª Parada da Diversidade na Avenida Boa Viagem; crachá, cordão e adesivos Espaço livre e Amor em todas as cores.":
+    "Campaign board: Celebre o amor hoje e sempre (Celebrate love today and always) notebook with a bookmark; palette with Red #DB3637, Orange #EB6E32, Yellow #F2BD36, Aqua green #95D1BD, Blue #394D8A, Purple #7B58A1 and Brand coral #E84A32; Metropolis typeface; 21st Diversity Parade post on Avenida Boa Viagem; ID badge, lanyard and the stickers Espaço livre (Free space) and Amor em todas as cores (Love in every color).",
   "Mockup: mão segurando um celular com o post 28 de junho, Dia Internacional do Orgulho LGBTQIA+, no perfil do Instituto Cervantes Recife no Instagram.":
     "Mockup: hand holding a phone showing the June 28, International LGBTQIA+ Pride Day post on the Instituto Cervantes Recife Instagram profile.",
   "Mockup: ecobag com as ondas do arco-íris e a marca do Instituto Cervantes, segurada contra uma parede laranja iluminada pelo sol.":
     "Mockup: tote bag with the rainbow waves and the Instituto Cervantes logo, held against a sunlit orange wall.",
-  "Campanha na rua":
-    "Campaign on the streets",
-  "21ª Parada da Diversidade":
-    "21st Diversity Parade",
-  "Avenida Boa Viagem, Zona Sul do Recife.":
-    "Avenida Boa Viagem, South Zone of Recife.",
-  "Post 21ª Parada da Diversidade, Avenida Boa Viagem, Zona Sul do Recife: foto do evento vista do alto de um trio, com a multidão na avenida, bandeiras do arco-íris, prédios, coqueiros e o mar, com a marca do Instituto Cervantes Recife.":
-    "21st Diversity Parade (Parada da Diversidade) post, Avenida Boa Viagem, South Zone of Recife: photo of the event taken from the top of a parade truck, with the crowd on the avenue, rainbow flags, buildings, palm trees and the sea, with the Instituto Cervantes Recife logo.",
   "Mapa — Tabaobi Smart Hotel":
     "Map — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":
