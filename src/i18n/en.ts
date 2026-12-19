@@ -609,10 +609,18 @@ export default {
     "Brand coral",
   "Espaço livre":
     "Free space",
-  "Mockup: adesivo redondo da campanha Espaço livre, para ser quem você é, colado no peito de um moletom azul.":
-    "Mockup: round sticker from the campaign Espaço livre, para ser quem você é (Free space to be who you are), stuck on the chest of a blue sweatshirt.",
-  "Painel da identidade da campanha: marca do Instituto Cervantes sobre as ondas do arco-íris, faixas com as cores da paleta, tipografia Metropolis, cartaz Espaço livre e adesivo redondo no moletom azul.":
-    "Campaign identity board: the Instituto Cervantes logo over the rainbow waves, stripes with the palette colors, Metropolis typeface, the Espaço livre poster and the round sticker on the blue sweatshirt.",
+  "Painel da identidade da campanha: marca do Instituto Cervantes sobre as ondas do arco-íris, faixas com as cores da paleta, tipografia Metropolis, cartaz Espaço livre e ecobag com as ondas e a marca.":
+    "Campaign identity board: the Instituto Cervantes logo over the rainbow waves, stripes with the palette colors, Metropolis typeface, the Espaço livre poster and a tote bag with the waves and the logo.",
+  "Mockup: banner vertical Espaço livre, para ser quem você é, pendurado por um cordão numa parede branca, com a marca do Instituto Cervantes Recife.":
+    "Mockup: vertical Espaço livre, para ser quem você é (Free space to be who you are) banner hanging by a cord on a white wall, with the Instituto Cervantes Recife logo.",
+  "Mockup: caderno com a capa Celebre o amor hoje e sempre e marcador de página com a marca do Instituto Cervantes, sobre fundo verde menta.":
+    "Mockup: notebook with the cover Celebre o amor hoje e sempre (Celebrate love today and always) and a bookmark with the Instituto Cervantes logo, on a mint green background.",
+  "Mockup: crachá com as ondas do arco-íris e a marca do Instituto Cervantes Recife, cordão colorido e dois adesivos redondos, Espaço livre e Amor em todas as cores.":
+    "Mockup: ID badge with the rainbow waves and the Instituto Cervantes Recife logo, a colorful lanyard and two round stickers, Espaço livre (Free space) and Amor em todas as cores (Love in every color).",
+  "Mockup: mão segurando um celular com o post 28 de junho, Dia Internacional do Orgulho LGBTQIA+, no perfil do Instituto Cervantes Recife no Instagram.":
+    "Mockup: hand holding a phone showing the June 28, International LGBTQIA+ Pride Day post on the Instituto Cervantes Recife Instagram profile.",
+  "Mockup: ecobag com as ondas do arco-íris e a marca do Instituto Cervantes, segurada contra uma parede laranja iluminada pelo sol.":
+    "Mockup: tote bag with the rainbow waves and the Instituto Cervantes logo, held against a sunlit orange wall.",
   "Campanha na rua":
     "Campaign on the streets",
   "21ª Parada da Diversidade":
