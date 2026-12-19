@@ -481,16 +481,12 @@ export default {
     "Video de la campaña Septiembre Sordo en Instagram",
   "Assistir no Instagram ↗":
     "Ver en Instagram ↗",
-  "Arte do Setembro Surdo: personagem 3D sinalizando em Libras dentro do símbolo de código \"</>\" com um asterisco amarelo, sobre fundo azul com arcos.":
-    "Arte del Septiembre Sordo: personaje 3D haciendo señas en Libras dentro del símbolo de código \"</>\" con un asterisco amarillo, sobre fondo azul con arcos.",
   "Para uma pessoa surda, o crescimento profissional também depende diretamente do acesso à comunicação. Se eu não tenho acesso às reuniões, discussões, treinamentos, cursos e decisões, como vou adquirir conhecimentos e habilidades para crescer?":
     "Para una persona sorda, el crecimiento profesional también depende directamente del acceso a la comunicación. Si no tengo acceso a las reuniones, discusiones, capacitaciones, cursos y decisiones, ¿cómo voy a adquirir conocimientos y habilidades para crecer?",
   "Darley Goulart":
     "Darley Goulart",
   "Educador de Línguas de Sinais e HandTalker surdo":
     "Educador de Lenguas de Señas y HandTalker sordo",
-  "Post do Setembro Surdo com a pergunta \"Quem faz parte dessa história?\".":
-    "Publicación del Septiembre Sordo con la pregunta \"Quem faz parte dessa história?\" (¿Quién forma parte de esta historia?).",
   "Tons de Pitanga":
     "Tons de Pitanga",
   "Ilustrações da identidade visual (direção de arte de Luiz Felipe)":
@@ -591,6 +587,36 @@ export default {
     "Publicación 28 de junio, Día Internacional del Orgullo LGBTQIA+, celebra el amor hoy y siempre, sobre olas de colores.",
   "Cartaz vertical Espaço livre, para ser quem você é, sobre ondas coloridas, com a marca do Instituto Cervantes Recife.":
     "Cartel vertical Espacio libre, para ser quien eres, sobre olas de colores, con la marca del Instituto Cervantes Recife.",
+  "Mockup: banner vertical Espaço livre, para ser quem você é, pendurado por um cordão numa parede branca, com a marca do Instituto Cervantes Recife.":
+    "Mockup: banderola vertical Espaço livre, para ser quem você é (Espacio libre para ser quien eres) colgada de un cordón en una pared blanca, con la marca del Instituto Cervantes Recife.",
+  "Mockup: caderno com a capa Celebre o amor hoje e sempre e marcador de página com a marca do Instituto Cervantes, sobre fundo verde menta.":
+    "Mockup: cuaderno con la portada Celebre o amor hoje e sempre (Celebra el amor hoy y siempre) y un marcapáginas con la marca del Instituto Cervantes, sobre fondo verde menta.",
+  "Mockup: crachá com as ondas do arco-íris e a marca do Instituto Cervantes Recife, cordão colorido e dois adesivos redondos, Espaço livre e Amor em todas as cores.":
+    "Mockup: credencial con las ondas del arcoíris y la marca del Instituto Cervantes Recife, cordón de colores y dos pegatinas redondas, Espaço livre (Espacio libre) y Amor em todas as cores (Amor en todos los colores).",
+  "Post 21ª Parada da Diversidade, Avenida Boa Viagem, Zona Sul do Recife: foto do evento vista do alto de um trio, com a multidão na avenida, bandeiras do arco-íris, prédios, coqueiros e o mar, com a marca do Instituto Cervantes Recife.":
+    "Post de la 21.ª Marcha de la Diversidad (Parada da Diversidade), Avenida Boa Viagem, Zona Sur de Recife: foto del evento desde lo alto de un camión de la marcha, con la multitud en la avenida, banderas arcoíris, edificios, cocoteros y el mar, con la marca del Instituto Cervantes Recife.",
+  "Mockup: mão segurando um celular com o post 28 de junho, Dia Internacional do Orgulho LGBTQIA+, no perfil do Instituto Cervantes Recife no Instagram.":
+    "Mockup: mano sosteniendo un móvil con la publicación 28 de junio, Día Internacional del Orgullo LGBTQIA+, en el perfil de Instagram del Instituto Cervantes Recife.",
+  "Mockup: ecobag com as ondas do arco-íris e a marca do Instituto Cervantes, segurada contra uma parede laranja iluminada pelo sol.":
+    "Mockup: bolsa de tela con las ondas del arcoíris y la marca del Instituto Cervantes, sostenida contra una pared naranja iluminada por el sol.",
+  "Mockup: letreiro em relevo coral na parede pêssego, com a fênix e o nome Monique Barros, Psicóloga Clínica.":
+    "Mockup: letrero en relieve coral en una pared melocotón, con el fénix y el nombre Monique Barros, Psicóloga Clínica.",
+  "Mockup: dois maços de cartões de visita, um coral com a fênix em pêssego e outro pêssego com a fênix e o nome em coral.":
+    "Mockup: dos pilas de tarjetas de visita, una coral con el fénix en melocotón y otra melocotón con el fénix y el nombre en coral.",
+  "Mockup: papel timbrado pêssego com a marca no topo e fênix em traço no canto, ao lado de um envelope coral com a fênix.":
+    "Mockup: papel membretado melocotón con la marca arriba y fénix en trazo en la esquina, junto a un sobre coral con el fénix.",
+  "Mockup: pasta coral aberta com a marca em pêssego na capa e bolso interno estampado com fênix em traço.":
+    "Mockup: carpeta coral abierta con la marca en melocotón en la portada y bolsillo interior estampado con fénix en trazo.",
+  "Mockup: mão segurando uma xícara pêssego com a fênix em coral, sobre pires, com café.":
+    "Mockup: mano sosteniendo una taza melocotón con el fénix en coral, sobre un platillo, con café.",
+  "Mockup: notebook com a landing page Pessoas surdas na liderança: desafios, oportunidades e o papel das empresas, com dois personagens 3D da Hand Talk e os primeiros dados do material.":
+    "Mockup: portátil con la landing page Pessoas surdas na liderança (Personas sordas en el liderazgo): desafíos, oportunidades y el papel de las empresas, con dos personajes 3D de Hand Talk y los primeros datos del material.",
+  "Mockup: três telas do e-mail da campanha Setembro Surdo, com a abertura, os tópicos do material Pessoas surdas na liderança e a citação de Darley Goulart.":
+    "Mockup: tres pantallas del correo de la campaña Setembro Surdo, con la apertura, los temas del material Pessoas surdas na liderança (Personas sordas en el liderazgo) y la cita de Darley Goulart.",
+  "Mockup: dois celulares com posts da Hand Talk, no Instagram o post Este post é um palco, com personagem 3D sinalizando, e no LinkedIn a citação de Darley Goulart com o botão Acessar gratuitamente.":
+    "Mockup: dos móviles con publicaciones de Hand Talk: en Instagram, la publicación Este post é um palco (Este post es un escenario) con un personaje 3D signando; en LinkedIn, la cita de Darley Goulart con el botón Acessar gratuitamente (Acceder gratis).",
+  "Ver a landing page":
+    "Ver la landing page",
   "Mapa — Tabaobi Smart Hotel":
     "Mapa — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":
