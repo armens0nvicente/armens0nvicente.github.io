@@ -34,7 +34,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
 // Política de Privacidade e Acessibilidade, já no idioma da página
 const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
 ---
-<dialog id="project-modal" class="pm" aria-labelledby="pm-title" data-pm>
+<dialog id="project-modal" class="pm" aria-labelledby="pm-title" data-pm data-star="/assets/illustrations/star.png">
   <article class="pm__box" data-pm-box>
     <header class="pm__head">
       <img class="pm__avatar" src="/assets/images/avatar.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
