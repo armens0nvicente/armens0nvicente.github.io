@@ -661,6 +661,8 @@ export default {
     "Açaí hoje! (Açaí today!) post: yellow and white title with an emoji in the Ç, two cups of açaí with strawberry, banana, granola and chocolate cereal, on a purple background with palm leaves and the WhatsApp number.",
   "Cardápio de copos de açaí: tamanhos de 300, 400 e 500 ml por R$ 5, R$ 8 e R$ 10, e as combinações Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca e Sua escolha, ao redor de dois copos de açaí sobre fundo roxo.":
     "Açaí cup menu: 300, 400 and 500 ml sizes for R$ 5, R$ 8 and R$ 10, and the Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca and Sua escolha combinations, around two cups of açaí on a purple background.",
+  "Timelapse da ilustração LEECHES":
+    "LEECHES illustration timelapse",
   "Timelapse da ilustração Rihanna":
     "Rihanna illustration timelapse",
   "Timelapse da ilustração O palestrante":
