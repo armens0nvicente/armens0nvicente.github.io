@@ -382,7 +382,7 @@ export const projects: Project[] = [
     client: 'Hand Talk',
     role: 'Melhorias na identidade visual, materiais gráficos e edição de vídeos',
     category: 'Design para eventos / Identidade visual / Acessibilidade digital',
-    filters: ['eventos', 'branding', 'motion'],
+    filters: ['eventos', 'branding'],
     description: [
       'Na edição de 2026 do Link Festival, realizada em 30 de outubro, dei continuidade à minha atuação em comunicação visual voltada à acessibilidade digital.',
       'Trabalhei nas melhorias da identidade visual do evento, criei brindes, camisetas, crachás e banners e editei palestras e vídeos de divulgação.',
