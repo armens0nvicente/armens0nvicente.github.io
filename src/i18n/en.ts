@@ -617,6 +617,20 @@ export default {
     "Mockup: two phones with Hand Talk posts: on Instagram, the post Este post é um palco (This post is a stage) with a 3D character signing; on LinkedIn, the quote by Darley Goulart with the Acessar gratuitamente (Access for free) button.",
   "Ver a landing page":
     "See the landing page",
+  "Motion":
+    "Motion",
+  "Vídeo de lançamento do portfólio":
+    "Portfolio launch video",
+  "Motion design":
+    "Motion design",
+  "Motion design / Projeto autoral":
+    "Motion design / Personal project",
+  "Vídeo de 35 segundos criado para anunciar o lançamento do meu portfólio, souvicente.com.br.":
+    "A 35-second video created to announce the launch of my portfolio, souvicente.com.br.",
+  "A narrativa acompanha a navegação pelo site: o endereço, a página inicial, os projetos de ilustração e identidade visual e os recursos assistivos.":
+    "The narrative follows a walk through the site: the address, the home page, the illustration and visual identity projects and the assistive features.",
+  "Quadro do vídeo: página inicial do portfólio em perspectiva, com o título O design deve ter Acessibilidade sobre a ilustração das ondas.":
+    "Video frame: the portfolio home page in perspective, with the title O design deve ter Acessibilidade (Design should have Accessibility) over the waves illustration.",
   "Mapa — Tabaobi Smart Hotel":
     "Map — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":
