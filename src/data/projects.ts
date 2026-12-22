@@ -147,7 +147,7 @@ export const projects: Project[] = [
     date: '2023-09-22',
     role: 'Ilustração',
     category: 'Ilustração digital / Projeto para evento',
-    filters: ['ilustracao'],
+    filters: ['ilustracao', 'eventos'],
     tools: ['Procreate'],
     description: [
       'Ilustração criada como homenagem a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.',
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     client: 'Tons de Pitanga',
     role: 'Ilustrações da identidade visual (direção de arte de Luiz Felipe)',
     category: 'Branding / Identidade visual',
-    filters: ['branding'],
+    filters: ['branding', 'ilustracao'],
     tools: ['Adobe Illustrator', 'Adobe Photoshop'],
     description: [
       'Tons de Pitanga é uma marca brasileira de bolsas e acessórios criada por duas amigas de longa data, com uma essência que combina tropicalidade, personalidade e curadoria cuidadosa de produtos.',
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     client: 'Instituto Cervantes de Recife',
     role: 'Idealização e desenvolvimento da campanha',
     category: 'Campanha institucional / Design para comunicação digital',
-    filters: ['campanhas'],
+    filters: ['campanhas', 'social-media'],
     description: [
       'Campanha desenvolvida para o Instituto Cervantes de Recife em celebração ao mês do Orgulho LGBTQIAP+, com o conceito “Espaço livre para ser quem você é”.',
     ],
@@ -344,7 +344,7 @@ export const projects: Project[] = [
     client: 'Hand Talk',
     role: 'Materiais gráficos e apoio à produção do evento',
     category: 'Design para eventos / Comunicação visual / Acessibilidade digital',
-    filters: ['eventos'],
+    filters: ['eventos', 'social-media'],
     description: [
       'O Link Festival é um evento dedicado à acessibilidade digital e à construção de experiências mais inclusivas. Na edição de 2025, participei do desenvolvimento e da produção do evento.',
       'Criei materiais gráficos, como posts, brindes e banners, e levei a linguagem visual do festival a diferentes pontos de contato com o público.',
@@ -382,7 +382,7 @@ export const projects: Project[] = [
     client: 'Hand Talk',
     role: 'Melhorias na identidade visual, materiais gráficos e edição de vídeos',
     category: 'Design para eventos / Identidade visual / Acessibilidade digital',
-    filters: ['eventos'],
+    filters: ['eventos', 'branding'],
     description: [
       'Na edição de 2026 do Link Festival, realizada em 30 de outubro, dei continuidade à minha atuação em comunicação visual voltada à acessibilidade digital.',
       'Trabalhei nas melhorias da identidade visual do evento, criei brindes, camisetas, crachás e banners e editei palestras e vídeos de divulgação.',
@@ -419,7 +419,7 @@ export const projects: Project[] = [
     client: 'Hand Talk',
     role: 'Designer gráfico: identidade visual e materiais da campanha',
     category: 'Campanha / Comunicação digital / Acessibilidade digital',
-    filters: ['campanhas'],
+    filters: ['campanhas', 'social-media'],
     description: [
       'Campanha do Setembro Surdo, mês de visibilidade e valorização da comunidade surda, com o tema "Da resistência ao protagonismo".',
       'Como designer gráfico da Hand Talk, colaborei com Roberto Castejon, designer gráfico e pessoa surda, na construção da identidade visual da campanha. Também criei os materiais complementares: e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.',
