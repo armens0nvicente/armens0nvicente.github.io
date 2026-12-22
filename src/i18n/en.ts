@@ -341,6 +341,14 @@ export default {
     "Having any difficulty?",
   "Se algo atrapalhou a sua navegação, me conte. Sua mensagem me ajuda a melhorar o site.":
     "If something got in the way of your browsing, let me know. Your message helps me improve the website.",
+  "carrossel":
+    "carousel",
+  "Imagens do projeto":
+    "Project images",
+  "Imagem anterior":
+    "Previous image",
+  "Próxima imagem":
+    "Next image",
   "Fechar projeto":
     "Close project",
   "Armenson Vicente — Portfólio":
@@ -663,6 +671,66 @@ export default {
     "Rihanna illustration timelapse",
   "Timelapse da ilustração O palestrante":
     "O palestrante (The speaker) illustration timelapse",
+  "Ilustração autoral inspirada em Birds of a Feather, de Billie Eilish. O ponto de partida foi a ideia central da canção: um vínculo afetivo profundo, que permanece.":
+    "Original illustration inspired by Billie Eilish's Birds of a Feather. The starting point was the song's central idea: a deep emotional bond that lasts.",
+  "O desafio foi transformar um sentimento abstrato em uma cena que se entende à primeira vista, usando a ilustração para dar forma visual à emoção.":
+    "The challenge was to turn an abstract feeling into a scene that reads at first glance, using illustration to give emotion a visual form.",
+  "Interpretação visual de Leeches, de Melanie Martinez, que usa a música como ponto de partida para construir uma narrativa simbólica.":
+    "A visual interpretation of Melanie Martinez's Leeches, using the song as a starting point to build a symbolic narrative.",
+  "Faz parte de uma série autoral em que testo formas diferentes de traduzir música em imagem, com foco em composição e atmosfera.":
+    "It is part of a personal series in which I test different ways of translating music into images, with a focus on composition and atmosphere.",
+  "Ilustração autoral inspirada em Light Shower, de Melanie Martinez, pensada como uma tradução visual dos sentimentos que a canção desperta.":
+    "Original illustration inspired by Melanie Martinez's Light Shower, conceived as a visual translation of the feelings the song evokes.",
+  "A ilustração funciona como extensão da experiência sonora: o foco foi construir uma atmosfera que conta a história sem precisar de palavras.":
+    "The illustration works as an extension of the listening experience: the focus was on building an atmosphere that tells the story without words.",
+  "Homenagem ilustrada a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.":
+    "An illustrated tribute to one of the speakers at MADE, an event held at Centro Universitário Maurício de Nassau in Recife.",
+  "Em vez de um agradecimento padrão, o convidado recebeu um retrato personalizado, mostrando a ilustração como linguagem também em contextos institucionais. O timelapse registra o processo, do esboço à finalização.":
+    "Instead of a standard thank-you, the guest received a personalized portrait, showing illustration as a language for institutional contexts too. The timelapse records the process, from sketch to finish.",
+  "No projeto de identidade visual, com direção de arte de Luiz Felipe, fui responsável pelas ilustrações. O desafio era traduzir a brasilidade e a energia da marca em elementos próprios, que reforçam a identidade em cada aplicação.":
+    "In the visual identity project, art directed by Luiz Felipe, I was responsible for the illustrations. The challenge was to translate the brand's Brazilian spirit and energy into its own elements, reinforcing the identity in every application.",
+  "Ilustração autoral inspirada em Rihanna, parte da minha exploração sobre como representar personalidades da cultura pop na arte digital.":
+    "Original illustration inspired by Rihanna, part of my exploration of how to portray pop culture personalities in digital art.",
+  "A proposta foi construir uma interpretação própria da artista, sem perder o que a torna reconhecível. O timelapse mostra o processo, do primeiro traço ao acabamento.":
+    "The aim was to build my own interpretation of the artist without losing what makes her recognizable. The timelapse shows the process, from the first line to the finish.",
+  "Campanha criada para o Instituto Cervantes de Recife no mês do Orgulho LGBTQIAP+, com o conceito “Espaço livre para ser quem você é”.":
+    "Campaign created for Instituto Cervantes in Recife for LGBTQIAP+ Pride Month, built around the concept “Espaço livre para ser quem você é” (A free space to be who you are).",
+  "Fui responsável pela idealização e pelo desenvolvimento da campanha, do conceito às peças para redes sociais e divulgação, incluindo a comunicação da 21ª Parada da Diversidade, no Recife.":
+    "I was responsible for conceiving and developing the campaign, from the concept to the social media and promotional pieces, including the communication for the 21st Diversity Parade in Recife.",
+  "Identidade visual para Monique Barros, psicóloga recém-formada que decidiu investir na própria marca como primeiro passo para começar a atender seus pacientes.":
+    "Visual identity for Monique Barros, a newly graduated psychologist who chose to invest in her own brand as the first step toward seeing patients.",
+  "O desafio foi equilibrar credibilidade profissional e sensibilidade. Quatro pilares guiaram o projeto, da construção do símbolo às aplicações: modernidade, minimalismo, acessibilidade e afeto.":
+    "The challenge was to balance professional credibility and sensitivity. Four pillars guided the project, from the construction of the symbol to the applications: modernity, minimalism, accessibility and warmth.",
+  "Peça de comunicação para apresentar a equipe da Sementes Comunicação na edição 2021.1.":
+    "A communication piece introducing the Sementes Comunicação team for the 2021.1 edition.",
+  "O desafio foi reunir todas as pessoas em uma única ilustração, com unidade gráfica e sem apagar a individualidade de cada integrante.":
+    "The challenge was to bring everyone together in a single illustration, with graphic unity and without erasing each member's individuality.",
+  "Liderei esta campanha B2B para o Global Accessibility Awareness Day (GAAD) de 2026, que apresentou o case da parceria entre a Hand Talk e o Itaú sobre como a Libras está transformando a acessibilidade digital.":
+    "I led this B2B campaign for Global Accessibility Awareness Day (GAAD) 2026, which presented the case of the partnership between Hand Talk and Itaú on how Libras (Brazilian Sign Language) is transforming digital accessibility.",
+  "Com o Itaú, produzimos o case em vídeo e um material rico com dicas de acessibilidade digital para tomadores de decisão. Além da produção criativa, a iniciativa fortaleceu o relacionamento com o cliente e gerou oportunidades qualificadas para o time comercial.":
+    "Together with Itaú, we produced the case as a video and a rich material with digital accessibility tips for decision makers. Beyond the creative work, the initiative strengthened the client relationship and generated qualified opportunities for the sales team.",
+  "Mapa ilustrado criado para o Tabaobi Smart Hotel com um objetivo prático: mostrar aos hóspedes onde fica cada área de lazer.":
+    "An illustrated map created for Tabaobi Smart Hotel with a practical goal: showing guests where each leisure area is.",
+  "O desafio foi unir orientação e identidade: um mapa fácil de ler, que também funciona como peça visual do hotel.":
+    "The challenge was to combine wayfinding and identity: a map that is easy to read and also works as a visual piece for the hotel.",
+  "Criei materiais gráficos como posts, brindes e banners, levando a linguagem visual do festival a diferentes pontos de contato com o público, do digital ao presencial.":
+    "I created graphic materials such as posts, giveaways and banners, taking the festival's visual language to different touchpoints with the audience, from digital to on-site.",
+  "Na edição de 2026 do Link Festival, realizada em 30 de outubro, dei continuidade ao meu trabalho em comunicação visual voltada à acessibilidade digital.":
+    "In the 2026 edition of Link Festival, held on October 30, I continued my work in visual communication focused on digital accessibility.",
+  "Atuei nas melhorias da identidade visual do evento e no desdobramento dela em brindes, camisetas, crachás e banners, além de editar palestras e vídeos de divulgação.":
+    "I worked on improving the event's visual identity and rolling it out across giveaways, T-shirts, badges and banners, and I also edited talks and promotional videos.",
+  "Campanha do Setembro Surdo, mês de visibilidade e valorização da comunidade surda, com o tema “Da resistência ao protagonismo”.":
+    "Campaign for Setembro Surdo (Deaf September), a month of visibility and recognition for the Deaf community, with the theme “Da resistência ao protagonismo” (From resistance to leading roles).",
+  "Como designer gráfico da Hand Talk, construí a identidade visual da campanha com Roberto Castejon, designer gráfico e pessoa surda, levando a perspectiva da comunidade para dentro do processo criativo. Também criei e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.":
+    "As a graphic designer at Hand Talk, I built the campaign's visual identity with Roberto Castejon, a graphic designer who is Deaf, bringing the community's perspective into the creative process. I also created emails, a landing page, a rich material, promotional posts and videos in Libras.",
+  "A narrativa acompanha a navegação pelo site, do endereço aos projetos e aos recursos assistivos, para apresentar o portfólio como uma experiência, e não só como uma vitrine.":
+    "The narrative follows a walk through the site, from the address to the projects and the assistive features, presenting the portfolio as an experience rather than just a showcase.",
+  "O exercício foi adaptar uma pessoa real à linguagem de um filme de animação, mantendo os traços que a tornam reconhecível.":
+    "The exercise was to adapt a real person to the language of an animated film while keeping the features that make her recognizable.",
+  "Posts para as redes sociais de uma açaiteria: um anúncio de divulgação e o cardápio com tamanhos, preços e combinações.":
+    "Posts for an açaí shop's social media: a promotional post and the menu with sizes, prices and combinations.",
+  "O desafio do cardápio foi organizar muitas informações em uma única peça, fácil de consultar no celular, sem perder o apelo visual do produto.":
+    "The challenge of the menu was to organize a lot of information in a single piece that is easy to check on a phone, without losing the product's visual appeal.",
   "Mapa — Tabaobi Smart Hotel":
     "Map — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":

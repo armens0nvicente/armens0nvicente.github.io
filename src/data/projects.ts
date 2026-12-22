@@ -91,8 +91,8 @@ export const projects: Project[] = [
     filters: ['ilustracao'],
     tools: ['Procreate'],
     description: [
-      'Ilustração autoral inspirada na canção Birds of a Feather, de Billie Eilish, que explora a ideia de uma conexão afetiva profunda e duradoura.',
-      'Desenvolvida no Procreate, a obra propõe um diálogo entre música, emoção e expressão artística, traduzindo sentimentos abstratos em uma narrativa visual.',
+      'Ilustração autoral inspirada em Birds of a Feather, de Billie Eilish. O ponto de partida foi a ideia central da canção: um vínculo afetivo profundo, que permanece.',
+      'O desafio foi transformar um sentimento abstrato em uma cena que se entende à primeira vista, usando a ilustração para dar forma visual à emoção.',
     ],
     cover: { src: '/assets/projects/birds-of-a-feather/capa.webp', alt: 'Ilustração Birds of a Feather: dois cogumelos rosados sorridentes, um grande e um pequeno, lado a lado sobre uma rocha, sob luz suave.', width: 1200, height: 1200 },
     coverPosition: 'center 40%',
@@ -111,8 +111,8 @@ export const projects: Project[] = [
     filters: ['ilustracao'],
     tools: ['Procreate'],
     description: [
-      'Interpretação visual de Leeches, da cantora Melanie Martinez, que parte da música como referência para construir uma narrativa simbólica.',
-      'Desenvolvida no Procreate, a obra integra uma série de experimentações autorais que investigam diferentes formas de traduzir a música em imagem.',
+      'Interpretação visual de Leeches, de Melanie Martinez, que usa a música como ponto de partida para construir uma narrativa simbólica.',
+      'Faz parte de uma série autoral em que testo formas diferentes de traduzir música em imagem, com foco em composição e atmosfera.',
     ],
     cover: { src: '/assets/projects/leeches/capa.webp', alt: 'Ilustração LEECHES: duas flores brancas pendentes, como campânulas, em uma floresta de folhas grandes, toda em tons de azul profundo.', width: 1200, height: 1200 },
     coverPosition: 'center 45%',
@@ -131,8 +131,8 @@ export const projects: Project[] = [
     filters: ['ilustracao'],
     tools: ['Procreate'],
     description: [
-      'Ilustração autoral inspirada na canção Light Shower, de Melanie Martinez, que propõe uma tradução visual dos sentimentos evocados pela música.',
-      'Feita no Procreate, a obra usa a ilustração como extensão da experiência sonora, explorando a construção de atmosferas e narrativas emocionais.',
+      'Ilustração autoral inspirada em Light Shower, de Melanie Martinez, pensada como uma tradução visual dos sentimentos que a canção desperta.',
+      'A ilustração funciona como extensão da experiência sonora: o foco foi construir uma atmosfera que conta a história sem precisar de palavras.',
     ],
     cover: { src: '/assets/projects/light-shower/capa.webp', alt: 'Ilustração LIGHT SHOWER: dois cogumelos brancos sorridentes, um grande e um pequeno, sobre um morro de musgo em uma floresta verde escura, com partículas de luz.', width: 1200, height: 1200 },
     coverPosition: 'center 40%',
@@ -150,8 +150,8 @@ export const projects: Project[] = [
     filters: ['ilustracao', 'eventos'],
     tools: ['Procreate'],
     description: [
-      'Ilustração criada como homenagem a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.',
-      'Feita no Procreate, a peça transforma o reconhecimento ao convidado em uma homenagem visual personalizada, mostrando a ilustração como linguagem também em contextos institucionais e culturais.',
+      'Homenagem ilustrada a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.',
+      'Em vez de um agradecimento padrão, o convidado recebeu um retrato personalizado, mostrando a ilustração como linguagem também em contextos institucionais. O timelapse registra o processo, do esboço à finalização.',
     ],
     // arquivo recebido em 904 × 1280 (versão nova, 22/12): usado como capa e no modal, sem conversão
     cover: { src: '/assets/projects/o-palestrante/ilustracao.jpg', alt: 'Ilustração O palestrante: homem de barba e cabelo escuros, camiseta preta, sentado, sobre fundo verde-água, com a marca Capiva Criativa.', width: 904, height: 1280 },
@@ -172,7 +172,7 @@ export const projects: Project[] = [
     tools: ['Adobe Illustrator', 'Adobe Photoshop'],
     description: [
       'Tons de Pitanga é uma marca brasileira de bolsas e acessórios criada por duas amigas de longa data, com uma essência que combina tropicalidade, personalidade e curadoria cuidadosa de produtos.',
-      'No projeto de identidade visual, com direção de arte de Luiz Felipe, fui responsável pelas ilustrações, pensadas para traduzir a brasilidade e a energia da marca. O trabalho foi desenvolvido com Adobe Illustrator e Photoshop.',
+      'No projeto de identidade visual, com direção de arte de Luiz Felipe, fui responsável pelas ilustrações. O desafio era traduzir a brasilidade e a energia da marca em elementos próprios, que reforçam a identidade em cada aplicação.',
     ],
     cover: { src: '/assets/projects/tons-de-pitanga/pagina-01.webp', alt: 'Tons de Pitanga: modelo de vestido verde oliva sobre fundo laranja, cercada por ramos ilustrados de pitangueira, com o logotipo da marca.', width: 1081, height: 722 },
     coverPosition: 'center',
@@ -205,8 +205,8 @@ export const projects: Project[] = [
     filters: ['ilustracao'],
     tools: ['Procreate'],
     description: [
-      'Ilustração autoral inspirada em Rihanna, criada como exploração da representação de personalidades da cultura pop por meio da arte digital.',
-      'Desenvolvida no Procreate, integra meu repertório de experimentações em ilustração digital, com foco em construir uma interpretação visual própria da artista.',
+      'Ilustração autoral inspirada em Rihanna, parte da minha exploração sobre como representar personalidades da cultura pop na arte digital.',
+      'A proposta foi construir uma interpretação própria da artista, sem perder o que a torna reconhecível. O timelapse mostra o processo, do primeiro traço ao acabamento.',
     ],
     cover: { src: '/assets/projects/rihanna/capa.webp', alt: 'Ilustração Rihanna: retrato em close do rosto, com cabelo preto liso, olhos castanhos, batom preto brilhante e fundo preto.', width: 1200, height: 1200 },
     coverPosition: 'center 40%',
@@ -225,7 +225,8 @@ export const projects: Project[] = [
     category: 'Campanha institucional / Design para comunicação digital',
     filters: ['campanhas', 'social-media'],
     description: [
-      'Campanha desenvolvida para o Instituto Cervantes de Recife em celebração ao mês do Orgulho LGBTQIAP+, com o conceito “Espaço livre para ser quem você é”.',
+      'Campanha criada para o Instituto Cervantes de Recife no mês do Orgulho LGBTQIAP+, com o conceito “Espaço livre para ser quem você é”.',
+      'Fui responsável pela idealização e pelo desenvolvimento da campanha, do conceito às peças para redes sociais e divulgação, incluindo a comunicação da 21ª Parada da Diversidade, no Recife.',
     ],
     cover: { src: '/assets/projects/instituto-cervantes/espaco-livre.webp', alt: 'Campanha Espaço livre, para ser quem você é: homem sorridente de barba, com arco-íris pintado no rosto e moletom azul, sobre ondas coloridas do arco-íris, com a marca do Instituto Cervantes Recife.', width: 1206, height: 879 },
     coverPosition: 'center',
@@ -253,8 +254,8 @@ export const projects: Project[] = [
     filters: ['branding'],
     tools: ['Adobe Illustrator', 'Adobe Photoshop'],
     description: [
-      'Identidade visual criada para Monique Barros, psicóloga recém-formada que decidiu investir na própria marca como primeiro passo para começar a atender seus pacientes.',
-      'O desafio foi equilibrar credibilidade profissional e sensibilidade. A proposta partiu de quatro pilares (modernidade, minimalismo, acessibilidade e afeto) e foi desenvolvida no Adobe Illustrator e no Photoshop.',
+      'Identidade visual para Monique Barros, psicóloga recém-formada que decidiu investir na própria marca como primeiro passo para começar a atender seus pacientes.',
+      'O desafio foi equilibrar credibilidade profissional e sensibilidade. Quatro pilares guiaram o projeto, da construção do símbolo às aplicações: modernidade, minimalismo, acessibilidade e afeto.',
     ],
     cover: { src: '/assets/projects/monique-barros/cartoes.webp', alt: 'Cartões de visita da marca Monique Barros, em coral e pêssego, com o símbolo da fênix de asas abertas.', width: 1167, height: 869 },
     coverPosition: 'center',
@@ -284,8 +285,8 @@ export const projects: Project[] = [
     filters: ['ilustracao'], // pedido do Armenson (09/12): Sementes entra no filtro Ilustração
     tools: ['Adobe Photoshop'],
     description: [
-      'Projeto de comunicação visual para apresentar os integrantes da equipe da Sementes Comunicação na edição 2021.1.',
-      'A proposta foi reunir toda a equipe em uma única ilustração, mantendo a unidade gráfica sem perder a individualidade de cada pessoa. A peça foi feita no Photoshop.',
+      'Peça de comunicação para apresentar a equipe da Sementes Comunicação na edição 2021.1.',
+      'O desafio foi reunir todas as pessoas em uma única ilustração, com unidade gráfica e sem apagar a individualidade de cada integrante.',
     ],
     // capa: a peça inteira centralizada, com o próprio fundo pêssego estendido nas laterais para caber no card 15:11 (nada recortado)
     cover: { src: '/assets/projects/sementes/capa.webp', alt: 'Apresentação do time Sementes Comunicação 2021.1: grupo de onze pessoas ilustradas em vermelho, azul e amarelo, comemorando, com crachás de nome, sobre fundo pêssego.', width: 1197, height: 878 },
@@ -304,8 +305,8 @@ export const projects: Project[] = [
     category: 'Campanha B2B / Design estratégico / Acessibilidade digital',
     filters: ['campanhas'],
     description: [
-      'Liderei esta campanha B2B, criada para o Global Accessibility Awareness Day (GAAD) de 2026, que apresentou o case da parceria entre a Hand Talk e o Itaú sobre como a Libras está transformando a acessibilidade digital.',
-      'Com o Itaú, realizamos o case em formato de vídeo e criamos um material rico com dicas de acessibilidade digital para tomadores de decisão. Além da produção criativa, a iniciativa fortaleceu o relacionamento com o cliente e gerou oportunidades qualificadas para o time comercial.',
+      'Liderei esta campanha B2B para o Global Accessibility Awareness Day (GAAD) de 2026, que apresentou o case da parceria entre a Hand Talk e o Itaú sobre como a Libras está transformando a acessibilidade digital.',
+      'Com o Itaú, produzimos o case em vídeo e um material rico com dicas de acessibilidade digital para tomadores de decisão. Além da produção criativa, a iniciativa fortaleceu o relacionamento com o cliente e gerou oportunidades qualificadas para o time comercial.',
     ],
     cover: { src: '/assets/projects/itau-hand-talk/post.webp', alt: 'Itaú + Hand Talk, Como a Libras está transformando a acessibilidade digital: título em azul sobre o retrato de uma mulher de cabelos cacheados, emoldurado por um losango azul, com detalhes em laranja.', width: 1254, height: 1254 },
     coverPosition: 'center 38%',
@@ -330,7 +331,8 @@ export const projects: Project[] = [
     category: 'Ilustração digital / Mapa ilustrado',
     filters: ['ilustracao'],
     description: [
-      'Mapa ilustrado criado para o Tabaobi Smart Hotel com um objetivo prático: sinalizar aos hóspedes onde fica cada área de lazer.',
+      'Mapa ilustrado criado para o Tabaobi Smart Hotel com um objetivo prático: mostrar aos hóspedes onde fica cada área de lazer.',
+      'O desafio foi unir orientação e identidade: um mapa fácil de ler, que também funciona como peça visual do hotel.',
     ],
     cover: { src: '/assets/projects/mapa-tabaobi/capa.webp', alt: 'Mapa ilustrado do Tabaobi Smart Hotel em vista aérea: prédios de telhado vermelho, três piscinas e caminhos, cercados por estacionamento e mata verde.', width: 1200, height: 900 },
     coverPosition: 'center',
@@ -349,7 +351,7 @@ export const projects: Project[] = [
     filters: ['eventos', 'social-media'],
     description: [
       'O Link Festival é um evento dedicado à acessibilidade digital e à construção de experiências mais inclusivas. Na edição de 2025, participei do desenvolvimento e da produção do evento.',
-      'Criei materiais gráficos, como posts, brindes e banners, e levei a linguagem visual do festival a diferentes pontos de contato com o público.',
+      'Criei materiais gráficos como posts, brindes e banners, levando a linguagem visual do festival a diferentes pontos de contato com o público, do digital ao presencial.',
     ],
     // cores tiradas das próprias peças do evento: fundo grafite e o degradê da faixa inferior da marca Link
     palette: { bg: '#1B191A', ink: '#FFFFFF', accent: '#FD9720', soft: '#2A2728' },
@@ -386,8 +388,8 @@ export const projects: Project[] = [
     category: 'Design para eventos / Identidade visual / Acessibilidade digital',
     filters: ['eventos', 'branding'],
     description: [
-      'Na edição de 2026 do Link Festival, realizada em 30 de outubro, dei continuidade à minha atuação em comunicação visual voltada à acessibilidade digital.',
-      'Trabalhei nas melhorias da identidade visual do evento, criei brindes, camisetas, crachás e banners e editei palestras e vídeos de divulgação.',
+      'Na edição de 2026 do Link Festival, realizada em 30 de outubro, dei continuidade ao meu trabalho em comunicação visual voltada à acessibilidade digital.',
+      'Atuei nas melhorias da identidade visual do evento e no desdobramento dela em brindes, camisetas, crachás e banners, além de editar palestras e vídeos de divulgação.',
     ],
     links: [{ label: 'Conhecer o Link Festival', href: 'https://linkfestival.me/' }],
     // cores tiradas da arte principal desta edição: azul-marinho e o degradê dos círculos
@@ -423,8 +425,8 @@ export const projects: Project[] = [
     category: 'Campanha / Comunicação digital / Acessibilidade digital',
     filters: ['campanhas', 'branding', 'social-media', 'motion'],
     description: [
-      'Campanha do Setembro Surdo, mês de visibilidade e valorização da comunidade surda, com o tema "Da resistência ao protagonismo".',
-      'Como designer gráfico da Hand Talk, colaborei com Roberto Castejon, designer gráfico e pessoa surda, na construção da identidade visual da campanha. Também criei os materiais complementares: e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.',
+      'Campanha do Setembro Surdo, mês de visibilidade e valorização da comunidade surda, com o tema “Da resistência ao protagonismo”.',
+      'Como designer gráfico da Hand Talk, construí a identidade visual da campanha com Roberto Castejon, designer gráfico e pessoa surda, levando a perspectiva da comunidade para dentro do processo criativo. Também criei e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.',
     ],
     // cores tiradas das próprias peças: azul-marinho, azul-claro do "SURDO" e o amarelo de destaque
     palette: { bg: '#0E385A', ink: '#FFFFFF', accent: '#FFDB65', soft: '#50A9E0' },
@@ -449,7 +451,7 @@ export const projects: Project[] = [
     tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Claude'],
     description: [
       'Vídeo de 35 segundos criado para anunciar o lançamento do meu portfólio, souvicente.com.br.',
-      'A narrativa acompanha a navegação pelo site: o endereço, a página inicial, os projetos de ilustração e identidade visual e os recursos assistivos.',
+      'A narrativa acompanha a navegação pelo site, do endereço aos projetos e aos recursos assistivos, para apresentar o portfólio como uma experiência, e não só como uma vitrine.',
     ],
     // capa = quadro do próprio vídeo (aos 7 s); vídeo recodificado para a web (1080p, 30 fps), som mantido
     cover: { src: '/assets/projects/lancamento-portfolio/capa.webp', alt: 'Quadro do vídeo: página inicial do portfólio em perspectiva, com o título O design deve ter Acessibilidade sobre a ilustração das ondas.', width: 1400, height: 788 },
@@ -468,7 +470,7 @@ export const projects: Project[] = [
     tools: ['Adobe Photoshop'],
     description: [
       'Ilustração de Ygona Moura inspirada no universo visual da animação Soul, da Pixar.',
-      'Desenvolvida no Photoshop, integra meu repertório de experimentações em ilustração digital.',
+      'O exercício foi adaptar uma pessoa real à linguagem de um filme de animação, mantendo os traços que a tornam reconhecível.',
     ],
     cover: { src: '/assets/projects/ygona-moura-soul/capa.webp', alt: 'Ilustração Ygona Moura no estilo de Soul: personagem azul-turquesa de cabelo longo fazendo o sinal de paz com a mão, sobre fundo azul-escuro.', width: 1200, height: 1200 },
     coverPosition: 'center',
@@ -485,8 +487,8 @@ export const projects: Project[] = [
     filters: ['social-media'],
     tools: ['Adobe Photoshop'],
     description: [
-      'Posts criados para as redes sociais de uma açaiteria: um anúncio de divulgação e o cardápio com os tamanhos, os preços e as combinações da casa.',
-      'As peças foram desenvolvidas no Photoshop.',
+      'Posts para as redes sociais de uma açaiteria: um anúncio de divulgação e o cardápio com tamanhos, preços e combinações.',
+      'O desafio do cardápio foi organizar muitas informações em uma única peça, fácil de consultar no celular, sem perder o apelo visual do produto.',
     ],
     cover: { src: '/assets/projects/social-media-acai-2021/capa.webp', alt: 'Post Açaí hoje!: dois copos de açaí com frutas e complementos sobre fundo roxo, com folhas de palmeira e o WhatsApp para pedidos.', width: 1200, height: 1200 },
     coverPosition: 'center',

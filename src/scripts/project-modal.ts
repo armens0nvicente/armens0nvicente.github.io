@@ -122,28 +122,98 @@ function render(p: Item) {
   time.setAttribute('datetime', p.date);
   q('[data-pm-title]').textContent = p.title;
   q('[data-pm-desc]').innerHTML = p.description.map((t) => `<p>${esc(t)}</p>`).join('');
+  // Categoria e ferramentas em pílulas ligadas por linhas e estrelas, como as Habilidades do currículo.
+  // "Cliente" e "Minha atuação" não aparecem mais na ficha (pedido do Armenson, 22/12): já costumam estar no texto.
+  const chips = (items: string[]) => `<ul class="pm-chips">${items.map((t, i) => `<li>${i ? '<span class="pm-chips__link" aria-hidden="true"><i></i><img src="/assets/illustrations/star.png" alt="" width="96" height="107"></span>' : ''}<span class="pm-chips__pill">${esc(t)}</span></li>`).join('')}</ul>`;
   const meta: string[] = [];
-  // "Cliente" e "Minha atuação" não aparecem mais na ficha (pedido do Armenson, 22/12): já costumam estar no texto. Os dados continuam em projects.ts.
-  meta.push(`<div><dt>${ui().category}</dt><dd>${esc(p.category)}</dd></div>`);
-  if (p.tools?.length) meta.push(`<div><dt>${p.tools.length > 1 ? ui().tools : ui().tool}</dt><dd>${esc(p.tools.join(', ').replace(/, ([^,]*)$/, `${ui().and}$1`))}</dd></div>`);
+  const cats = p.category.split(/\s+\/\s+/).filter(Boolean);
+  meta.push(`<div class="pm-group"><p class="pm-group__t">${ui().category}</p>${chips(cats)}</div>`);
+  if (p.tools?.length) meta.push(`<div class="pm-group"><p class="pm-group__t">${p.tools.length > 1 ? ui().tools : ui().tool}</p>${chips(p.tools)}</div>`);
   q('[data-pm-meta]').innerHTML = meta.join('');
-  // botões do projeto (case, feedback...): logo abaixo da descrição
-  const links = q('[data-pm-links]');
-  links.innerHTML = (p.links ?? []).map((l) => linkButton(l.href, l.label)).join('');
-  links.hidden = !p.links?.length;
 
+  const blocks: ContentBlock[] = p.contentBlocks ?? (p.gallery ?? []).map((image) => ({ type: 'image', image }) as ContentBlock);
+  // botões do projeto (case, feedback...): logo abaixo da ficha; blocos de link do conteúdo também vêm para cá
+  const linkList = [...(p.links ?? [])];
+  for (const bl of blocks) if (bl.type === 'link' && !linkList.some((l) => l.href === bl.href)) linkList.push({ href: bl.href, label: bl.label });
+  const links = q('[data-pm-links]');
+  links.innerHTML = linkList.map((l) => linkButton(l.href, l.label)).join('');
+  links.hidden = !linkList.length;
+
+  // Carrossel: cada imagem ou vídeo vira um slide; páginas soltas viram um slide cada; a faixa de frase acompanha o slide anterior
   const content = q('[data-pm-content]');
   const pal = p.palette ?? {};
   content.setAttribute('style', Object.entries(pal).map(([k, v]) => `--p-${k}:${esc(String(v))}`).join(';'));
-  const blocks: ContentBlock[] = p.contentBlocks ?? (p.gallery ?? []).map((image) => ({ type: 'image', image }) as ContentBlock);
-  let html = blocks.map((b) => block(p, b)).join('');
-  html += (p.documents ?? []).map((d) => `<div class="pb pb-pages__dl"><a href="${esc(d.href)}" download>${esc(d.label)}</a></div>`).join('');
-  // Só na prévia de aprovação (projetos ainda sem material): aviso neutro em vez de imagens inventadas
-  if (!p.cover && !p.gallery?.length && !blocks.some((b) => b.type !== 'stats' && b.type !== 'link') && !p.links?.length) {
-    html += `<p class="pb-pending">${ui().pending}</p>`;
+  const slides: { html: string; media: boolean; bg?: string }[] = [];
+  for (const bl of blocks) {
+    if (bl.type === 'link') continue;
+    if (bl.type === 'band' && slides.length) { slides[slides.length - 1].html += block(p, bl); slides[slides.length - 1].media = false; continue; }
+    if (bl.type === 'pages') { bl.pages.forEach((m) => slides.push({ html: block(p, { type: 'image', image: m } as ContentBlock), media: true })); continue; }
+    const media = bl.type === 'image' || (bl.type === 'video' && !bl.embed);
+    slides.push({ html: block(p, bl), media, bg: 'bg' in bl ? (bl as { bg?: string }).bg : undefined });
   }
-  content.innerHTML = html;
+  for (const d of p.documents ?? []) slides.push({ html: `<div class="pb pb-pages__dl"><a href="${esc(d.href)}" download>${esc(d.label)}</a></div>`, media: false });
+  // Só na prévia de aprovação (projetos ainda sem material): aviso neutro em vez de imagens inventadas
+  if (!slides.length) slides.push({ html: `<p class="pb-pending">${ui().pending}</p>`, media: false });
+  const total = slides.length;
+  content.innerHTML = slides.map((sl, i) => `<div class="pm-slide${sl.media ? ' pm-slide--media' : ''}" role="group" aria-roledescription="slide" aria-label="${ui().slideOf(i + 1, total)}"${style(p, sl.bg)}>${sl.html}</div>`).join('');
+  const media = q('[data-pm-media]');
+  media.hidden = false;
+  media.classList.toggle('is-single', total < 2);
+  q('[data-pm-dots]').innerHTML = total > 1 ? slides.map(() => '<i></i>').join('') : '';
+  const first = blocks.find((bl) => bl.type === 'image' || bl.type === 'video');
+  const fw = first?.type === 'image' ? first.image.width : first?.type === 'video' ? first.width ?? 16 : 1;
+  const fh = first?.type === 'image' ? first.image.height : first?.type === 'video' ? first.height ?? 9 : 1;
+  media.style.setProperty('--ar', String(Math.min(1.25, Math.max(0.5236, fh / fw))));
+  content.scrollLeft = 0;
+  slideTo(0, false);
+  q('[data-pm-intro]').scrollTop = 0;
   q('[data-pm-scroll]').scrollTop = 0;
+}
+
+/** Pílulas: a que abre uma linha nova esconde a ligação (linha + estrela) da frente. */
+function fixChips() {
+  dialog!.querySelectorAll('.pm-chips').forEach((ul) => {
+    let top = -1;
+    ul.querySelectorAll('li').forEach((li) => {
+      li.classList.remove('is-wrap');
+      const t = (li.querySelector('.pm-chips__pill') as HTMLElement).offsetTop;
+      if (top >= 0 && t > top + 4) li.classList.add('is-wrap');
+      top = t;
+    });
+  });
+}
+
+/* ---------- Carrossel (rolagem horizontal com encaixe; setas e pontos acompanham) ---------- */
+let current = 0;
+const track = () => dialog!.querySelector<HTMLElement>('[data-pm-content]')!;
+const slideCount = () => track().children.length;
+function mark(i: number) {
+  current = i;
+  const n = slideCount();
+  dialog!.querySelectorAll('[data-pm-dots] i').forEach((d, k) => d.classList.toggle('is-on', k === i));
+  dialog!.querySelector<HTMLButtonElement>('[data-pm-prev]')!.hidden = i <= 0;
+  dialog!.querySelector<HTMLButtonElement>('[data-pm-next]')!.hidden = i >= n - 1;
+  dialog!.querySelector<HTMLElement>('[data-pm-count]')!.textContent = n > 1 ? ui().slideOf(i + 1, n) : '';
+  // pausa os vídeos que saíram da tela
+  Array.from(track().children).forEach((sl, k) => { if (k !== i) sl.querySelectorAll('video').forEach((v) => v.pause()); });
+}
+function slideTo(i: number, smooth = true) {
+  const t = track();
+  const n = slideCount();
+  if (!n) return;
+  i = Math.max(0, Math.min(n - 1, i));
+  const reduce = !document.documentElement.classList.contains('motion-on');
+  t.scrollTo({ left: i * t.clientWidth, behavior: smooth && !reduce ? 'smooth' : ('instant' as ScrollBehavior) });
+  mark(i);
+}
+let scrollRaf = 0;
+function onTrackScroll() {
+  cancelAnimationFrame(scrollRaf);
+  scrollRaf = requestAnimationFrame(() => {
+    const t = track();
+    const i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+    if (i !== current) mark(i);
+  });
 }
 
 function lockPage(on: boolean) {
@@ -188,7 +258,9 @@ export function openInfo(id: string, from?: HTMLElement) {
   const content = q('[data-pm-content]');
   content.removeAttribute('style');
   content.innerHTML = '';
+  q('[data-pm-media]').hidden = true;
   q('[data-pm-scroll]').scrollTop = 0;
+  q('[data-pm-intro]').scrollTop = 0;
   show(from);
 }
 
@@ -204,6 +276,7 @@ function show(from?: HTMLElement) {
     dialog.showModal();
   }
   dialog.querySelector<HTMLElement>('[data-pm-close]')?.focus({ preventScroll: true });
+  fixChips();
   requestAnimationFrame(() => requestAnimationFrame(() => dialog!.classList.add('is-open')));
 }
 
@@ -246,6 +319,18 @@ export function initProjectModal() {
   });
   dialog.querySelector('[data-pm-close]')?.addEventListener('click', closeProject);
   dialog.addEventListener('close', onClosed);
+  dialog.querySelector('[data-pm-prev]')?.addEventListener('click', () => slideTo(current - 1));
+  dialog.querySelector('[data-pm-next]')?.addEventListener('click', () => slideTo(current + 1));
+  track().addEventListener('scroll', onTrackScroll, { passive: true });
+  // setas do teclado trocam a imagem (fora de campos e do player de vídeo)
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (dialog!.classList.contains('pm--info') || (e.target as HTMLElement).closest('video, iframe, input, textarea')) return;
+    e.preventDefault();
+    slideTo(current + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  // tela girada/redimensionada: mantém o slide atual encaixado
+  window.addEventListener('resize', () => { if (dialog!.open && !dialog!.classList.contains('pm--info')) { slideTo(current, false); fixChips(); } }, { passive: true });
   // ESC: fecha com a mesma animação
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeProject(); });
   // clique no fundo escuro (fora da caixa)
