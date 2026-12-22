@@ -451,7 +451,7 @@ export const projects: Project[] = [
     tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Claude'],
     description: [
       'Para o lançamento deste portfólio, decidi elaborar um vídeo profissional com a ajuda de inteligência artificial.',
-      'Reuni todos os elementos da minha identidade visual, montei todas as telas no Photoshop e no Illustrator e usei o Claude para elaborar a edição do vídeo a partir desses elementos.',
+      'Reuni todos os elementos da minha identidade visual, montei todas as telas no Photoshop e no Illustrator e usei o Claude para elaborar a edição do vídeo a partir desses elementos. O projeto também foi um teste para descobrir o que o Claude pode oferecer na criação de vídeos.',
     ],
     // capa = quadro do próprio vídeo (aos 7 s); vídeo recodificado para a web (1080p, 30 fps), som mantido
     cover: { src: '/assets/projects/lancamento-portfolio/capa.webp', alt: 'Quadro do vídeo: página inicial do portfólio em perspectiva, com o título O design deve ter Acessibilidade sobre a ilustração das ondas.', width: 1400, height: 788 },

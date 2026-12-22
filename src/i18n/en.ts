@@ -717,8 +717,8 @@ export default {
     "Campaign for Setembro Surdo (Deaf September), a month of visibility and recognition for the Deaf community, with the theme “Da resistência ao protagonismo” (From resistance to leading roles).",
   "Como designer gráfico da Hand Talk, construí a identidade visual da campanha com Roberto Castejon, designer gráfico e pessoa surda, levando a perspectiva da comunidade para dentro do processo criativo. Também criei e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.":
     "As a graphic designer at Hand Talk, I built the campaign's visual identity with Roberto Castejon, a graphic designer who is Deaf, bringing the community's perspective into the creative process. I also created emails, a landing page, a rich material, promotional posts and videos in Libras.",
-  "Reuni todos os elementos da minha identidade visual, montei todas as telas no Photoshop e no Illustrator e usei o Claude para elaborar a edição do vídeo a partir desses elementos.":
-    "I gathered all the elements of my visual identity, built every screen in Photoshop and Illustrator, and used Claude to put together the video edit from those elements.",
+  "Reuni todos os elementos da minha identidade visual, montei todas as telas no Photoshop e no Illustrator e usei o Claude para elaborar a edição do vídeo a partir desses elementos. O projeto também foi um teste para descobrir o que o Claude pode oferecer na criação de vídeos.":
+    "I gathered all the elements of my visual identity, built every screen in Photoshop and Illustrator, and used Claude to put together the video edit from those elements. The project was also a test to find out what Claude can offer in video creation.",
   "O exercício foi adaptar uma pessoa real à linguagem de um filme de animação, mantendo os traços que a tornam reconhecível.":
     "The exercise was to adapt a real person to the language of an animated film while keeping the features that make her recognizable.",
   "Posts criados para as redes sociais de uma açaiteria, para divulgar a loja e apresentar o cardápio.":

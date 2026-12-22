@@ -163,15 +163,25 @@ function render(p: Item) {
   q('[data-pm-scroll]').scrollTop = 0;
 }
 
-/** Pílulas: a que abre uma linha nova esconde a ligação (linha + estrela) da frente. */
+/**
+ * Pílulas: a que abre uma linha nova perde a ligação (linha + estrela) da frente e ganha uma quebra fixa antes dela.
+ * Sem a quebra fixa, esconder a ligação deixava a pílula caber de novo na linha de cima, e a seguinte é que ficava solta.
+ */
 function fixChips() {
   dialog!.querySelectorAll('.pm-chips').forEach((ul) => {
+    ul.querySelectorAll('.pm-chips__br').forEach((br) => br.remove());
     let top = -1;
-    ul.querySelectorAll('li').forEach((li) => {
+    ul.querySelectorAll<HTMLElement>('li:not(.pm-chips__br)').forEach((li) => {
       li.classList.remove('is-wrap');
-      const t = (li.querySelector('.pm-chips__pill') as HTMLElement).offsetTop;
-      if (top >= 0 && t > top + 4) li.classList.add('is-wrap');
-      top = t;
+      const t = li.getBoundingClientRect().top;
+      if (top >= 0 && t > top + 4) {
+        li.classList.add('is-wrap');
+        const br = document.createElement('li');
+        br.className = 'pm-chips__br';
+        br.setAttribute('role', 'none');
+        li.before(br);
+      }
+      top = li.getBoundingClientRect().top;
     });
   });
 }
@@ -279,6 +289,14 @@ export function initProjectModal() {
   });
   dialog.querySelector('[data-pm-close]')?.addEventListener('click', closeProject);
   dialog.addEventListener('close', onClosed);
+  // largura do texto mudou (fonte carregou, tela girou): refaz as ligações das pílulas
+  let metaW = 0;
+  const meta = dialog.querySelector<HTMLElement>('[data-pm-meta]');
+  if (meta && 'ResizeObserver' in window) new ResizeObserver(([e]) => {
+    const w = Math.round(e.contentRect.width);
+    if (w && w !== metaW) { metaW = w; fixChips(); }
+  }).observe(meta);
+  document.fonts?.ready.then(() => { if (dialog!.open) fixChips(); });
   // tela girada/redimensionada: refaz as ligações das pílulas
   window.addEventListener('resize', () => { if (dialog!.open) fixChips(); }, { passive: true });
   // ESC: fecha com a mesma animação
