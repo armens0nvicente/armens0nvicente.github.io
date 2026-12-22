@@ -419,7 +419,7 @@ export const projects: Project[] = [
     client: 'Hand Talk',
     role: 'Designer gráfico: identidade visual e materiais da campanha',
     category: 'Campanha / Comunicação digital / Acessibilidade digital',
-    filters: ['campanhas', 'social-media'],
+    filters: ['campanhas', 'branding', 'social-media'],
     description: [
       'Campanha do Setembro Surdo, mês de visibilidade e valorização da comunidade surda, com o tema "Da resistência ao protagonismo".',
       'Como designer gráfico da Hand Talk, colaborei com Roberto Castejon, designer gráfico e pessoa surda, na construção da identidade visual da campanha. Também criei os materiais complementares: e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.',
