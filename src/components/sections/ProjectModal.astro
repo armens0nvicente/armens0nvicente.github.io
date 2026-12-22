@@ -47,17 +47,9 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
       </button>
     </header>
     <div class="pm__scroll" data-pm-scroll>
-      <!-- Teste 22/12: imagens e vídeos do projeto num carrossel, como uma publicação do Instagram -->
-      <section class="pm__media" data-pm-media aria-roledescription={t(lang, 'carrossel')} aria-label={t(lang, 'Imagens do projeto')}>
-        <div class="pm__track" data-pm-content></div>
-        <button type="button" class="pm__nav pm__nav--prev" data-pm-prev aria-label={t(lang, 'Imagem anterior')}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6 8.5 12l6 6" /></svg>
-        </button>
-        <button type="button" class="pm__nav pm__nav--next" data-pm-next aria-label={t(lang, 'Próxima imagem')}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" /></svg>
-        </button>
-        <div class="pm__dots" data-pm-dots aria-hidden="true"></div>
-        <p class="visually-hidden" aria-live="polite" data-pm-count></p>
+      <!-- Teste 22/12: área das imagens em 4:5 (feed do Instagram, 1080x1350), com rolagem vertical como uma apresentação -->
+      <section class="pm__media" data-pm-media aria-label={t(lang, 'Imagens do projeto')}>
+        <div class="pm__track" data-pm-content tabindex="0"></div>
       </section>
       <div class="pm__intro" data-pm-intro>
         <h2 id="pm-title" class="pm__title" data-pm-title></h2>
@@ -83,12 +75,12 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm::backdrop { background: rgba(0, 0, 0, 0.85); opacity: 0; transition: opacity 300ms ease; }
   .pm.is-open::backdrop { opacity: 1; }
 
-  /* Teste 22/12 (estilo publicação do Instagram): no computador, mídia à esquerda e texto à direita;
-     no celular, cabeçalho, carrossel e texto um embaixo do outro, tudo numa rolagem só. */
+  /* Teste 22/12 (estilo publicação do Instagram): no computador, imagens à esquerda numa área 4:5 (1080x1350)
+     que rola na vertical, e texto à direita; no celular, cabeçalho, texto e imagens um embaixo do outro. */
   .pm__box {
-    --panel: 400px;
-    width: min(1240px, calc(100vw - 48px)); height: min(860px, calc(100dvh - 48px));
-    display: grid; grid-template-columns: minmax(0, 1fr) var(--panel); grid-template-rows: auto minmax(0, 1fr);
+    --panel: 400px; --h: min(900px, calc(100dvh - 48px));
+    width: min(calc(var(--h) * 0.8 + var(--panel)), calc(100vw - 48px)); height: var(--h);
+    display: grid; grid-template-columns: minmax(0, calc(var(--h) * 0.8)) var(--panel); grid-template-rows: auto minmax(0, 1fr);
     overflow: hidden; background: #fbfaf8; border-radius: 20px;
     opacity: 0; translate: 0 14px; scale: 0.985;
     transition: opacity 300ms ease, translate 300ms cubic-bezier(0.2, 0, 0, 1), scale 300ms cubic-bezier(0.2, 0, 0, 1);
@@ -127,44 +119,14 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm__close:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
   .pm__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
-  /* ---------- Carrossel ---------- */
+  /* ---------- Área das imagens (4:5, rolagem vertical) ---------- */
   .pm__media { position: relative; min-width: 0; min-height: 0; background: #171717; }
-  .pm__track {
-    height: 100%; display: flex; overflow-x: auto; overflow-y: hidden;
-    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
-  }
-  .pm__track::-webkit-scrollbar { display: none; }
-  .pm-slide {
-    flex: 0 0 100%; min-width: 0; height: 100%; scroll-snap-align: start; scroll-snap-stop: always;
-    display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; background: var(--b-bg, #171717);
-  }
-  .pm-slide > .pb { flex: none; width: 100%; }
-  .pm-slide > .pb:first-child { margin-top: auto; }
-  .pm-slide > .pb:last-child { margin-bottom: auto; }
-  /* imagem ou vídeo sozinho: inteiro na área, sem cortar */
-  .pm-slide--media > .pb { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .pm-slide--media img, .pm-slide--media video { width: auto; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
-  .pm-slide--media .pb-caption { flex: none; }
-  .pm-slide--media .pb-image--inset img { max-height: calc(100% - 48px); }
-  .pm-slide .pb-video--fit { padding: 24px; }
-  .pm-slide .pb-video--fit video { width: auto; max-width: min(100%, var(--vw)); }
-  .pm-slide .pb-video--tall .pb-video__frame { height: min(760px, calc(100% - 40px)); width: auto; }
-
-  .pm__nav {
-    position: absolute; top: 50%; z-index: 2; width: 36px; height: 36px; margin-top: -18px; padding: 0;
-    display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
-    background: rgb(251 250 248 / 0.92); color: #171717; transition: background-color 200ms ease, scale 200ms ease;
-  }
-  .pm__nav[hidden], .pm__media.is-single .pm__nav { display: none; }
-  .pm__nav:hover { background: #fbfaf8; scale: 1.06; }
-  .pm__nav:focus-visible { outline: 2px solid #fbfaf8; outline-offset: 3px; }
-  .pm__nav--prev { left: 14px; }
-  .pm__nav--next { right: 14px; }
-  .pm__nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .pm__dots { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
-  .pm__dots i { width: 6px; height: 6px; border-radius: 50%; background: #fbfaf8; opacity: 0.4; transition: opacity 200ms ease; }
-  .pm__dots i.is-on { opacity: 1; }
-  .pm__dots:empty { display: none; }
+  .pm__track { height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(251 250 248 / 0.35) transparent; }
+  .pm__track:focus-visible { outline: 2px solid #fbfaf8; outline-offset: -4px; }
+  .pm-slide { background: var(--b-bg, transparent); }
+  /* projeto de uma imagem só: centralizada na área */
+  .pm__track.is-single { display: flex; flex-direction: column; justify-content: safe center; }
+  .pm__track.is-single > .pm-slide--media img { max-height: var(--h); object-fit: contain; }
 
   /* ---------- Texto ---------- */
   .pm__intro { padding: 20px 22px 28px; }
@@ -200,14 +162,12 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   @media (max-width: 859px) {
     .pm { padding: 8px; }
     .pm__box { width: 100%; height: 100%; display: flex; flex-direction: column; border-radius: 16px; }
-    .pm__scroll { display: block; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-    /* altura do carrossel segue a primeira imagem (entre 1,91:1 e 4:5, como no Instagram) */
-    .pm__media { height: min(calc((100vw - 16px) * var(--ar, 1)), 68dvh); }
+    .pm__scroll { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    /* no celular a rolagem é uma só: texto primeiro, imagens logo abaixo */
+    .pm__scroll > * { flex: none; }
+    .pm__intro { order: -1; }
+    .pm__track { height: auto; overflow: visible; }
     .pm__intro { overflow: visible; padding: 16px 16px 24px; }
-    .pm__nav { width: 32px; height: 32px; margin-top: -16px; }
-    .pm__nav--prev { left: 10px; }
-    .pm__nav--next { right: 10px; }
-    .pm-slide .pb-video--tall .pb-video__frame { height: calc(100% - 32px); }
   }
   html:not(.motion-on) .pm::backdrop, html:not(.motion-on) .pm__box { transition-duration: 1ms; }
 

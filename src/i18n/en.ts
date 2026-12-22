@@ -341,14 +341,8 @@ export default {
     "Having any difficulty?",
   "Se algo atrapalhou a sua navegação, me conte. Sua mensagem me ajuda a melhorar o site.":
     "If something got in the way of your browsing, let me know. Your message helps me improve the website.",
-  "carrossel":
-    "carousel",
   "Imagens do projeto":
     "Project images",
-  "Imagem anterior":
-    "Previous image",
-  "Próxima imagem":
-    "Next image",
   "Fechar projeto":
     "Close project",
   "Armenson Vicente — Portfólio":

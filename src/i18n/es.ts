@@ -341,14 +341,8 @@ export default {
     "¿Encontraste alguna dificultad?",
   "Se algo atrapalhou a sua navegação, me conte. Sua mensagem me ajuda a melhorar o site.":
     "Si algo dificultó tu navegación, cuéntamelo. Tu mensaje me ayuda a mejorar el sitio.",
-  "carrossel":
-    "carrusel",
   "Imagens do projeto":
     "Imágenes del proyecto",
-  "Imagem anterior":
-    "Imagen anterior",
-  "Próxima imagem":
-    "Imagen siguiente",
   "Fechar projeto":
     "Cerrar proyecto",
   "Armenson Vicente — Portfólio":

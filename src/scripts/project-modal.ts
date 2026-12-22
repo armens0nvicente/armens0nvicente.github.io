@@ -140,7 +140,7 @@ function render(p: Item) {
   links.innerHTML = linkList.map((l) => linkButton(l.href, l.label)).join('');
   links.hidden = !linkList.length;
 
-  // Carrossel: cada imagem ou vídeo vira um slide; páginas soltas viram um slide cada; a faixa de frase acompanha o slide anterior
+  // Área das imagens: um bloco por imagem/vídeo, um embaixo do outro; páginas soltas viram uma imagem cada; a faixa de frase acompanha o bloco anterior
   const content = q('[data-pm-content]');
   const pal = p.palette ?? {};
   content.setAttribute('style', Object.entries(pal).map(([k, v]) => `--p-${k}:${esc(String(v))}`).join(';'));
@@ -155,18 +155,10 @@ function render(p: Item) {
   for (const d of p.documents ?? []) slides.push({ html: `<div class="pb pb-pages__dl"><a href="${esc(d.href)}" download>${esc(d.label)}</a></div>`, media: false });
   // Só na prévia de aprovação (projetos ainda sem material): aviso neutro em vez de imagens inventadas
   if (!slides.length) slides.push({ html: `<p class="pb-pending">${ui().pending}</p>`, media: false });
-  const total = slides.length;
-  content.innerHTML = slides.map((sl, i) => `<div class="pm-slide${sl.media ? ' pm-slide--media' : ''}" role="group" aria-roledescription="slide" aria-label="${ui().slideOf(i + 1, total)}"${style(p, sl.bg)}>${sl.html}</div>`).join('');
-  const media = q('[data-pm-media]');
-  media.hidden = false;
-  media.classList.toggle('is-single', total < 2);
-  q('[data-pm-dots]').innerHTML = total > 1 ? slides.map(() => '<i></i>').join('') : '';
-  const first = blocks.find((bl) => bl.type === 'image' || bl.type === 'video');
-  const fw = first?.type === 'image' ? first.image.width : first?.type === 'video' ? first.width ?? 16 : 1;
-  const fh = first?.type === 'image' ? first.image.height : first?.type === 'video' ? first.height ?? 9 : 1;
-  media.style.setProperty('--ar', String(Math.min(1.25, Math.max(0.5236, fh / fw))));
-  content.scrollLeft = 0;
-  slideTo(0, false);
+  content.innerHTML = slides.map((sl) => `<div class="pm-slide${sl.media ? ' pm-slide--media' : ''}"${style(p, sl.bg)}>${sl.html}</div>`).join('');
+  content.classList.toggle('is-single', slides.length < 2);
+  q('[data-pm-media]').hidden = false;
+  content.scrollTop = 0;
   q('[data-pm-intro]').scrollTop = 0;
   q('[data-pm-scroll]').scrollTop = 0;
 }
@@ -181,39 +173,6 @@ function fixChips() {
       if (top >= 0 && t > top + 4) li.classList.add('is-wrap');
       top = t;
     });
-  });
-}
-
-/* ---------- Carrossel (rolagem horizontal com encaixe; setas e pontos acompanham) ---------- */
-let current = 0;
-const track = () => dialog!.querySelector<HTMLElement>('[data-pm-content]')!;
-const slideCount = () => track().children.length;
-function mark(i: number) {
-  current = i;
-  const n = slideCount();
-  dialog!.querySelectorAll('[data-pm-dots] i').forEach((d, k) => d.classList.toggle('is-on', k === i));
-  dialog!.querySelector<HTMLButtonElement>('[data-pm-prev]')!.hidden = i <= 0;
-  dialog!.querySelector<HTMLButtonElement>('[data-pm-next]')!.hidden = i >= n - 1;
-  dialog!.querySelector<HTMLElement>('[data-pm-count]')!.textContent = n > 1 ? ui().slideOf(i + 1, n) : '';
-  // pausa os vídeos que saíram da tela
-  Array.from(track().children).forEach((sl, k) => { if (k !== i) sl.querySelectorAll('video').forEach((v) => v.pause()); });
-}
-function slideTo(i: number, smooth = true) {
-  const t = track();
-  const n = slideCount();
-  if (!n) return;
-  i = Math.max(0, Math.min(n - 1, i));
-  const reduce = !document.documentElement.classList.contains('motion-on');
-  t.scrollTo({ left: i * t.clientWidth, behavior: smooth && !reduce ? 'smooth' : ('instant' as ScrollBehavior) });
-  mark(i);
-}
-let scrollRaf = 0;
-function onTrackScroll() {
-  cancelAnimationFrame(scrollRaf);
-  scrollRaf = requestAnimationFrame(() => {
-    const t = track();
-    const i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
-    if (i !== current) mark(i);
   });
 }
 
@@ -320,18 +279,8 @@ export function initProjectModal() {
   });
   dialog.querySelector('[data-pm-close]')?.addEventListener('click', closeProject);
   dialog.addEventListener('close', onClosed);
-  dialog.querySelector('[data-pm-prev]')?.addEventListener('click', () => slideTo(current - 1));
-  dialog.querySelector('[data-pm-next]')?.addEventListener('click', () => slideTo(current + 1));
-  track().addEventListener('scroll', onTrackScroll, { passive: true });
-  // setas do teclado trocam a imagem (fora de campos e do player de vídeo)
-  dialog.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    if (dialog!.classList.contains('pm--info') || (e.target as HTMLElement).closest('video, iframe, input, textarea')) return;
-    e.preventDefault();
-    slideTo(current + (e.key === 'ArrowRight' ? 1 : -1));
-  });
-  // tela girada/redimensionada: mantém o slide atual encaixado
-  window.addEventListener('resize', () => { if (dialog!.open && !dialog!.classList.contains('pm--info')) { slideTo(current, false); fixChips(); } }, { passive: true });
+  // tela girada/redimensionada: refaz as ligações das pílulas
+  window.addEventListener('resize', () => { if (dialog!.open) fixChips(); }, { passive: true });
   // ESC: fecha com a mesma animação
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeProject(); });
   // clique no fundo escuro (fora da caixa)
