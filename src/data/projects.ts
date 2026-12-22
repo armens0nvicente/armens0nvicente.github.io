@@ -443,6 +443,7 @@ export const projects: Project[] = [
     role: 'Motion design',
     category: 'Motion design / Projeto autoral',
     filters: ['motion'],
+    tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Claude'],
     description: [
       'Vídeo de 35 segundos criado para anunciar o lançamento do meu portfólio, souvicente.com.br.',
       'A narrativa acompanha a navegação pelo site: o endereço, a página inicial, os projetos de ilustração e identidade visual e os recursos assistivos.',
