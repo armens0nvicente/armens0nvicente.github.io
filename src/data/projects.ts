@@ -75,6 +75,7 @@ export const filters = [
   { id: 'branding', label: 'Branding' },
   { id: 'campanhas', label: 'Campanhas' },
   { id: 'eventos', label: 'Eventos' },
+  { id: 'motion', label: 'Motion' },
 ] as const;
 export type FilterId = (typeof filters)[number]['id'];
 
@@ -435,6 +436,24 @@ export const projects: Project[] = [
       { type: 'image', image: { src: '/assets/projects/setembro-surdo/mockup-redes-sociais.webp', alt: 'Mockup: dois celulares com posts da Hand Talk, no Instagram o post Este post é um palco, com personagem 3D sinalizando, e no LinkedIn a citação de Darley Goulart com o botão Acessar gratuitamente.', width: 1536, height: 1024 } },
     ],
   },
+  {
+    id: 'lancamento-portfolio',
+    title: 'Vídeo de lançamento do portfólio',
+    date: '2026-12',
+    role: 'Motion design',
+    category: 'Motion design / Projeto autoral',
+    filters: ['motion'],
+    description: [
+      'Vídeo de 35 segundos criado para anunciar o lançamento do meu portfólio, souvicente.com.br.',
+      'A narrativa acompanha a navegação pelo site: o endereço, a página inicial, os projetos de ilustração e identidade visual e os recursos assistivos.',
+    ],
+    // capa = quadro do próprio vídeo (aos 7 s); vídeo recodificado para a web (1080p, 30 fps), som mantido
+    cover: { src: '/assets/projects/lancamento-portfolio/capa.webp', alt: 'Quadro do vídeo: página inicial do portfólio em perspectiva, com o título O design deve ter Acessibilidade sobre a ilustração das ondas.', width: 1400, height: 788 },
+    coverPosition: 'center',
+    contentBlocks: [
+      { type: 'video', title: 'Vídeo de lançamento do portfólio', src: '/assets/projects/lancamento-portfolio/video.mp4', poster: '/assets/projects/lancamento-portfolio/capa.webp' },
+    ],
+  },
 ];
 
 /**
@@ -448,7 +467,7 @@ export const previewDemo = import.meta.env.PUBLIC_PREVIEW_DEMO === '1';
  * alternando categorias. Projeto fora desta lista entra no fim.
  */
 const ORDER = [
-  'itau-hand-talk', 'link-festival-2026', 'monique-barros',
+  'itau-hand-talk', 'lancamento-portfolio', 'link-festival-2026', 'monique-barros',
   'birds-of-a-feather', 'setembro-surdo', 'tons-de-pitanga',
   'link-festival-2025', 'leeches', 'instituto-cervantes-orgulho-2022',
   'mapa-tabaobi-smart-hotel', 'rihanna', 'sementes-comunicacao-2021',
