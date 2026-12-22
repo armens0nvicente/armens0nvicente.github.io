@@ -91,8 +91,8 @@ export const projects: Project[] = [
     filters: ['ilustracao'],
     tools: ['Procreate'],
     description: [
-      'Ilustração autoral inspirada em Birds of a Feather, de Billie Eilish. O ponto de partida foi a ideia central da canção: um vínculo afetivo profundo, que permanece.',
-      'O desafio foi transformar um sentimento abstrato em uma cena que se entende à primeira vista, usando a ilustração para dar forma visual à emoção.',
+      'Ilustração autoral criada a partir da canção Birds of a Feather, de Billie Eilish, como parte das minhas experimentações em traduzir música em imagem.',
+      'O desafio foi dar forma a um sentimento abstrato, o vínculo afetivo de que a canção fala, em uma imagem que se entende à primeira vista.',
     ],
     cover: { src: '/assets/projects/birds-of-a-feather/capa.webp', alt: 'Ilustração Birds of a Feather: dois cogumelos rosados sorridentes, um grande e um pequeno, lado a lado sobre uma rocha, sob luz suave.', width: 1200, height: 1200 },
     coverPosition: 'center 40%',
@@ -111,8 +111,8 @@ export const projects: Project[] = [
     filters: ['ilustracao'],
     tools: ['Procreate'],
     description: [
-      'Interpretação visual de Leeches, de Melanie Martinez, que usa a música como ponto de partida para construir uma narrativa simbólica.',
-      'Faz parte de uma série autoral em que testo formas diferentes de traduzir música em imagem, com foco em composição e atmosfera.',
+      'Ilustração autoral criada a partir de Leeches, de Melanie Martinez, dentro de uma série de experimentações que traduzem música em imagem.',
+      'O desafio foi construir uma narrativa simbólica que conversasse com a música sem ilustrá-la de forma literal.',
     ],
     cover: { src: '/assets/projects/leeches/capa.webp', alt: 'Ilustração LEECHES: duas flores brancas pendentes, como campânulas, em uma floresta de folhas grandes, toda em tons de azul profundo.', width: 1200, height: 1200 },
     coverPosition: 'center 45%',
@@ -131,8 +131,8 @@ export const projects: Project[] = [
     filters: ['ilustracao'],
     tools: ['Procreate'],
     description: [
-      'Ilustração autoral inspirada em Light Shower, de Melanie Martinez, pensada como uma tradução visual dos sentimentos que a canção desperta.',
-      'A ilustração funciona como extensão da experiência sonora: o foco foi construir uma atmosfera que conta a história sem precisar de palavras.',
+      'Ilustração autoral criada a partir de Light Shower, de Melanie Martinez, na mesma série de experimentações entre música e imagem.',
+      'O desafio foi levar para a ilustração os sentimentos que a música desperta, para que ela funcione como uma extensão da experiência de ouvir.',
     ],
     cover: { src: '/assets/projects/light-shower/capa.webp', alt: 'Ilustração LIGHT SHOWER: dois cogumelos brancos sorridentes, um grande e um pequeno, sobre um morro de musgo em uma floresta verde escura, com partículas de luz.', width: 1200, height: 1200 },
     coverPosition: 'center 40%',
@@ -150,8 +150,8 @@ export const projects: Project[] = [
     filters: ['ilustracao', 'eventos'],
     tools: ['Procreate'],
     description: [
-      'Homenagem ilustrada a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.',
-      'Em vez de um agradecimento padrão, o convidado recebeu um retrato personalizado, mostrando a ilustração como linguagem também em contextos institucionais. O timelapse registra o processo, do esboço à finalização.',
+      'Ilustração criada como homenagem a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.',
+      'A proposta foi trocar um agradecimento padrão por uma homenagem personalizada, levando a ilustração para um contexto institucional. O timelapse registra o processo de criação.',
     ],
     // arquivo recebido em 904 × 1280 (versão nova, 22/12): usado como capa e no modal, sem conversão
     cover: { src: '/assets/projects/o-palestrante/ilustracao.jpg', alt: 'Ilustração O palestrante: homem de barba e cabelo escuros, camiseta preta, sentado, sobre fundo verde-água, com a marca Capiva Criativa.', width: 904, height: 1280 },
@@ -205,8 +205,8 @@ export const projects: Project[] = [
     filters: ['ilustracao'],
     tools: ['Procreate'],
     description: [
-      'Ilustração autoral inspirada em Rihanna, parte da minha exploração sobre como representar personalidades da cultura pop na arte digital.',
-      'A proposta foi construir uma interpretação própria da artista, sem perder o que a torna reconhecível. O timelapse mostra o processo, do primeiro traço ao acabamento.',
+      'Ilustração autoral criada como estudo de retrato de personalidades da cultura pop na arte digital.',
+      'O desafio foi construir uma interpretação própria da artista sem perder o que a torna reconhecível. O timelapse registra o processo de criação.',
     ],
     cover: { src: '/assets/projects/rihanna/capa.webp', alt: 'Ilustração Rihanna: retrato em close do rosto, com cabelo preto liso, olhos castanhos, batom preto brilhante e fundo preto.', width: 1200, height: 1200 },
     coverPosition: 'center 40%',
@@ -226,7 +226,7 @@ export const projects: Project[] = [
     filters: ['campanhas', 'social-media'],
     description: [
       'Campanha criada para o Instituto Cervantes de Recife no mês do Orgulho LGBTQIAP+, com o conceito “Espaço livre para ser quem você é”.',
-      'Fui responsável pela idealização e pelo desenvolvimento da campanha, do conceito às peças para redes sociais e divulgação, incluindo a comunicação da 21ª Parada da Diversidade, no Recife.',
+      'Fui responsável pela idealização e pelo desenvolvimento da campanha. O desafio foi transformar o conceito em uma linguagem que funcionasse em todas as peças, das redes sociais aos materiais impressos.',
     ],
     cover: { src: '/assets/projects/instituto-cervantes/espaco-livre.webp', alt: 'Campanha Espaço livre, para ser quem você é: homem sorridente de barba, com arco-íris pintado no rosto e moletom azul, sobre ondas coloridas do arco-íris, com a marca do Instituto Cervantes Recife.', width: 1206, height: 879 },
     coverPosition: 'center',
@@ -285,7 +285,7 @@ export const projects: Project[] = [
     filters: ['ilustracao'], // pedido do Armenson (09/12): Sementes entra no filtro Ilustração
     tools: ['Adobe Photoshop'],
     description: [
-      'Peça de comunicação para apresentar a equipe da Sementes Comunicação na edição 2021.1.',
+      'Peça criada para apresentar a equipe da Sementes Comunicação na edição 2021.1.',
       'O desafio foi reunir todas as pessoas em uma única ilustração, com unidade gráfica e sem apagar a individualidade de cada integrante.',
     ],
     // capa: a peça inteira centralizada, com o próprio fundo pêssego estendido nas laterais para caber no card 15:11 (nada recortado)
@@ -451,7 +451,7 @@ export const projects: Project[] = [
     tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Claude'],
     description: [
       'Vídeo de 35 segundos criado para anunciar o lançamento do meu portfólio, souvicente.com.br.',
-      'A narrativa acompanha a navegação pelo site, do endereço aos projetos e aos recursos assistivos, para apresentar o portfólio como uma experiência, e não só como uma vitrine.',
+      'O desafio foi resumir o site em poucos segundos e apresentá-lo como uma experiência, e não só como uma vitrine.',
     ],
     // capa = quadro do próprio vídeo (aos 7 s); vídeo recodificado para a web (1080p, 30 fps), som mantido
     cover: { src: '/assets/projects/lancamento-portfolio/capa.webp', alt: 'Quadro do vídeo: página inicial do portfólio em perspectiva, com o título O design deve ter Acessibilidade sobre a ilustração das ondas.', width: 1400, height: 788 },
@@ -487,7 +487,7 @@ export const projects: Project[] = [
     filters: ['social-media'],
     tools: ['Adobe Photoshop'],
     description: [
-      'Posts para as redes sociais de uma açaiteria: um anúncio de divulgação e o cardápio com tamanhos, preços e combinações.',
+      'Posts criados para as redes sociais de uma açaiteria, para divulgar a loja e apresentar o cardápio.',
       'O desafio do cardápio foi organizar muitas informações em uma única peça, fácil de consultar no celular, sem perder o apelo visual do produto.',
     ],
     cover: { src: '/assets/projects/social-media-acai-2021/capa.webp', alt: 'Post Açaí hoje!: dois copos de açaí com frutas e complementos sobre fundo roxo, com folhas de palmeira e o WhatsApp para pedidos.', width: 1200, height: 1200 },

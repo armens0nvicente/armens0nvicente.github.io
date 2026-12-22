@@ -665,38 +665,38 @@ export default {
     "Rihanna illustration timelapse",
   "Timelapse da ilustração O palestrante":
     "O palestrante (The speaker) illustration timelapse",
-  "Ilustração autoral inspirada em Birds of a Feather, de Billie Eilish. O ponto de partida foi a ideia central da canção: um vínculo afetivo profundo, que permanece.":
-    "Original illustration inspired by Billie Eilish's Birds of a Feather. The starting point was the song's central idea: a deep emotional bond that lasts.",
-  "O desafio foi transformar um sentimento abstrato em uma cena que se entende à primeira vista, usando a ilustração para dar forma visual à emoção.":
-    "The challenge was to turn an abstract feeling into a scene that reads at first glance, using illustration to give emotion a visual form.",
-  "Interpretação visual de Leeches, de Melanie Martinez, que usa a música como ponto de partida para construir uma narrativa simbólica.":
-    "A visual interpretation of Melanie Martinez's Leeches, using the song as a starting point to build a symbolic narrative.",
-  "Faz parte de uma série autoral em que testo formas diferentes de traduzir música em imagem, com foco em composição e atmosfera.":
-    "It is part of a personal series in which I test different ways of translating music into images, with a focus on composition and atmosphere.",
-  "Ilustração autoral inspirada em Light Shower, de Melanie Martinez, pensada como uma tradução visual dos sentimentos que a canção desperta.":
-    "Original illustration inspired by Melanie Martinez's Light Shower, conceived as a visual translation of the feelings the song evokes.",
-  "A ilustração funciona como extensão da experiência sonora: o foco foi construir uma atmosfera que conta a história sem precisar de palavras.":
-    "The illustration works as an extension of the listening experience: the focus was on building an atmosphere that tells the story without words.",
-  "Homenagem ilustrada a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.":
-    "An illustrated tribute to one of the speakers at MADE, an event held at Centro Universitário Maurício de Nassau in Recife.",
-  "Em vez de um agradecimento padrão, o convidado recebeu um retrato personalizado, mostrando a ilustração como linguagem também em contextos institucionais. O timelapse registra o processo, do esboço à finalização.":
-    "Instead of a standard thank-you, the guest received a personalized portrait, showing illustration as a language for institutional contexts too. The timelapse records the process, from sketch to finish.",
+  "Ilustração autoral criada a partir da canção Birds of a Feather, de Billie Eilish, como parte das minhas experimentações em traduzir música em imagem.":
+    "Original illustration created from Billie Eilish's song Birds of a Feather, as part of my experiments in translating music into images.",
+  "O desafio foi dar forma a um sentimento abstrato, o vínculo afetivo de que a canção fala, em uma imagem que se entende à primeira vista.":
+    "The challenge was to give shape to an abstract feeling, the emotional bond the song is about, in an image that reads at first glance.",
+  "Ilustração autoral criada a partir de Leeches, de Melanie Martinez, dentro de uma série de experimentações que traduzem música em imagem.":
+    "Original illustration created from Melanie Martinez's Leeches, within a series of experiments that translate music into images.",
+  "O desafio foi construir uma narrativa simbólica que conversasse com a música sem ilustrá-la de forma literal.":
+    "The challenge was to build a symbolic narrative that speaks to the song without illustrating it literally.",
+  "Ilustração autoral criada a partir de Light Shower, de Melanie Martinez, na mesma série de experimentações entre música e imagem.":
+    "Original illustration created from Melanie Martinez's Light Shower, in the same series of experiments between music and image.",
+  "O desafio foi levar para a ilustração os sentimentos que a música desperta, para que ela funcione como uma extensão da experiência de ouvir.":
+    "The challenge was to bring the feelings the song evokes into the illustration, so it works as an extension of the listening experience.",
+  "Ilustração criada como homenagem a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.":
+    "Illustration created as a tribute to one of the speakers at MADE, an event held at Centro Universitário Maurício de Nassau in Recife.",
+  "A proposta foi trocar um agradecimento padrão por uma homenagem personalizada, levando a ilustração para um contexto institucional. O timelapse registra o processo de criação.":
+    "The idea was to replace a standard thank-you with a personalized tribute, bringing illustration into an institutional context. The timelapse records the creative process.",
   "No projeto de identidade visual, com direção de arte de Luiz Felipe, fui responsável pelas ilustrações. O desafio era traduzir a brasilidade e a energia da marca em elementos próprios, que reforçam a identidade em cada aplicação.":
     "In the visual identity project, art directed by Luiz Felipe, I was responsible for the illustrations. The challenge was to translate the brand's Brazilian spirit and energy into its own elements, reinforcing the identity in every application.",
-  "Ilustração autoral inspirada em Rihanna, parte da minha exploração sobre como representar personalidades da cultura pop na arte digital.":
-    "Original illustration inspired by Rihanna, part of my exploration of how to portray pop culture personalities in digital art.",
-  "A proposta foi construir uma interpretação própria da artista, sem perder o que a torna reconhecível. O timelapse mostra o processo, do primeiro traço ao acabamento.":
-    "The aim was to build my own interpretation of the artist without losing what makes her recognizable. The timelapse shows the process, from the first line to the finish.",
+  "Ilustração autoral criada como estudo de retrato de personalidades da cultura pop na arte digital.":
+    "Original illustration created as a portrait study of pop culture personalities in digital art.",
+  "O desafio foi construir uma interpretação própria da artista sem perder o que a torna reconhecível. O timelapse registra o processo de criação.":
+    "The challenge was to build my own interpretation of the artist without losing what makes her recognizable. The timelapse records the creative process.",
   "Campanha criada para o Instituto Cervantes de Recife no mês do Orgulho LGBTQIAP+, com o conceito “Espaço livre para ser quem você é”.":
     "Campaign created for Instituto Cervantes in Recife for LGBTQIAP+ Pride Month, built around the concept “Espaço livre para ser quem você é” (A free space to be who you are).",
-  "Fui responsável pela idealização e pelo desenvolvimento da campanha, do conceito às peças para redes sociais e divulgação, incluindo a comunicação da 21ª Parada da Diversidade, no Recife.":
-    "I was responsible for conceiving and developing the campaign, from the concept to the social media and promotional pieces, including the communication for the 21st Diversity Parade in Recife.",
+  "Fui responsável pela idealização e pelo desenvolvimento da campanha. O desafio foi transformar o conceito em uma linguagem que funcionasse em todas as peças, das redes sociais aos materiais impressos.":
+    "I was responsible for conceiving and developing the campaign. The challenge was to turn the concept into a visual language that worked across every piece, from social media to print materials.",
   "Identidade visual para Monique Barros, psicóloga recém-formada que decidiu investir na própria marca como primeiro passo para começar a atender seus pacientes.":
     "Visual identity for Monique Barros, a newly graduated psychologist who chose to invest in her own brand as the first step toward seeing patients.",
   "O desafio foi equilibrar credibilidade profissional e sensibilidade. Quatro pilares guiaram o projeto, da construção do símbolo às aplicações: modernidade, minimalismo, acessibilidade e afeto.":
     "The challenge was to balance professional credibility and sensitivity. Four pillars guided the project, from the construction of the symbol to the applications: modernity, minimalism, accessibility and warmth.",
-  "Peça de comunicação para apresentar a equipe da Sementes Comunicação na edição 2021.1.":
-    "A communication piece introducing the Sementes Comunicação team for the 2021.1 edition.",
+  "Peça criada para apresentar a equipe da Sementes Comunicação na edição 2021.1.":
+    "A piece created to introduce the Sementes Comunicação team for the 2021.1 edition.",
   "O desafio foi reunir todas as pessoas em uma única ilustração, com unidade gráfica e sem apagar a individualidade de cada integrante.":
     "The challenge was to bring everyone together in a single illustration, with graphic unity and without erasing each member's individuality.",
   "Liderei esta campanha B2B para o Global Accessibility Awareness Day (GAAD) de 2026, que apresentou o case da parceria entre a Hand Talk e o Itaú sobre como a Libras está transformando a acessibilidade digital.":
@@ -717,12 +717,12 @@ export default {
     "Campaign for Setembro Surdo (Deaf September), a month of visibility and recognition for the Deaf community, with the theme “Da resistência ao protagonismo” (From resistance to leading roles).",
   "Como designer gráfico da Hand Talk, construí a identidade visual da campanha com Roberto Castejon, designer gráfico e pessoa surda, levando a perspectiva da comunidade para dentro do processo criativo. Também criei e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.":
     "As a graphic designer at Hand Talk, I built the campaign's visual identity with Roberto Castejon, a graphic designer who is Deaf, bringing the community's perspective into the creative process. I also created emails, a landing page, a rich material, promotional posts and videos in Libras.",
-  "A narrativa acompanha a navegação pelo site, do endereço aos projetos e aos recursos assistivos, para apresentar o portfólio como uma experiência, e não só como uma vitrine.":
-    "The narrative follows a walk through the site, from the address to the projects and the assistive features, presenting the portfolio as an experience rather than just a showcase.",
+  "O desafio foi resumir o site em poucos segundos e apresentá-lo como uma experiência, e não só como uma vitrine.":
+    "The challenge was to sum up the site in a few seconds and present it as an experience rather than just a showcase.",
   "O exercício foi adaptar uma pessoa real à linguagem de um filme de animação, mantendo os traços que a tornam reconhecível.":
     "The exercise was to adapt a real person to the language of an animated film while keeping the features that make her recognizable.",
-  "Posts para as redes sociais de uma açaiteria: um anúncio de divulgação e o cardápio com tamanhos, preços e combinações.":
-    "Posts for an açaí shop's social media: a promotional post and the menu with sizes, prices and combinations.",
+  "Posts criados para as redes sociais de uma açaiteria, para divulgar a loja e apresentar o cardápio.":
+    "Posts created for an açaí shop's social media, to promote the shop and present its menu.",
   "O desafio do cardápio foi organizar muitas informações em uma única peça, fácil de consultar no celular, sem perder o apelo visual do produto.":
     "The challenge of the menu was to organize a lot of information in a single piece that is easy to check on a phone, without losing the product's visual appeal.",
   "Mapa — Tabaobi Smart Hotel":
