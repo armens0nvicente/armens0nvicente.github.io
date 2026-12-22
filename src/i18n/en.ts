@@ -863,8 +863,6 @@ export default {
     "Visual identity for my personal brand, Vicente Designer, gathered in a manual that guides how the brand is used in digital and print, including this portfolio.",
   "O desafio foi equilibrar o lado humano e bem-humorado da ilustração com o rigor de quem pensa comunicação para marcas e instituições, em um sistema com contraste e leitura em qualquer meio.":
     "The challenge was to balance the human, good-humored side of illustration with the rigor of someone who designs communication for brands and institutions, in a system that keeps contrast and legibility in any medium.",
-  "Mockup da identidade Vicente Designer: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta.":
-    "Vicente Designer identity mockup: light notebook with the signature and line-drawn waves, black business card and pen.",
   "Capa do manual de identidade visual: assinatura Vicente Designer em branco sobre foto em preto e branco do Recife, com rio, prédios e escultura.":
     "Visual identity manual cover: Vicente Designer signature in white over a black-and-white photo of Recife, with river, buildings and a sculpture.",
   "Conceito da marca: estrela preta de quatro pontas com a frase design que inclui, ao lado do texto de apresentação.":
@@ -893,16 +891,30 @@ export default {
     "Opening of the applications section: laptop showing the portfolio home page.",
   "Aplicações em redes sociais: dois posts e um story com a identidade Vicente.":
     "Social media applications: two posts and a story with the Vicente identity.",
-  "Mockup: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta sobre mesa.":
-    "Mockup: light notebook with the signature and line-drawn waves, black business card and pen on a table.",
-  "Mockup: caneca preta com o retrato ilustrado e três estrelas.":
-    "Mockup: black mug with the illustrated portrait and three stars.",
-  "Mockup: carimbo de madeira ao lado do retrato ilustrado carimbado em papel claro.":
-    "Mockup: wooden stamp next to the illustrated portrait stamped on light paper.",
-  "Mockup: pessoa com camiseta branca com o retrato ilustrado no peito.":
-    "Mockup: person wearing a white T-shirt with the illustrated portrait on the chest.",
-  "Mockup: costas da camiseta branca com a ilustração das ondas.":
-    "Mockup: back of the white T-shirt with the wave illustration.",
   "Encerramento do manual: Obrigado, com o retrato ilustrado e o endereço do site.":
     "End of the manual: “Obrigado” (thank you), with the illustrated portrait and the website address.",
+  "Sumário do manual, com as seções e os números das páginas.":
+    "Manual table of contents, with sections and page numbers.",
+  "A essência da marca: assinatura Vicente Designer, texto de apresentação e retrato de Armenson Vicente em moldura oval.":
+    "The essence of the brand: Vicente Designer signature, introductory text and portrait of Armenson Vicente in an oval frame.",
+  "Tom de voz: próximo, claro, criativo e inclusivo.":
+    "Tone of voice: approachable, clear, creative and inclusive.",
+  "Entendendo o logotipo: assinatura completa com símbolo, logotipo e tagline identificados.":
+    "Understanding the logo: full signature with symbol, logotype and tagline labeled.",
+  "Margem de segurança: área livre ao redor das versões horizontal, vertical e símbolo.":
+    "Clear space: free area around the horizontal, vertical and symbol versions.",
+  "A marca em cores: combinações aprovadas da assinatura sobre fundos claros, escuros e foto.":
+    "The brand in color: approved signature combinations on light, dark and photo backgrounds.",
+  "Uso incorreto das cores: exemplos da assinatura com baixo contraste ou fora da paleta.":
+    "Incorrect use of color: examples of the signature with low contrast or outside the palette.",
+  "Aplicações proibidas: exemplos da assinatura distorcida, rotacionada, espelhada e com efeitos.":
+    "Prohibited uses: examples of the signature distorted, rotated, mirrored and with effects.",
+  "Hierarquia tipográfica: níveis de texto com pesos e tamanhos para digital e impresso.":
+    "Typographic hierarchy: text levels with weights and sizes for digital and print.",
+  "Aplicação em papelaria: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta.":
+    "Stationery application: light notebook with the signature and line-drawn waves, black business card and pen.",
+  "Aplicações em objetos: caneca preta com o retrato ilustrado e carimbo de madeira com o símbolo.":
+    "Object applications: black mug with the illustrated portrait and wooden stamp with the symbol.",
+  "Aplicações em camisetas: retrato ilustrado no peito e ilustração das ondas nas costas.":
+    "T-shirt applications: illustrated portrait on the chest and wave illustration on the back.",
 } as Record<string, string>;

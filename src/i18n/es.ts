@@ -863,8 +863,6 @@ export default {
     "Identidad visual de mi marca personal, Vicente Designer, reunida en un manual que orienta el uso de la marca en aplicaciones digitales e impresas, incluido este portafolio.",
   "O desafio foi equilibrar o lado humano e bem-humorado da ilustração com o rigor de quem pensa comunicação para marcas e instituições, em um sistema com contraste e leitura em qualquer meio.":
     "El desafío fue equilibrar el lado humano y con buen humor de la ilustración con el rigor de quien piensa la comunicación para marcas e instituciones, en un sistema con contraste y legibilidad en cualquier medio.",
-  "Mockup da identidade Vicente Designer: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta.":
-    "Mockup de la identidad Vicente Designer: cuaderno claro con la firma y las olas en línea, tarjeta de visita negra y bolígrafo.",
   "Capa do manual de identidade visual: assinatura Vicente Designer em branco sobre foto em preto e branco do Recife, com rio, prédios e escultura.":
     "Portada del manual de identidad visual: firma Vicente Designer en blanco sobre una foto en blanco y negro de Recife, con río, edificios y escultura.",
   "Conceito da marca: estrela preta de quatro pontas com a frase design que inclui, ao lado do texto de apresentação.":
@@ -893,16 +891,30 @@ export default {
     "Apertura de las aplicaciones: portátil con la página de inicio del portafolio.",
   "Aplicações em redes sociais: dois posts e um story com a identidade Vicente.":
     "Aplicaciones en redes sociales: dos publicaciones y una historia con la identidad Vicente.",
-  "Mockup: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta sobre mesa.":
-    "Mockup: cuaderno claro con la firma y las olas en línea, tarjeta de visita negra y bolígrafo sobre una mesa.",
-  "Mockup: caneca preta com o retrato ilustrado e três estrelas.":
-    "Mockup: taza negra con el retrato ilustrado y tres estrellas.",
-  "Mockup: carimbo de madeira ao lado do retrato ilustrado carimbado em papel claro.":
-    "Mockup: sello de madera junto al retrato ilustrado estampado en papel claro.",
-  "Mockup: pessoa com camiseta branca com o retrato ilustrado no peito.":
-    "Mockup: persona con camiseta blanca con el retrato ilustrado en el pecho.",
-  "Mockup: costas da camiseta branca com a ilustração das ondas.":
-    "Mockup: espalda de la camiseta blanca con la ilustración de las olas.",
   "Encerramento do manual: Obrigado, com o retrato ilustrado e o endereço do site.":
     "Cierre del manual: “Obrigado” (gracias), con el retrato ilustrado y la dirección del sitio.",
+  "Sumário do manual, com as seções e os números das páginas.":
+    "Índice del manual, con las secciones y los números de página.",
+  "A essência da marca: assinatura Vicente Designer, texto de apresentação e retrato de Armenson Vicente em moldura oval.":
+    "La esencia de la marca: firma Vicente Designer, texto de presentación y retrato de Armenson Vicente en un marco ovalado.",
+  "Tom de voz: próximo, claro, criativo e inclusivo.":
+    "Tono de voz: cercano, claro, creativo e inclusivo.",
+  "Entendendo o logotipo: assinatura completa com símbolo, logotipo e tagline identificados.":
+    "Entender el logotipo: firma completa con el símbolo, el logotipo y el eslogan señalados.",
+  "Margem de segurança: área livre ao redor das versões horizontal, vertical e símbolo.":
+    "Margen de seguridad: área libre alrededor de las versiones horizontal, vertical y símbolo.",
+  "A marca em cores: combinações aprovadas da assinatura sobre fundos claros, escuros e foto.":
+    "La marca en colores: combinaciones aprobadas de la firma sobre fondos claros, oscuros y foto.",
+  "Uso incorreto das cores: exemplos da assinatura com baixo contraste ou fora da paleta.":
+    "Uso incorrecto de los colores: ejemplos de la firma con bajo contraste o fuera de la paleta.",
+  "Aplicações proibidas: exemplos da assinatura distorcida, rotacionada, espelhada e com efeitos.":
+    "Aplicaciones prohibidas: ejemplos de la firma distorsionada, rotada, reflejada y con efectos.",
+  "Hierarquia tipográfica: níveis de texto com pesos e tamanhos para digital e impresso.":
+    "Jerarquía tipográfica: niveles de texto con pesos y tamaños para digital e impreso.",
+  "Aplicação em papelaria: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta.":
+    "Aplicación en papelería: cuaderno claro con la firma y las olas en línea, tarjeta de visita negra y bolígrafo.",
+  "Aplicações em objetos: caneca preta com o retrato ilustrado e carimbo de madeira com o símbolo.":
+    "Aplicaciones en objetos: taza negra con el retrato ilustrado y sello de madera con el símbolo.",
+  "Aplicações em camisetas: retrato ilustrado no peito e ilustração das ondas nas costas.":
+    "Aplicaciones en camisetas: retrato ilustrado en el pecho e ilustración de las olas en la espalda.",
 } as Record<string, string>;

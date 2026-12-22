@@ -242,4 +242,4 @@ Aprovação da Fase 07 → Fase 08 (recomendações). Pendente: posição do bot
 - Logomarca do menu a 160 px (menu com 88 px de altura); estrela de 8 pontas trocada pela de 4 pontas; divisória com três estrelas no centro.
 - Projetos em cards brancos (raio 18 px); recomendações com aspas no texto; pílulas com contorno de 1,5 px e sempre redondas.
 - Botão de contato do rodapé virou a pílula luminosa. Imagem de compartilhamento refeita com a logomarca (a anterior usava outra fonte).
-- Novo projeto `vicente-designer` (15 páginas do manual + 5 mockups).
+- Novo projeto `vicente-designer` com as 27 páginas do manual na ordem original. Cards da galeria sem a linha de categorias (pedido do Armenson); as categorias seguem no modal.
