@@ -124,7 +124,8 @@ function render(p: Item) {
   q('[data-pm-desc]').innerHTML = p.description.map((t) => `<p>${esc(t)}</p>`).join('');
   // Categoria e ferramentas em pílulas ligadas por linhas e estrelas, como as Habilidades do currículo.
   // "Cliente" e "Minha atuação" não aparecem mais na ficha (pedido do Armenson, 22/12): já costumam estar no texto.
-  const chips = (items: string[]) => `<ul class="pm-chips">${items.map((t, i) => `<li>${i ? '<span class="pm-chips__link" aria-hidden="true"><i></i><img src="${esc(dialog!.dataset.star ?? '')}" alt="" width="96" height="107"></span>' : ''}<span class="pm-chips__pill">${esc(t)}</span></li>`).join('')}</ul>`;
+  const star = `<span class="pm-chips__link" aria-hidden="true"><i></i><img src="${esc(dialog!.dataset.star ?? '')}" alt="" width="96" height="107"></span>`;
+  const chips = (items: string[]) => `<ul class="pm-chips">${items.map((t, i) => `<li>${i ? star : ''}<span class="pm-chips__pill">${esc(t)}</span></li>`).join('')}</ul>`;
   const meta: string[] = [];
   const cats = p.category.split(/\s+\/\s+/).filter(Boolean);
   meta.push(`<div class="pm-group"><p class="pm-group__t">${ui().category}</p>${chips(cats)}</div>`);
