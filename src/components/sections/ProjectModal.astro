@@ -34,7 +34,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
 // Política de Privacidade e Acessibilidade, já no idioma da página
 const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
 ---
-<dialog id="project-modal" class="pm" aria-labelledby="pm-title" data-pm>
+<dialog id="project-modal" class="pm" aria-labelledby="pm-title" data-pm data-star="/assets/illustrations/star.png">
   <article class="pm__box" data-pm-box>
     <header class="pm__head">
       <img class="pm__avatar" src="/assets/images/avatar.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
@@ -47,13 +47,16 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
       </button>
     </header>
     <div class="pm__scroll" data-pm-scroll>
-      <div class="pm__intro">
+      <!-- Teste 22/12: área das imagens em 4:5 (feed do Instagram, 1080x1350), com rolagem vertical como uma apresentação -->
+      <section class="pm__media" data-pm-media aria-label={t(lang, 'Imagens do projeto')}>
+        <div class="pm__track" data-pm-content tabindex="0"></div>
+      </section>
+      <div class="pm__intro" data-pm-intro>
         <h2 id="pm-title" class="pm__title" data-pm-title></h2>
         <div class="pm__desc" data-pm-desc></div>
-        <dl class="pm__meta" data-pm-meta></dl>
+        <div class="pm__meta" data-pm-meta></div>
         <div class="pm__links" data-pm-links hidden></div>
       </div>
-      <div class="pm__content" data-pm-content></div>
     </div>
   </article>
 </dialog>
@@ -72,20 +75,27 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm::backdrop { background: rgba(0, 0, 0, 0.85); opacity: 0; transition: opacity 300ms ease; }
   .pm.is-open::backdrop { opacity: 1; }
 
+  /* Teste 22/12 (estilo publicação do Instagram): no computador, imagens à esquerda numa área 4:5 (1080x1350)
+     que rola na vertical, e texto à direita; no celular, cabeçalho, texto e imagens um embaixo do outro. */
   .pm__box {
-    /* proporção externa 4:5, sempre dentro da tela */
-    width: min(680px, calc(100vw - 48px), calc((100dvh - 48px) * 0.8));
-    aspect-ratio: 4 / 5;
-    display: flex; flex-direction: column; overflow: hidden;
-    background: #fbfaf8; border-radius: 20px;
-    box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+    --panel: 400px; --h: min(900px, calc(100dvh - 48px));
+    width: min(calc(var(--h) * 0.8 + var(--panel)), calc(100vw - 48px)); height: var(--h);
+    display: grid; grid-template-columns: minmax(0, calc(var(--h) * 0.8)) var(--panel); grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden; background: #fbfaf8; border-radius: 20px;
     opacity: 0; translate: 0 14px; scale: 0.985;
     transition: opacity 300ms ease, translate 300ms cubic-bezier(0.2, 0, 0, 1), scale 300ms cubic-bezier(0.2, 0, 0, 1);
   }
   .pm.is-open .pm__box { opacity: 1; translate: 0 0; scale: 1; }
-  /* Modais de texto (Privacidade, Acessibilidade): a altura acompanha o conteúdo, sem passar da tela */
-  .pm--info .pm__box { aspect-ratio: auto; height: auto; max-height: calc(100dvh - 48px); }
-  .pm--info .pm__intro { padding: 24px 24px 28px; }
+  .pm__head { grid-column: 2; grid-row: 1; }
+  .pm__scroll { display: contents; }
+  .pm__media { grid-column: 1; grid-row: 1 / -1; }
+  .pm__intro { grid-column: 2; grid-row: 2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+  /* Modais de texto (Privacidade, Acessibilidade): coluna única, altura acompanha o conteúdo */
+  .pm--info .pm__box { width: min(680px, calc(100vw - 48px)); height: auto; max-height: calc(100dvh - 48px); display: flex; flex-direction: column; }
+  .pm--info .pm__scroll { display: block; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .pm--info .pm__intro { overflow: visible; padding: 24px 24px 28px; }
+  .pm__media[hidden] { display: none; }
   .pm--info .pm__title { font-size: 22px; }
   .pm--info .pm__desc h3 { margin: 22px 0 6px; font-weight: var(--fw-bold); font-size: 15.5px; line-height: 1.3; }
   .pm--info .pm__desc ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
@@ -109,33 +119,61 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm__close:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
   .pm__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
-  /* rolagem só aqui dentro; não passa para a página de fundo */
-  .pm__scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-  .pm__scroll:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -2px; }
-  .pm__intro { padding: 20px 20px 24px; }
+  /* ---------- Área das imagens (4:5, rolagem vertical) ---------- */
+  .pm__media { position: relative; min-width: 0; min-height: 0; background: #171717; }
+  .pm__track { height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(251 250 248 / 0.35) transparent; }
+  .pm__track:focus-visible { outline: 2px solid #fbfaf8; outline-offset: -4px; }
+  .pm-slide { background: var(--b-bg, transparent); }
+  /* projeto de uma imagem só: centralizada na área */
+  .pm__track.is-single { display: flex; flex-direction: column; justify-content: safe center; }
+  .pm__track.is-single > .pm-slide--media img { max-height: var(--h); object-fit: contain; }
+
+  /* ---------- Texto ---------- */
+  .pm__intro { padding: 20px 22px 28px; }
+  .pm__intro:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -2px; }
   .pm__title { margin: 0; font-weight: var(--fw-bold); font-size: 19px; line-height: 1.25; }
   .pm__desc { margin-top: 10px; }
-  .pm__desc p { margin: 0; font-size: 15.5px; line-height: 1.55; }
-  .pm__desc p + p { margin-top: 0.7em; }
-  /* Ficha técnica: uma linha por item (Cliente, Minha atuação, Categoria, Ferramentas) */
-  .pm__meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgb(23 23 23 / 0.14); font-size: 13.5px; line-height: 1.45; }
+  .pm__desc p { margin: 0; font-size: 15px; line-height: 1.6; }
+  .pm__desc p + p { margin-top: 0.75em; }
+
+  /* Categoria e ferramentas: pílulas de contorno fino ligadas por linha e estrela (como em Habilidades, no currículo) */
+  .pm__meta { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid rgb(23 23 23 / 0.12); display: grid; gap: 16px; }
   .pm__meta[hidden] { display: none; }
-  .pm__meta div { display: contents; }
-  .pm__meta dt { font-weight: var(--fw-bold); }
-  .pm__meta dd { margin: 0; color: #4a4a4a; }
-  .pm__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .pm-group__t { margin: 0 0 9px; font-weight: var(--fw-bold); font-size: 13px; line-height: 1.3; }
+  .pm-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; margin-top: -10px; }
+  .pm-chips li { display: flex; align-items: center; margin-top: 10px; }
+  /* pílula que começa uma nova linha não leva a ligação na frente */
+  .pm-chips li.is-wrap .pm-chips__link { display: none; }
+  .pm-chips li.pm-chips__br { flex-basis: 100%; height: 0; margin: 0; }
+  .pm-chips__pill {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 14px;
+    border: 1px solid var(--color-ink); border-radius: 999px;
+    font-weight: var(--fw-medium); font-size: 13px; line-height: 1; white-space: nowrap;
+  }
+  .pm-chips__link { position: relative; width: 34px; height: 1px; }
+  .pm-chips__link i { position: absolute; inset: 0; background: var(--color-ink); opacity: 0.55; }
+  .pm-chips__link img { position: absolute; left: 50%; top: 50%; width: 12px; height: auto; max-width: none; translate: -50% -56%; }
+  .pm__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .pm__links[hidden] { display: none; }
 
-  @media (max-width: 639px) {
+  /* telas médias: painel de texto um pouco mais estreito */
+  @media (max-width: 1100px) { .pm__box { --panel: 340px; } }
+
+  /* celular e tablet em pé: tudo numa coluna, como no app */
+  @media (max-width: 859px) {
     .pm { padding: 8px; }
-    .pm__box { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 16px; }
-    .pm__intro { padding: 16px 16px 20px; }
-    .pm__desc p { font-size: 15px; }
+    .pm__box { width: 100%; height: 100%; display: flex; flex-direction: column; border-radius: 16px; }
+    .pm__scroll { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    /* no celular a rolagem é uma só: texto primeiro, imagens logo abaixo */
+    .pm__scroll > * { flex: none; }
+    .pm__intro { order: -1; }
+    .pm__track { height: auto; overflow: visible; }
+    .pm__intro { overflow: visible; padding: 16px 16px 24px; }
   }
   html:not(.motion-on) .pm::backdrop, html:not(.motion-on) .pm__box { transition-duration: 1ms; }
 
   /* ---------- Blocos da apresentação interna (cores de cada projeto via --p-*) ---------- */
-  .pm__content { --p-bg: #fbfaf8; --p-ink: #171717; --p-accent: #171717; --p-soft: #eceae6; }
+  .pm__track { --p-bg: #fbfaf8; --p-ink: #171717; --p-accent: #171717; --p-soft: #eceae6; }
   .pb { margin: 0; background: var(--b-bg, transparent); color: var(--b-color, var(--p-ink)); }
   .pb img, .pb video { display: block; width: 100%; height: auto; }
   .pb-image--inset { padding: 24px; }
@@ -191,6 +229,8 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pb-pages__title { margin: 0; padding: 16px 20px 4px; font-weight: var(--fw-bold); font-size: 15px; }
   .pb-pages__dl { padding: 12px 20px 8px; }
   .pb-video { padding: 0; }
+  .pb-video--fit { padding: 28px 20px; }
+  .pb-video--fit video { width: min(100%, var(--vw)); margin-inline: auto; }
   .pb-video__frame { position: relative; aspect-ratio: var(--ar, 16 / 9); }
   .pb-video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .pb-video__play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }

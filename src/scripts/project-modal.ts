@@ -95,7 +95,8 @@ function block(p: Item, b: ContentBlock): string {
         const tall = (b.height ?? 9) > (b.width ?? 16);
         return `<div class="pb pb-video${tall ? ' pb-video--tall' : ''}"${style(p, b.bg)}><div class="pb-video__frame" style="--ar:${b.width ?? 16} / ${b.height ?? 9}">${frame}</div>${watch}</div>`;
       }
-      return `<div class="pb pb-video"><video controls playsinline preload="none"${b.poster ? ` poster="${esc(b.poster)}"` : ''} src="${esc(b.src ?? '')}" aria-label="${esc(b.title)}"></video></div>`;
+      // vídeo próprio; com width, fica no tamanho original e centralizado (timelapses de 576 px não esticam)
+      return `<div class="pb pb-video${b.width ? ' pb-video--fit' : ''}"${style(p, b.bg)}><video controls playsinline preload="none"${b.width ? ` style="--vw:${b.width}px"` : ''}${b.poster ? ` poster="${esc(b.poster)}"` : ''} src="${esc(b.src ?? '')}" aria-label="${esc(b.title)}"></video></div>`;
     case 'quote': {
       const card = b.card ? `;--q-card:${esc(color(p, b.card))}` : '';
       const acc = b.accent ? `;--q-acc:${esc(color(p, b.accent))}` : '';
@@ -121,29 +122,68 @@ function render(p: Item) {
   time.setAttribute('datetime', p.date);
   q('[data-pm-title]').textContent = p.title;
   q('[data-pm-desc]').innerHTML = p.description.map((t) => `<p>${esc(t)}</p>`).join('');
+  // Categoria e ferramentas em pílulas ligadas por linhas e estrelas, como as Habilidades do currículo.
+  // "Cliente" e "Minha atuação" não aparecem mais na ficha (pedido do Armenson, 22/12): já costumam estar no texto.
+  const star = `<span class="pm-chips__link" aria-hidden="true"><i></i><img src="${esc(dialog!.dataset.star ?? '')}" alt="" width="96" height="107"></span>`;
+  const chips = (items: string[]) => `<ul class="pm-chips">${items.map((t, i) => `<li>${i ? star : ''}<span class="pm-chips__pill">${esc(t)}</span></li>`).join('')}</ul>`;
   const meta: string[] = [];
-  if (p.client) meta.push(`<div><dt>${ui().client}</dt><dd>${esc(p.client)}</dd></div>`);
-  if (p.role) meta.push(`<div><dt>${ui().role}</dt><dd>${esc(p.role)}</dd></div>`);
-  meta.push(`<div><dt>${ui().category}</dt><dd>${esc(p.category)}</dd></div>`);
-  if (p.tools?.length) meta.push(`<div><dt>${p.tools.length > 1 ? ui().tools : ui().tool}</dt><dd>${esc(p.tools.join(', ').replace(/, ([^,]*)$/, `${ui().and}$1`))}</dd></div>`);
+  const cats = p.category.split(/\s+\/\s+/).filter(Boolean);
+  meta.push(`<div class="pm-group"><p class="pm-group__t">${ui().category}</p>${chips(cats)}</div>`);
+  if (p.tools?.length) meta.push(`<div class="pm-group"><p class="pm-group__t">${p.tools.length > 1 ? ui().tools : ui().tool}</p>${chips(p.tools)}</div>`);
   q('[data-pm-meta]').innerHTML = meta.join('');
-  // botões do projeto (case, feedback...): logo abaixo da descrição
-  const links = q('[data-pm-links]');
-  links.innerHTML = (p.links ?? []).map((l) => linkButton(l.href, l.label)).join('');
-  links.hidden = !p.links?.length;
 
+  const blocks: ContentBlock[] = p.contentBlocks ?? (p.gallery ?? []).map((image) => ({ type: 'image', image }) as ContentBlock);
+  // botões do projeto (case, feedback...): logo abaixo da ficha; blocos de link do conteúdo também vêm para cá
+  const linkList = [...(p.links ?? [])];
+  for (const bl of blocks) if (bl.type === 'link' && !linkList.some((l) => l.href === bl.href)) linkList.push({ href: bl.href, label: bl.label });
+  const links = q('[data-pm-links]');
+  links.innerHTML = linkList.map((l) => linkButton(l.href, l.label)).join('');
+  links.hidden = !linkList.length;
+
+  // Área das imagens: um bloco por imagem/vídeo, um embaixo do outro; páginas soltas viram uma imagem cada; a faixa de frase acompanha o bloco anterior
   const content = q('[data-pm-content]');
   const pal = p.palette ?? {};
   content.setAttribute('style', Object.entries(pal).map(([k, v]) => `--p-${k}:${esc(String(v))}`).join(';'));
-  const blocks: ContentBlock[] = p.contentBlocks ?? (p.gallery ?? []).map((image) => ({ type: 'image', image }) as ContentBlock);
-  let html = blocks.map((b) => block(p, b)).join('');
-  html += (p.documents ?? []).map((d) => `<div class="pb pb-pages__dl"><a href="${esc(d.href)}" download>${esc(d.label)}</a></div>`).join('');
-  // Só na prévia de aprovação (projetos ainda sem material): aviso neutro em vez de imagens inventadas
-  if (!p.cover && !p.gallery?.length && !blocks.some((b) => b.type !== 'stats' && b.type !== 'link') && !p.links?.length) {
-    html += `<p class="pb-pending">${ui().pending}</p>`;
+  const slides: { html: string; media: boolean; bg?: string }[] = [];
+  for (const bl of blocks) {
+    if (bl.type === 'link') continue;
+    if (bl.type === 'band' && slides.length) { slides[slides.length - 1].html += block(p, bl); slides[slides.length - 1].media = false; continue; }
+    if (bl.type === 'pages') { bl.pages.forEach((m) => slides.push({ html: block(p, { type: 'image', image: m } as ContentBlock), media: true })); continue; }
+    const media = bl.type === 'image' || (bl.type === 'video' && !bl.embed);
+    slides.push({ html: block(p, bl), media, bg: 'bg' in bl ? (bl as { bg?: string }).bg : undefined });
   }
-  content.innerHTML = html;
+  for (const d of p.documents ?? []) slides.push({ html: `<div class="pb pb-pages__dl"><a href="${esc(d.href)}" download>${esc(d.label)}</a></div>`, media: false });
+  // Só na prévia de aprovação (projetos ainda sem material): aviso neutro em vez de imagens inventadas
+  if (!slides.length) slides.push({ html: `<p class="pb-pending">${ui().pending}</p>`, media: false });
+  content.innerHTML = slides.map((sl) => `<div class="pm-slide${sl.media ? ' pm-slide--media' : ''}"${style(p, sl.bg)}>${sl.html}</div>`).join('');
+  content.classList.toggle('is-single', slides.length < 2);
+  q('[data-pm-media]').hidden = false;
+  content.scrollTop = 0;
+  q('[data-pm-intro]').scrollTop = 0;
   q('[data-pm-scroll]').scrollTop = 0;
+}
+
+/**
+ * Pílulas: a que abre uma linha nova perde a ligação (linha + estrela) da frente e ganha uma quebra fixa antes dela.
+ * Sem a quebra fixa, esconder a ligação deixava a pílula caber de novo na linha de cima, e a seguinte é que ficava solta.
+ */
+function fixChips() {
+  dialog!.querySelectorAll('.pm-chips').forEach((ul) => {
+    ul.querySelectorAll('.pm-chips__br').forEach((br) => br.remove());
+    let top = -1;
+    ul.querySelectorAll<HTMLElement>('li:not(.pm-chips__br)').forEach((li) => {
+      li.classList.remove('is-wrap');
+      const t = li.getBoundingClientRect().top;
+      if (top >= 0 && t > top + 4) {
+        li.classList.add('is-wrap');
+        const br = document.createElement('li');
+        br.className = 'pm-chips__br';
+        br.setAttribute('role', 'none');
+        li.before(br);
+      }
+      top = li.getBoundingClientRect().top;
+    });
+  });
 }
 
 function lockPage(on: boolean) {
@@ -188,7 +228,9 @@ export function openInfo(id: string, from?: HTMLElement) {
   const content = q('[data-pm-content]');
   content.removeAttribute('style');
   content.innerHTML = '';
+  q('[data-pm-media]').hidden = true;
   q('[data-pm-scroll]').scrollTop = 0;
+  q('[data-pm-intro]').scrollTop = 0;
   show(from);
 }
 
@@ -204,6 +246,7 @@ function show(from?: HTMLElement) {
     dialog.showModal();
   }
   dialog.querySelector<HTMLElement>('[data-pm-close]')?.focus({ preventScroll: true });
+  fixChips();
   requestAnimationFrame(() => requestAnimationFrame(() => dialog!.classList.add('is-open')));
 }
 
@@ -246,6 +289,16 @@ export function initProjectModal() {
   });
   dialog.querySelector('[data-pm-close]')?.addEventListener('click', closeProject);
   dialog.addEventListener('close', onClosed);
+  // largura do texto mudou (fonte carregou, tela girou): refaz as ligações das pílulas
+  let metaW = 0;
+  const meta = dialog.querySelector<HTMLElement>('[data-pm-meta]');
+  if (meta && 'ResizeObserver' in window) new ResizeObserver(([e]) => {
+    const w = Math.round(e.contentRect.width);
+    if (w && w !== metaW) { metaW = w; fixChips(); }
+  }).observe(meta);
+  document.fonts?.ready.then(() => { if (dialog!.open) fixChips(); });
+  // tela girada/redimensionada: refaz as ligações das pílulas
+  window.addEventListener('resize', () => { if (dialog!.open) fixChips(); }, { passive: true });
   // ESC: fecha com a mesma animação
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeProject(); });
   // clique no fundo escuro (fora da caixa)

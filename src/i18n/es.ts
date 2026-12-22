@@ -341,6 +341,8 @@ export default {
     "¿Encontraste alguna dificultad?",
   "Se algo atrapalhou a sua navegação, me conte. Sua mensagem me ajuda a melhorar o site.":
     "Si algo dificultó tu navegación, cuéntamelo. Tu mensaje me ayuda a mejorar el sitio.",
+  "Imagens do projeto":
+    "Imágenes del proyecto",
   "Fechar projeto":
     "Cerrar proyecto",
   "Armenson Vicente — Portfólio":
@@ -625,12 +627,104 @@ export default {
     "Motion design",
   "Motion design / Projeto autoral":
     "Motion design / Proyecto personal",
-  "Vídeo de 35 segundos criado para anunciar o lançamento do meu portfólio, souvicente.com.br.":
-    "Video de 35 segundos creado para anunciar el lanzamiento de mi portafolio, souvicente.com.br.",
+  "Para o lançamento deste portfólio, decidi elaborar um vídeo profissional com a ajuda de inteligência artificial.":
+    "Para el lanzamiento de este portafolio, decidí crear un video profesional con la ayuda de la inteligencia artificial.",
   "A narrativa acompanha a navegação pelo site: o endereço, a página inicial, os projetos de ilustração e identidade visual e os recursos assistivos.":
     "La narrativa sigue un recorrido por el sitio: la dirección, la página de inicio, los proyectos de ilustración e identidad visual y los recursos de accesibilidad.",
   "Quadro do vídeo: página inicial do portfólio em perspectiva, com o título O design deve ter Acessibilidade sobre a ilustração das ondas.":
     "Fotograma del video: la página de inicio del portafolio en perspectiva, con el título O design deve ter Acessibilidade (El diseño debe tener Accesibilidad) sobre la ilustración de las olas.",
+  "Social media":
+    "Redes sociales",
+  "Ygona Moura — Soul":
+    "Ygona Moura — Soul",
+  "Ilustração de Ygona Moura inspirada no universo visual da animação Soul, da Pixar.":
+    "Ilustración de Ygona Moura inspirada en el universo visual de la película animada Soul, de Pixar.",
+  "Desenvolvida no Photoshop, integra meu repertório de experimentações em ilustração digital.":
+    "Desarrollada en Photoshop, forma parte de mi repertorio de experimentos en ilustración digital.",
+  "Ilustração Ygona Moura no estilo de Soul: personagem azul-turquesa de cabelo longo fazendo o sinal de paz com a mão, sobre fundo azul-escuro.":
+    "Ilustración Ygona Moura al estilo de Soul: personaje turquesa de pelo largo haciendo el signo de paz con la mano, sobre fondo azul oscuro.",
+  "Ilustração Ygona Moura no estilo de Soul: personagem azul-turquesa de cabelo longo, sobrancelhas marcadas e óculos de natação na cabeça, sorrindo e fazendo o sinal de paz com a mão, sobre fundo azul-escuro com reflexo no chão.":
+    "Ilustración Ygona Moura al estilo de Soul: personaje turquesa de pelo largo, cejas marcadas y gafas de natación en la cabeza, sonriendo y haciendo el signo de paz con la mano, sobre fondo azul oscuro con reflejo en el suelo.",
+  "Social media — Açaí":
+    "Redes sociales — Açaí",
+  "Design para redes sociais":
+    "Diseño para redes sociales",
+  "Social media / Design para comunicação digital":
+    "Redes sociales / Diseño para comunicación digital",
+  "Posts criados para as redes sociais de uma açaiteria: um anúncio de divulgação e o cardápio com os tamanhos, os preços e as combinações da casa.":
+    "Publicaciones creadas para las redes sociales de una tienda de açaí: un anuncio de difusión y el menú con los tamaños, los precios y las combinaciones de la casa.",
+  "As peças foram desenvolvidas no Photoshop.":
+    "Las piezas se desarrollaron en Photoshop.",
+  "Post Açaí hoje!: dois copos de açaí com frutas e complementos sobre fundo roxo, com folhas de palmeira e o WhatsApp para pedidos.":
+    "Publicación Açaí hoje! (¡Açaí hoy!): dos vasos de açaí con frutas y complementos sobre fondo morado, con hojas de palmera y el WhatsApp para pedidos.",
+  "Post Açaí hoje!: título em amarelo e branco com um emoji no Ç, dois copos de açaí com morango, banana, granola e cereal de chocolate, sobre fundo roxo com folhas de palmeira e o número de WhatsApp.":
+    "Publicación Açaí hoje! (¡Açaí hoy!): título en amarillo y blanco con un emoji en la Ç, dos vasos de açaí con fresa, plátano, granola y cereal de chocolate, sobre fondo morado con hojas de palmera y el número de WhatsApp.",
+  "Cardápio de copos de açaí: tamanhos de 300, 400 e 500 ml por R$ 5, R$ 8 e R$ 10, e as combinações Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca e Sua escolha, ao redor de dois copos de açaí sobre fundo roxo.":
+    "Menú de vasos de açaí: tamaños de 300, 400 y 500 ml por R$ 5, R$ 8 y R$ 10, y las combinaciones Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca y Sua escolha, alrededor de dos vasos de açaí sobre fondo morado.",
+  "Timelapse da ilustração Rihanna":
+    "Timelapse de la ilustración Rihanna",
+  "Timelapse da ilustração O palestrante":
+    "Timelapse de la ilustración O palestrante (El conferenciante)",
+  "Ilustração autoral criada a partir da canção Birds of a Feather, de Billie Eilish, como parte das minhas experimentações em traduzir música em imagem.":
+    "Ilustración de autor creada a partir de la canción Birds of a Feather, de Billie Eilish, como parte de mis experimentaciones en traducir música en imagen.",
+  "O desafio foi dar forma a um sentimento abstrato, o vínculo afetivo de que a canção fala, em uma imagem que se entende à primeira vista.":
+    "El desafío fue dar forma a un sentimiento abstracto, el vínculo afectivo del que habla la canción, en una imagen que se entiende a primera vista.",
+  "Ilustração autoral criada a partir de Leeches, de Melanie Martinez, dentro de uma série de experimentações que traduzem música em imagem.":
+    "Ilustración de autor creada a partir de Leeches, de Melanie Martinez, dentro de una serie de experimentaciones que traducen música en imagen.",
+  "O desafio foi construir uma narrativa simbólica que conversasse com a música sem ilustrá-la de forma literal.":
+    "El desafío fue construir una narrativa simbólica que dialogara con la canción sin ilustrarla de forma literal.",
+  "Ilustração autoral criada a partir de Light Shower, de Melanie Martinez, na mesma série de experimentações entre música e imagem.":
+    "Ilustración de autor creada a partir de Light Shower, de Melanie Martinez, en la misma serie de experimentaciones entre música e imagen.",
+  "O desafio foi levar para a ilustração os sentimentos que a música desperta, para que ela funcione como uma extensão da experiência de ouvir.":
+    "El desafío fue llevar a la ilustración los sentimientos que despierta la canción, para que funcione como una extensión de la experiencia de escucharla.",
+  "Ilustração criada como homenagem a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.":
+    "Ilustración creada como homenaje a uno de los conferenciantes del MADE, evento realizado en el Centro Universitário Maurício de Nassau, en Recife.",
+  "A proposta foi trocar um agradecimento padrão por uma homenagem personalizada, levando a ilustração para um contexto institucional. O timelapse registra o processo de criação.":
+    "La propuesta fue cambiar un agradecimiento estándar por un homenaje personalizado, llevando la ilustración a un contexto institucional. El timelapse registra el proceso de creación.",
+  "No projeto de identidade visual, com direção de arte de Luiz Felipe, fui responsável pelas ilustrações. O desafio era traduzir a brasilidade e a energia da marca em elementos próprios, que reforçam a identidade em cada aplicação.":
+    "En el proyecto de identidad visual, con dirección de arte de Luiz Felipe, fui responsable de las ilustraciones. El desafío era traducir la brasilidad y la energía de la marca en elementos propios, que refuerzan la identidad en cada aplicación.",
+  "Ilustração autoral criada como estudo de retrato de personalidades da cultura pop na arte digital.":
+    "Ilustración de autor creada como estudio de retrato de personalidades de la cultura pop en el arte digital.",
+  "O desafio foi construir uma interpretação própria da artista sem perder o que a torna reconhecível. O timelapse registra o processo de criação.":
+    "El desafío fue construir una interpretación propia de la artista sin perder lo que la hace reconocible. El timelapse registra el proceso de creación.",
+  "Campanha criada para o Instituto Cervantes de Recife no mês do Orgulho LGBTQIAP+, com o conceito “Espaço livre para ser quem você é”.":
+    "Campaña creada para el Instituto Cervantes de Recife en el mes del Orgullo LGBTQIAP+, con el concepto “Espaço livre para ser quem você é” (Espacio libre para ser quien eres).",
+  "Fui responsável pela idealização e pelo desenvolvimento da campanha. O desafio foi transformar o conceito em uma linguagem que funcionasse em todas as peças, das redes sociais aos materiais impressos.":
+    "Fui responsable de la idea y el desarrollo de la campaña. El desafío fue convertir el concepto en un lenguaje que funcionara en todas las piezas, de las redes sociales a los materiales impresos.",
+  "Identidade visual para Monique Barros, psicóloga recém-formada que decidiu investir na própria marca como primeiro passo para começar a atender seus pacientes.":
+    "Identidad visual para Monique Barros, psicóloga recién graduada que decidió invertir en su propia marca como primer paso para empezar a atender a sus pacientes.",
+  "O desafio foi equilibrar credibilidade profissional e sensibilidade. Quatro pilares guiaram o projeto, da construção do símbolo às aplicações: modernidade, minimalismo, acessibilidade e afeto.":
+    "El desafío fue equilibrar credibilidad profesional y sensibilidad. Cuatro pilares guiaron el proyecto, de la construcción del símbolo a las aplicaciones: modernidad, minimalismo, accesibilidad y afecto.",
+  "Peça criada para apresentar a equipe da Sementes Comunicação na edição 2021.1.":
+    "Pieza creada para presentar al equipo de Sementes Comunicação en la edición 2021.1.",
+  "O desafio foi reunir todas as pessoas em uma única ilustração, com unidade gráfica e sem apagar a individualidade de cada integrante.":
+    "El desafío fue reunir a todas las personas en una única ilustración, con unidad gráfica y sin borrar la individualidad de cada integrante.",
+  "Liderei esta campanha B2B para o Global Accessibility Awareness Day (GAAD) de 2026, que apresentou o case da parceria entre a Hand Talk e o Itaú sobre como a Libras está transformando a acessibilidade digital.":
+    "Lideré esta campaña B2B para el Global Accessibility Awareness Day (GAAD) de 2026, que presentó el caso de la alianza entre Hand Talk e Itaú sobre cómo la Libras (lengua de señas brasileña) está transformando la accesibilidad digital.",
+  "Com o Itaú, produzimos o case em vídeo e um material rico com dicas de acessibilidade digital para tomadores de decisão. Além da produção criativa, a iniciativa fortaleceu o relacionamento com o cliente e gerou oportunidades qualificadas para o time comercial.":
+    "Junto con Itaú, produjimos el caso en video y un material completo con consejos de accesibilidad digital para quienes toman decisiones. Además de la producción creativa, la iniciativa fortaleció la relación con el cliente y generó oportunidades calificadas para el equipo comercial.",
+  "Mapa ilustrado criado para o Tabaobi Smart Hotel com um objetivo prático: mostrar aos hóspedes onde fica cada área de lazer.":
+    "Mapa ilustrado creado para el Tabaobi Smart Hotel con un objetivo práctico: mostrar a los huéspedes dónde está cada área de ocio.",
+  "O desafio foi unir orientação e identidade: um mapa fácil de ler, que também funciona como peça visual do hotel.":
+    "El desafío fue unir orientación e identidad: un mapa fácil de leer, que también funciona como pieza visual del hotel.",
+  "Criei materiais gráficos como posts, brindes e banners, levando a linguagem visual do festival a diferentes pontos de contato com o público, do digital ao presencial.":
+    "Creé materiales gráficos como publicaciones, regalos promocionales y banners, llevando el lenguaje visual del festival a distintos puntos de contacto con el público, del digital al presencial.",
+  "Na edição de 2026 do Link Festival, realizada em 30 de outubro, dei continuidade ao meu trabalho em comunicação visual voltada à acessibilidade digital.":
+    "En la edición de 2026 del Link Festival, realizada el 30 de octubre, di continuidad a mi trabajo en comunicación visual enfocada en la accesibilidad digital.",
+  "Atuei nas melhorias da identidade visual do evento e no desdobramento dela em brindes, camisetas, crachás e banners, além de editar palestras e vídeos de divulgação.":
+    "Trabajé en las mejoras de la identidad visual del evento y en su aplicación en regalos promocionales, camisetas, credenciales y banners, además de editar charlas y videos de difusión.",
+  "Campanha do Setembro Surdo, mês de visibilidade e valorização da comunidade surda, com o tema “Da resistência ao protagonismo”.":
+    "Campaña del Setembro Surdo (Septiembre Sordo), mes de visibilidad y valoración de la comunidad sorda, con el tema “Da resistência ao protagonismo” (De la resistencia al protagonismo).",
+  "Como designer gráfico da Hand Talk, construí a identidade visual da campanha com Roberto Castejon, designer gráfico e pessoa surda, levando a perspectiva da comunidade para dentro do processo criativo. Também criei e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.":
+    "Como diseñador gráfico de Hand Talk, construí la identidad visual de la campaña con Roberto Castejon, diseñador gráfico y persona sorda, llevando la perspectiva de la comunidad al proceso creativo. También creé correos, landing page, material completo, publicaciones de difusión y videos en Libras.",
+  "Reuni todos os elementos da minha identidade visual, montei todas as telas no Photoshop e no Illustrator e usei o Claude para elaborar a edição do vídeo a partir desses elementos. O projeto também foi um teste para descobrir o que o Claude pode oferecer na criação de vídeos.":
+    "Reuní todos los elementos de mi identidad visual, armé todas las pantallas en Photoshop e Illustrator y usé Claude para elaborar la edición del video a partir de esos elementos. El proyecto también fue una prueba para descubrir lo que Claude puede ofrecer en la creación de videos.",
+  "O exercício foi adaptar uma pessoa real à linguagem de um filme de animação, mantendo os traços que a tornam reconhecível.":
+    "El ejercicio fue adaptar a una persona real al lenguaje de una película animada, manteniendo los rasgos que la hacen reconocible.",
+  "Posts criados para as redes sociais de uma açaiteria, para divulgar a loja e apresentar o cardápio.":
+    "Publicaciones creadas para las redes sociales de una tienda de açaí, para promocionar el local y presentar su menú.",
+  "O desafio do cardápio foi organizar muitas informações em uma única peça, fácil de consultar no celular, sem perder o apelo visual do produto.":
+    "El desafío del menú fue organizar mucha información en una sola pieza, fácil de consultar en el móvil, sin perder el atractivo visual del producto.",
   "Mapa — Tabaobi Smart Hotel":
     "Mapa — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":

@@ -341,6 +341,8 @@ export default {
     "Having any difficulty?",
   "Se algo atrapalhou a sua navegação, me conte. Sua mensagem me ajuda a melhorar o site.":
     "If something got in the way of your browsing, let me know. Your message helps me improve the website.",
+  "Imagens do projeto":
+    "Project images",
   "Fechar projeto":
     "Close project",
   "Armenson Vicente — Portfólio":
@@ -625,12 +627,104 @@ export default {
     "Motion design",
   "Motion design / Projeto autoral":
     "Motion design / Personal project",
-  "Vídeo de 35 segundos criado para anunciar o lançamento do meu portfólio, souvicente.com.br.":
-    "A 35-second video created to announce the launch of my portfolio, souvicente.com.br.",
+  "Para o lançamento deste portfólio, decidi elaborar um vídeo profissional com a ajuda de inteligência artificial.":
+    "For the launch of this portfolio, I decided to create a professional video with the help of artificial intelligence.",
   "A narrativa acompanha a navegação pelo site: o endereço, a página inicial, os projetos de ilustração e identidade visual e os recursos assistivos.":
     "The narrative follows a walk through the site: the address, the home page, the illustration and visual identity projects and the assistive features.",
   "Quadro do vídeo: página inicial do portfólio em perspectiva, com o título O design deve ter Acessibilidade sobre a ilustração das ondas.":
     "Video frame: the portfolio home page in perspective, with the title O design deve ter Acessibilidade (Design should have Accessibility) over the waves illustration.",
+  "Social media":
+    "Social media",
+  "Ygona Moura — Soul":
+    "Ygona Moura — Soul",
+  "Ilustração de Ygona Moura inspirada no universo visual da animação Soul, da Pixar.":
+    "Illustration of Ygona Moura inspired by the visual world of Pixar's animated film Soul.",
+  "Desenvolvida no Photoshop, integra meu repertório de experimentações em ilustração digital.":
+    "Created in Photoshop, it is part of my body of experiments in digital illustration.",
+  "Ilustração Ygona Moura no estilo de Soul: personagem azul-turquesa de cabelo longo fazendo o sinal de paz com a mão, sobre fundo azul-escuro.":
+    "Ygona Moura illustration in the style of Soul: a turquoise long-haired character making the peace sign, on a dark blue background.",
+  "Ilustração Ygona Moura no estilo de Soul: personagem azul-turquesa de cabelo longo, sobrancelhas marcadas e óculos de natação na cabeça, sorrindo e fazendo o sinal de paz com a mão, sobre fundo azul-escuro com reflexo no chão.":
+    "Ygona Moura illustration in the style of Soul: a turquoise long-haired character with bold eyebrows and swimming goggles on the head, smiling and making the peace sign, on a dark blue background with a reflection on the floor.",
+  "Social media — Açaí":
+    "Social media — Açaí",
+  "Design para redes sociais":
+    "Social media design",
+  "Social media / Design para comunicação digital":
+    "Social media / Design for digital communication",
+  "Posts criados para as redes sociais de uma açaiteria: um anúncio de divulgação e o cardápio com os tamanhos, os preços e as combinações da casa.":
+    "Posts created for an açaí shop's social media: a promotional post and the menu with the cup sizes, prices and house combinations.",
+  "As peças foram desenvolvidas no Photoshop.":
+    "The pieces were created in Photoshop.",
+  "Post Açaí hoje!: dois copos de açaí com frutas e complementos sobre fundo roxo, com folhas de palmeira e o WhatsApp para pedidos.":
+    "Açaí hoje! (Açaí today!) post: two cups of açaí with fruit and toppings on a purple background, with palm leaves and the WhatsApp number for orders.",
+  "Post Açaí hoje!: título em amarelo e branco com um emoji no Ç, dois copos de açaí com morango, banana, granola e cereal de chocolate, sobre fundo roxo com folhas de palmeira e o número de WhatsApp.":
+    "Açaí hoje! (Açaí today!) post: yellow and white title with an emoji in the Ç, two cups of açaí with strawberry, banana, granola and chocolate cereal, on a purple background with palm leaves and the WhatsApp number.",
+  "Cardápio de copos de açaí: tamanhos de 300, 400 e 500 ml por R$ 5, R$ 8 e R$ 10, e as combinações Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca e Sua escolha, ao redor de dois copos de açaí sobre fundo roxo.":
+    "Açaí cup menu: 300, 400 and 500 ml sizes for R$ 5, R$ 8 and R$ 10, and the Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca and Sua escolha combinations, around two cups of açaí on a purple background.",
+  "Timelapse da ilustração Rihanna":
+    "Rihanna illustration timelapse",
+  "Timelapse da ilustração O palestrante":
+    "O palestrante (The speaker) illustration timelapse",
+  "Ilustração autoral criada a partir da canção Birds of a Feather, de Billie Eilish, como parte das minhas experimentações em traduzir música em imagem.":
+    "Original illustration created from Billie Eilish's song Birds of a Feather, as part of my experiments in translating music into images.",
+  "O desafio foi dar forma a um sentimento abstrato, o vínculo afetivo de que a canção fala, em uma imagem que se entende à primeira vista.":
+    "The challenge was to give shape to an abstract feeling, the emotional bond the song is about, in an image that reads at first glance.",
+  "Ilustração autoral criada a partir de Leeches, de Melanie Martinez, dentro de uma série de experimentações que traduzem música em imagem.":
+    "Original illustration created from Melanie Martinez's Leeches, within a series of experiments that translate music into images.",
+  "O desafio foi construir uma narrativa simbólica que conversasse com a música sem ilustrá-la de forma literal.":
+    "The challenge was to build a symbolic narrative that speaks to the song without illustrating it literally.",
+  "Ilustração autoral criada a partir de Light Shower, de Melanie Martinez, na mesma série de experimentações entre música e imagem.":
+    "Original illustration created from Melanie Martinez's Light Shower, in the same series of experiments between music and image.",
+  "O desafio foi levar para a ilustração os sentimentos que a música desperta, para que ela funcione como uma extensão da experiência de ouvir.":
+    "The challenge was to bring the feelings the song evokes into the illustration, so it works as an extension of the listening experience.",
+  "Ilustração criada como homenagem a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.":
+    "Illustration created as a tribute to one of the speakers at MADE, an event held at Centro Universitário Maurício de Nassau in Recife.",
+  "A proposta foi trocar um agradecimento padrão por uma homenagem personalizada, levando a ilustração para um contexto institucional. O timelapse registra o processo de criação.":
+    "The idea was to replace a standard thank-you with a personalized tribute, bringing illustration into an institutional context. The timelapse records the creative process.",
+  "No projeto de identidade visual, com direção de arte de Luiz Felipe, fui responsável pelas ilustrações. O desafio era traduzir a brasilidade e a energia da marca em elementos próprios, que reforçam a identidade em cada aplicação.":
+    "In the visual identity project, art directed by Luiz Felipe, I was responsible for the illustrations. The challenge was to translate the brand's Brazilian spirit and energy into its own elements, reinforcing the identity in every application.",
+  "Ilustração autoral criada como estudo de retrato de personalidades da cultura pop na arte digital.":
+    "Original illustration created as a portrait study of pop culture personalities in digital art.",
+  "O desafio foi construir uma interpretação própria da artista sem perder o que a torna reconhecível. O timelapse registra o processo de criação.":
+    "The challenge was to build my own interpretation of the artist without losing what makes her recognizable. The timelapse records the creative process.",
+  "Campanha criada para o Instituto Cervantes de Recife no mês do Orgulho LGBTQIAP+, com o conceito “Espaço livre para ser quem você é”.":
+    "Campaign created for Instituto Cervantes in Recife for LGBTQIAP+ Pride Month, built around the concept “Espaço livre para ser quem você é” (A free space to be who you are).",
+  "Fui responsável pela idealização e pelo desenvolvimento da campanha. O desafio foi transformar o conceito em uma linguagem que funcionasse em todas as peças, das redes sociais aos materiais impressos.":
+    "I was responsible for conceiving and developing the campaign. The challenge was to turn the concept into a visual language that worked across every piece, from social media to print materials.",
+  "Identidade visual para Monique Barros, psicóloga recém-formada que decidiu investir na própria marca como primeiro passo para começar a atender seus pacientes.":
+    "Visual identity for Monique Barros, a newly graduated psychologist who chose to invest in her own brand as the first step toward seeing patients.",
+  "O desafio foi equilibrar credibilidade profissional e sensibilidade. Quatro pilares guiaram o projeto, da construção do símbolo às aplicações: modernidade, minimalismo, acessibilidade e afeto.":
+    "The challenge was to balance professional credibility and sensitivity. Four pillars guided the project, from the construction of the symbol to the applications: modernity, minimalism, accessibility and warmth.",
+  "Peça criada para apresentar a equipe da Sementes Comunicação na edição 2021.1.":
+    "A piece created to introduce the Sementes Comunicação team for the 2021.1 edition.",
+  "O desafio foi reunir todas as pessoas em uma única ilustração, com unidade gráfica e sem apagar a individualidade de cada integrante.":
+    "The challenge was to bring everyone together in a single illustration, with graphic unity and without erasing each member's individuality.",
+  "Liderei esta campanha B2B para o Global Accessibility Awareness Day (GAAD) de 2026, que apresentou o case da parceria entre a Hand Talk e o Itaú sobre como a Libras está transformando a acessibilidade digital.":
+    "I led this B2B campaign for Global Accessibility Awareness Day (GAAD) 2026, which presented the case of the partnership between Hand Talk and Itaú on how Libras (Brazilian Sign Language) is transforming digital accessibility.",
+  "Com o Itaú, produzimos o case em vídeo e um material rico com dicas de acessibilidade digital para tomadores de decisão. Além da produção criativa, a iniciativa fortaleceu o relacionamento com o cliente e gerou oportunidades qualificadas para o time comercial.":
+    "Together with Itaú, we produced the case as a video and a rich material with digital accessibility tips for decision makers. Beyond the creative work, the initiative strengthened the client relationship and generated qualified opportunities for the sales team.",
+  "Mapa ilustrado criado para o Tabaobi Smart Hotel com um objetivo prático: mostrar aos hóspedes onde fica cada área de lazer.":
+    "An illustrated map created for Tabaobi Smart Hotel with a practical goal: showing guests where each leisure area is.",
+  "O desafio foi unir orientação e identidade: um mapa fácil de ler, que também funciona como peça visual do hotel.":
+    "The challenge was to combine wayfinding and identity: a map that is easy to read and also works as a visual piece for the hotel.",
+  "Criei materiais gráficos como posts, brindes e banners, levando a linguagem visual do festival a diferentes pontos de contato com o público, do digital ao presencial.":
+    "I created graphic materials such as posts, giveaways and banners, taking the festival's visual language to different touchpoints with the audience, from digital to on-site.",
+  "Na edição de 2026 do Link Festival, realizada em 30 de outubro, dei continuidade ao meu trabalho em comunicação visual voltada à acessibilidade digital.":
+    "In the 2026 edition of Link Festival, held on October 30, I continued my work in visual communication focused on digital accessibility.",
+  "Atuei nas melhorias da identidade visual do evento e no desdobramento dela em brindes, camisetas, crachás e banners, além de editar palestras e vídeos de divulgação.":
+    "I worked on improving the event's visual identity and rolling it out across giveaways, T-shirts, badges and banners, and I also edited talks and promotional videos.",
+  "Campanha do Setembro Surdo, mês de visibilidade e valorização da comunidade surda, com o tema “Da resistência ao protagonismo”.":
+    "Campaign for Setembro Surdo (Deaf September), a month of visibility and recognition for the Deaf community, with the theme “Da resistência ao protagonismo” (From resistance to leading roles).",
+  "Como designer gráfico da Hand Talk, construí a identidade visual da campanha com Roberto Castejon, designer gráfico e pessoa surda, levando a perspectiva da comunidade para dentro do processo criativo. Também criei e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.":
+    "As a graphic designer at Hand Talk, I built the campaign's visual identity with Roberto Castejon, a graphic designer who is Deaf, bringing the community's perspective into the creative process. I also created emails, a landing page, a rich material, promotional posts and videos in Libras.",
+  "Reuni todos os elementos da minha identidade visual, montei todas as telas no Photoshop e no Illustrator e usei o Claude para elaborar a edição do vídeo a partir desses elementos. O projeto também foi um teste para descobrir o que o Claude pode oferecer na criação de vídeos.":
+    "I gathered all the elements of my visual identity, built every screen in Photoshop and Illustrator, and used Claude to put together the video edit from those elements. The project was also a test to find out what Claude can offer in video creation.",
+  "O exercício foi adaptar uma pessoa real à linguagem de um filme de animação, mantendo os traços que a tornam reconhecível.":
+    "The exercise was to adapt a real person to the language of an animated film while keeping the features that make her recognizable.",
+  "Posts criados para as redes sociais de uma açaiteria, para divulgar a loja e apresentar o cardápio.":
+    "Posts created for an açaí shop's social media, to promote the shop and present its menu.",
+  "O desafio do cardápio foi organizar muitas informações em uma única peça, fácil de consultar no celular, sem perder o apelo visual do produto.":
+    "The challenge of the menu was to organize a lot of information in a single piece that is easy to check on a phone, without losing the product's visual appeal.",
   "Mapa — Tabaobi Smart Hotel":
     "Map — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":
