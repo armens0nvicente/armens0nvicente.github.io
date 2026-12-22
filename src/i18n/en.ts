@@ -627,8 +627,8 @@ export default {
     "Motion design",
   "Motion design / Projeto autoral":
     "Motion design / Personal project",
-  "Vídeo de 35 segundos criado para anunciar o lançamento do meu portfólio, souvicente.com.br.":
-    "A 35-second video created to announce the launch of my portfolio, souvicente.com.br.",
+  "Para o lançamento deste portfólio, decidi elaborar um vídeo profissional com a ajuda de inteligência artificial.":
+    "For the launch of this portfolio, I decided to create a professional video with the help of artificial intelligence.",
   "A narrativa acompanha a navegação pelo site: o endereço, a página inicial, os projetos de ilustração e identidade visual e os recursos assistivos.":
     "The narrative follows a walk through the site: the address, the home page, the illustration and visual identity projects and the assistive features.",
   "Quadro do vídeo: página inicial do portfólio em perspectiva, com o título O design deve ter Acessibilidade sobre a ilustração das ondas.":
@@ -717,8 +717,8 @@ export default {
     "Campaign for Setembro Surdo (Deaf September), a month of visibility and recognition for the Deaf community, with the theme “Da resistência ao protagonismo” (From resistance to leading roles).",
   "Como designer gráfico da Hand Talk, construí a identidade visual da campanha com Roberto Castejon, designer gráfico e pessoa surda, levando a perspectiva da comunidade para dentro do processo criativo. Também criei e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.":
     "As a graphic designer at Hand Talk, I built the campaign's visual identity with Roberto Castejon, a graphic designer who is Deaf, bringing the community's perspective into the creative process. I also created emails, a landing page, a rich material, promotional posts and videos in Libras.",
-  "O desafio foi resumir o site em poucos segundos e apresentá-lo como uma experiência, e não só como uma vitrine.":
-    "The challenge was to sum up the site in a few seconds and present it as an experience rather than just a showcase.",
+  "Reuni todos os elementos da minha identidade visual, montei todas as telas no Photoshop e no Illustrator e usei o Claude para elaborar a edição do vídeo a partir desses elementos.":
+    "I gathered all the elements of my visual identity, built every screen in Photoshop and Illustrator, and used Claude to put together the video edit from those elements.",
   "O exercício foi adaptar uma pessoa real à linguagem de um filme de animação, mantendo os traços que a tornam reconhecível.":
     "The exercise was to adapt a real person to the language of an animated film while keeping the features that make her recognizable.",
   "Posts criados para as redes sociais de uma açaiteria, para divulgar a loja e apresentar o cardápio.":

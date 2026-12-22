@@ -450,8 +450,8 @@ export const projects: Project[] = [
     filters: ['motion'],
     tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Claude'],
     description: [
-      'Vídeo de 35 segundos criado para anunciar o lançamento do meu portfólio, souvicente.com.br.',
-      'O desafio foi resumir o site em poucos segundos e apresentá-lo como uma experiência, e não só como uma vitrine.',
+      'Para o lançamento deste portfólio, decidi elaborar um vídeo profissional com a ajuda de inteligência artificial.',
+      'Reuni todos os elementos da minha identidade visual, montei todas as telas no Photoshop e no Illustrator e usei o Claude para elaborar a edição do vídeo a partir desses elementos.',
     ],
     // capa = quadro do próprio vídeo (aos 7 s); vídeo recodificado para a web (1080p, 30 fps), som mantido
     cover: { src: '/assets/projects/lancamento-portfolio/capa.webp', alt: 'Quadro do vídeo: página inicial do portfólio em perspectiva, com o título O design deve ter Acessibilidade sobre a ilustração das ondas.', width: 1400, height: 788 },
