@@ -382,7 +382,7 @@ export const projects: Project[] = [
     client: 'Hand Talk',
     role: 'Melhorias na identidade visual, materiais gráficos e edição de vídeos',
     category: 'Design para eventos / Identidade visual / Acessibilidade digital',
-    filters: ['eventos', 'branding'],
+    filters: ['eventos', 'branding', 'motion'],
     description: [
       'Na edição de 2026 do Link Festival, realizada em 30 de outubro, dei continuidade à minha atuação em comunicação visual voltada à acessibilidade digital.',
       'Trabalhei nas melhorias da identidade visual do evento, criei brindes, camisetas, crachás e banners e editei palestras e vídeos de divulgação.',
@@ -419,7 +419,7 @@ export const projects: Project[] = [
     client: 'Hand Talk',
     role: 'Designer gráfico: identidade visual e materiais da campanha',
     category: 'Campanha / Comunicação digital / Acessibilidade digital',
-    filters: ['campanhas', 'branding', 'social-media'],
+    filters: ['campanhas', 'branding', 'social-media', 'motion'],
     description: [
       'Campanha do Setembro Surdo, mês de visibilidade e valorização da comunidade surda, com o tema "Da resistência ao protagonismo".',
       'Como designer gráfico da Hand Talk, colaborei com Roberto Castejon, designer gráfico e pessoa surda, na construção da identidade visual da campanha. Também criei os materiais complementares: e-mails, landing page, material rico, posts de divulgação e vídeos em Libras.',
