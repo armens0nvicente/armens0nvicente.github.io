@@ -135,8 +135,8 @@ export default {
     "Experience",
   "Habilidades":
     "Skills",
-  "Portfolio — Armenson Vicente, com ondas desenhadas em traço.":
-    "Portfolio — Armenson Vicente, with waves drawn in line art.",
+  "Logomarca Vicente Designer sobre papel, com ondas desenhadas em traço.":
+    "Vicente Designer logo on paper, with line-drawn waves.",
   "Controle de texto":
     "Text controls",
   "Tamanho do texto":
@@ -853,4 +853,56 @@ export default {
     "People who have worked with me.",
   "Retrato de Armenson Vicente sorrindo, de óculos, com a mão apoiada no queixo.":
     "Portrait of Armenson Vicente smiling, wearing glasses, with his hand resting on his chin.",
+  "Vicente Designer — Identidade visual":
+    "Vicente Designer — Visual identity",
+  "Identidade visual":
+    "Visual identity",
+  "Branding / Identidade visual / Projeto autoral":
+    "Branding / Visual identity / Personal project",
+  "Identidade visual da minha marca pessoal, Vicente Designer, reunida em um manual que orienta o uso da marca em aplicações digitais e impressas, incluindo este portfólio.":
+    "Visual identity for my personal brand, Vicente Designer, gathered in a manual that guides how the brand is used in digital and print, including this portfolio.",
+  "O desafio foi equilibrar o lado humano e bem-humorado da ilustração com o rigor de quem pensa comunicação para marcas e instituições, em um sistema com contraste e leitura em qualquer meio.":
+    "The challenge was to balance the human, good-humored side of illustration with the rigor of someone who designs communication for brands and institutions, in a system that keeps contrast and legibility in any medium.",
+  "Mockup da identidade Vicente Designer: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta.":
+    "Vicente Designer identity mockup: light notebook with the signature and line-drawn waves, black business card and pen.",
+  "Capa do manual de identidade visual: assinatura Vicente Designer em branco sobre foto em preto e branco do Recife, com rio, prédios e escultura.":
+    "Visual identity manual cover: Vicente Designer signature in white over a black-and-white photo of Recife, with river, buildings and a sculpture.",
+  "Conceito da marca: estrela preta de quatro pontas com a frase design que inclui, ao lado do texto de apresentação.":
+    "Brand concept: black four-pointed star with the phrase “design que inclui” (design that includes), next to the introductory text.",
+  "Assinatura Vicente Designer em duas versões: em branco sobre fundo preto e em preto sobre textura de papel.":
+    "Vicente Designer signature in two versions: white on a black background and black on paper texture.",
+  "Construção da marca: assinatura sobre malha modular, com 18x de largura por 6x de altura.":
+    "Brand construction: signature on a modular grid, 18x wide by 6x high.",
+  "Versões da marca: horizontal, vertical e símbolo, com as reduções mínimas de cada uma.":
+    "Brand versions: horizontal, vertical and symbol, with the minimum size of each.",
+  "Paleta de cores: Tinta #171717, Grafite #3F3F3F, Cinza #818181, Papel #F3F3F3 e Branco #FFFFFF.":
+    "Color palette: Tinta #171717, Grafite #3F3F3F, Cinza #818181, Papel #F3F3F3 and Branco #FFFFFF.",
+  "Tipografia: família Metropolis nos pesos Light, Regular, Medium, Bold e ExtraBold.":
+    "Typography: Metropolis family in Light, Regular, Medium, Bold and ExtraBold.",
+  "Adesivo do retrato ilustrado sobre foto em preto e branco de uma rua histórica do Recife.":
+    "Sticker of the illustrated portrait over a black-and-white photo of a historic street in Recife.",
+  "Adesivos de Saturno sorridente e de estrela sobre fotos em preto e branco de construções do Recife.":
+    "Stickers of a smiling Saturn and a star over black-and-white photos of buildings in Recife.",
+  "Elementos de apoio: ilustração de ondas em traço, estrela de quatro pontas, adesivos e textura de papel.":
+    "Supporting elements: line-drawn waves, four-pointed star, stickers and paper texture.",
+  "Componentes: botões e tags em pílula, cards, linhas divisórias e padrão de título.":
+    "Components: pill buttons and tags, cards, divider lines and title pattern.",
+  "Pílula luminosa: endereço www.souvicente.com.br em uma cápsula com brilho suave sobre fundo preto.":
+    "Luminous pill: the address www.souvicente.com.br in a softly glowing capsule on a black background.",
+  "Abertura das aplicações: notebook com a página inicial do portfólio.":
+    "Opening of the applications section: laptop showing the portfolio home page.",
+  "Aplicações em redes sociais: dois posts e um story com a identidade Vicente.":
+    "Social media applications: two posts and a story with the Vicente identity.",
+  "Mockup: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta sobre mesa.":
+    "Mockup: light notebook with the signature and line-drawn waves, black business card and pen on a table.",
+  "Mockup: caneca preta com o retrato ilustrado e três estrelas.":
+    "Mockup: black mug with the illustrated portrait and three stars.",
+  "Mockup: carimbo de madeira ao lado do retrato ilustrado carimbado em papel claro.":
+    "Mockup: wooden stamp next to the illustrated portrait stamped on light paper.",
+  "Mockup: pessoa com camiseta branca com o retrato ilustrado no peito.":
+    "Mockup: person wearing a white T-shirt with the illustrated portrait on the chest.",
+  "Mockup: costas da camiseta branca com a ilustração das ondas.":
+    "Mockup: back of the white T-shirt with the wave illustration.",
+  "Encerramento do manual: Obrigado, com o retrato ilustrado e o endereço do site.":
+    "End of the manual: “Obrigado” (thank you), with the illustrated portrait and the website address.",
 } as Record<string, string>;

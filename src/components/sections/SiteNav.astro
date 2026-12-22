@@ -64,7 +64,8 @@ const langs = LANGS.map((l) => ({ l, href: path(l, here), code: l.toUpperCase(),
     width: var(--content-w); margin-left: calc((100% - min(100%, 1920px)) / 2 + var(--edge));
   }
   .nav__logo { display: block; flex: none; padding: 4px 0; border-radius: 4px; }
-  .nav__logo img { height: 44px; width: auto; }
+  /* redução mínima da assinatura horizontal: 160 px (o arquivo tem 8 px de sobra em volta) */
+  .nav__logo img { width: 162px; height: auto; }
   .nav__menu { display: flex; align-items: center; gap: clamp(24px, calc(40 * var(--u)), 56px); }
   .nav__menu ul { display: flex; align-items: center; gap: clamp(24px, calc(40 * var(--u)), 56px); margin: 0; padding: 0; list-style: none; }
   .nav__link {
@@ -80,7 +81,7 @@ const langs = LANGS.map((l) => ({ l, href: path(l, here), code: l.toUpperCase(),
   .nav__menu .nav__langs { gap: 14px; padding-left: clamp(24px, calc(40 * var(--u)), 56px); border-left: 1px solid rgb(255 255 255 / 0.2); }
   .nav__lang {
     display: inline-block; padding: 8px 0; color: inherit; text-decoration: none; opacity: 0.7;
-    font-weight: var(--fw-medium); font-size: 13px; line-height: 1; letter-spacing: 0.06em;
+    font-weight: var(--fw-medium); font-size: 14px; line-height: 1; letter-spacing: 0.06em;
     background: linear-gradient(currentColor, currentColor) 0 calc(100% - 2px) / 0 1px no-repeat;
     transition: background-size 300ms var(--ease-standard), opacity 200ms;
   }
@@ -89,10 +90,10 @@ const langs = LANGS.map((l) => ({ l, href: path(l, here), code: l.toUpperCase(),
   .nav__link, .nav__lang { white-space: nowrap; }
   /* Tablets: com o seletor de idioma, o menu aperta um pouco para caber numa linha (sem mudar a partir de 1024 px) */
   @media (min-width: 768px) and (max-width: 1023px) {
-    .nav__menu, .nav__menu ul { gap: 18px; }
-    .nav__menu .nav__langs { gap: 10px; padding-left: 18px; }
-    .nav__link { font-size: 15px; }
-    .nav__logo img { height: 38px; }
+    .nav__menu, .nav__menu ul { gap: 14px; }
+    .nav__menu .nav__langs { gap: 8px; padding-left: 14px; }
+    .nav__link { font-size: 14px; }
+    .nav__lang { font-size: 13px; }
   }
   .nav :focus-visible { outline-color: var(--color-white); }
 
@@ -100,7 +101,6 @@ const langs = LANGS.map((l) => ({ l, href: path(l, here), code: l.toUpperCase(),
 
   @media (max-width: 767px) {
     .nav__in { width: auto; margin: 0 16px; }
-    .nav__logo img { height: 36px; }
     .nav__toggle {
       display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px;
       background: none; border: 0; color: inherit; cursor: pointer; border-radius: 6px;

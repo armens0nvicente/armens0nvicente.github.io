@@ -67,14 +67,14 @@ import StarGroup from '../ui/StarGroup.astro';
   }
   .about__name {
     margin: calc(7.5 * var(--u)) 0 0;
-    /* Metropolis Medium (escolha do Armenson, 22/12; antes Vellago) */
+    /* Metropolis Medium (escolha do Armenson, 22/12) */
     font-family: var(--font-sans); font-weight: var(--fw-medium); letter-spacing: -0.01em; font-size: calc(66 * var(--u)); line-height: 1;
     white-space: nowrap;
   }
   .about__rb { position: relative; margin-top: calc(12 * var(--u)); }
   .about__role {
     --fs: calc(24 * var(--u));
-    margin: 0; text-align: right; font-weight: var(--fw-light); font-size: var(--fs); line-height: 1;
+    margin: 0; text-align: right; font-weight: var(--fw-light); font-size: var(--fs); line-height: 1; color: var(--color-text);
     padding-right: calc(4 * var(--u));
   }
   /* Linha em "L": horizontal até a estrela e vertical acompanhando o texto */
@@ -93,9 +93,14 @@ import StarGroup from '../ui/StarGroup.astro';
   }
   .about__bio { margin: calc(27.3 * var(--u)) 0 0 calc(41 * var(--u)); }
   .about__bio p {
-    margin: 0; font-size: max(15px, calc(20 * var(--u))); line-height: 1.28;
+    margin: 0; font-size: clamp(16px, calc(18 * var(--u)), 24px); line-height: 1.5; color: var(--color-text);
   }
   .about__bio p + p { margin-top: 0.75em; }
+
+  /* Telas menores: o texto (mínimo de 16 px) fica mais alto que a foto comporta; a foto para na largura da coluna dela */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .about__photo { height: auto; width: calc(410 * var(--u)); top: calc(var(--tt) - 28 * var(--u)); }
+  }
 
   @media (max-width: 767px) {
     .about { padding: 8px 16px 72px; display: flex; flex-direction: column; align-items: center; }

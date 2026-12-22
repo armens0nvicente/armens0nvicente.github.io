@@ -118,13 +118,13 @@ html[data-a11y-cursor], html[data-a11y-cursor] * {
 }
 html[data-a11y-cursor] :is(a, button, [role='button'], label, summary, select),
 html[data-a11y-cursor] :is(a, button, [role='button'], label, summary, select) * {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3 41 24l-15.5 3.4L17.5 43z' fill='%23102f82' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3, pointer !important;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3 41 24l-15.5 3.4L17.5 43z' fill='%23fff' stroke='%23171717' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3, pointer !important;
 }
 html[data-a11y-cursor] :is(input[type='text'], input[type='email'], input[type='search'], textarea) { cursor: text !important; }
 
 /* ---------- Leitura em voz alta: textos clicáveis mostram que podem ser ouvidos ---------- */
 html[data-a11y-tts] body :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption, dd, dt):not(.a11y *):hover {
-  outline: 2px dashed rgb(16 47 130 / 0.7); outline-offset: 3px;
+  outline: 2px dashed currentColor; outline-offset: 3px;
 }
 
 /* ---------- Pausar animações ---------- */

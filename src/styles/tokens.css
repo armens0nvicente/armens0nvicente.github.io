@@ -1,22 +1,27 @@
-/* Design tokens — fonte única de cores, tipografia, medidas e movimento. */
+/* Design tokens — fonte única de cores, tipografia, medidas e movimento.
+   Referência: Manual de Identidade Visual Vicente Designer (versão 2026). */
 :root {
-  /* Cores (validar com o diretor de arte) */
-  --color-ink: #171717;          /* preto principal — obrigatório em todo fundo escuro */
-  --color-paper: #f3f3f3;        /* off-white médio da textura */
-  --color-white: #ffffff;
-  --color-line: #3f3f3f;         /* linha externa da moldura */
-  --color-line-soft: #898989;    /* linha interna da moldura e traços do céu */
-  --color-focus: #171717;
-  --color-muted: #5c5c5c;       /* cinza neutro escuro (categorias) */
+  /* Paleta oficial: só estas cinco cores (transparências delas valem para bordas sutis) */
+  --color-ink: #171717;          /* Tinta: títulos, botões e todo fundo escuro */
+  --color-graphite: #3f3f3f;     /* Grafite: textos, linhas e fios divisórios */
+  --color-gray: #818181;         /* Cinza: legendas sobre Tinta e detalhes. No claro não chega a 4,5:1, então legenda ali usa Grafite */
+  --color-paper: #f3f3f3;        /* Papel */
+  --color-white: #ffffff;        /* Branco */
+  /* Usos */
+  --color-text: var(--color-graphite);
+  --color-muted: var(--color-graphite);
+  --color-line: var(--color-graphite);
+  --color-line-soft: var(--color-gray);
+  --color-hairline: rgb(23 23 23 / 0.14); /* borda sutil dos cards */
+  --color-focus: var(--color-ink);
 
   /* Tipografia */
   --font-sans: 'Metropolis', system-ui, sans-serif;
-  --font-script: 'Hunters', 'Metropolis', cursive;
-  --font-serif: 'Vellago', Georgia, serif;
   --fw-light: 300;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-bold: 700;
+  --fw-extrabold: 800;
 
   /* Unidade de prancheta: 1 px da referência 03 (1306 px de largura) */
   --u: calc(min(100vw, 1920px) / 1306);
@@ -25,11 +30,14 @@
   --edge: calc(100 * var(--u));
   --content-w: calc(1103 * var(--u));
   /* Altura da barra de navegação fixa */
-  --nav-h: 72px;
+  --nav-h: 88px; /* logomarca a 160 px (redução mínima) + área livre de 2x em cima e embaixo */
 
   /* Raios e linhas */
   --radius-pill: 999px;
+  --radius-card: 18px;
+  --radius-card-sm: 12px;
   --frame-line: 1px;
+  --pill-line: 1.5px;
 
   /* Movimento (espelha src/config/motion.ts) */
   --ease-standard: cubic-bezier(0.65, 0, 0.35, 1);
@@ -39,5 +47,3 @@
   /* Breakpoints (referência; usar em media queries) */
   /* sm 480 · md 768 · lg 1024 · xl 1280 · 2xl 1440 */
 }
-
-@media (max-width: 767px) { :root { --nav-h: 60px; } }

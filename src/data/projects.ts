@@ -498,6 +498,43 @@ export const projects: Project[] = [
       { src: '/assets/projects/social-media-acai-2021/cardapio.webp', sm: '/assets/projects/social-media-acai-2021/cardapio-1400.webp', alt: 'Cardápio de copos de açaí: tamanhos de 300, 400 e 500 ml por R$ 5, R$ 8 e R$ 10, e as combinações Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca e Sua escolha, ao redor de dois copos de açaí sobre fundo roxo.', width: 2000, height: 2166 },
     ],
   },
+  {
+    id: 'vicente-designer',
+    title: 'Vicente Designer — Identidade visual',
+    date: '2026-12',
+    role: 'Identidade visual',
+    category: 'Branding / Identidade visual / Projeto autoral',
+    filters: ['branding'],
+    description: [
+      'Identidade visual da minha marca pessoal, Vicente Designer, reunida em um manual que orienta o uso da marca em aplicações digitais e impressas, incluindo este portfólio.',
+      'O desafio foi equilibrar o lado humano e bem-humorado da ilustração com o rigor de quem pensa comunicação para marcas e instituições, em um sistema com contraste e leitura em qualquer meio.',
+    ],
+    cover: { src: '/assets/projects/vicente-designer/capa.webp', alt: 'Mockup da identidade Vicente Designer: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta.', width: 1400, height: 980 },
+    coverPosition: 'center',
+    // páginas do manual (versão 2026) e mockups do Armenson, cada imagem uma vez, em largura total
+    contentBlocks: [
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/capa-manual.webp', alt: 'Capa do manual de identidade visual: assinatura Vicente Designer em branco sobre foto em preto e branco do Recife, com rio, prédios e escultura.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/conceito.webp', alt: 'Conceito da marca: estrela preta de quatro pontas com a frase design que inclui, ao lado do texto de apresentação.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/marca.webp', alt: 'Assinatura Vicente Designer em duas versões: em branco sobre fundo preto e em preto sobre textura de papel.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/construcao.webp', alt: 'Construção da marca: assinatura sobre malha modular, com 18x de largura por 6x de altura.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/versoes.webp', alt: 'Versões da marca: horizontal, vertical e símbolo, com as reduções mínimas de cada uma.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/paleta.webp', alt: 'Paleta de cores: Tinta #171717, Grafite #3F3F3F, Cinza #818181, Papel #F3F3F3 e Branco #FFFFFF.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/tipografia.webp', alt: 'Tipografia: família Metropolis nos pesos Light, Regular, Medium, Bold e ExtraBold.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/adesivo-retrato.webp', alt: 'Adesivo do retrato ilustrado sobre foto em preto e branco de uma rua histórica do Recife.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/adesivos.webp', alt: 'Adesivos de Saturno sorridente e de estrela sobre fotos em preto e branco de construções do Recife.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/elementos-de-apoio.webp', alt: 'Elementos de apoio: ilustração de ondas em traço, estrela de quatro pontas, adesivos e textura de papel.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/componentes.webp', alt: 'Componentes: botões e tags em pílula, cards, linhas divisórias e padrão de título.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/pilula-luminosa.webp', alt: 'Pílula luminosa: endereço www.souvicente.com.br em uma cápsula com brilho suave sobre fundo preto.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/aplicacoes.webp', alt: 'Abertura das aplicações: notebook com a página inicial do portfólio.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/redes-sociais.webp', alt: 'Aplicações em redes sociais: dois posts e um story com a identidade Vicente.', width: 1920, height: 1080 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/mockup-papelaria.webp', alt: 'Mockup: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta sobre mesa.', width: 2000, height: 1400 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/mockup-caneca.webp', alt: 'Mockup: caneca preta com o retrato ilustrado e três estrelas.', width: 2000, height: 1391 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/mockup-carimbo.webp', alt: 'Mockup: carimbo de madeira ao lado do retrato ilustrado carimbado em papel claro.', width: 2000, height: 1333 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/mockup-camiseta-frente.webp', alt: 'Mockup: pessoa com camiseta branca com o retrato ilustrado no peito.', width: 1086, height: 1036 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/mockup-camiseta-costas.webp', alt: 'Mockup: costas da camiseta branca com a ilustração das ondas.', width: 1086, height: 1036 } },
+      { type: 'image', image: { src: '/assets/projects/vicente-designer/encerramento.webp', alt: 'Encerramento do manual: Obrigado, com o retrato ilustrado e o endereço do site.', width: 1920, height: 1080 } },
+    ],
+  },
 ];
 
 /**
@@ -511,8 +548,8 @@ export const previewDemo = import.meta.env.PUBLIC_PREVIEW_DEMO === '1';
  * alternando categorias. Projeto fora desta lista entra no fim.
  */
 const ORDER = [
-  'itau-hand-talk', 'lancamento-portfolio', 'link-festival-2026', 'monique-barros',
-  'birds-of-a-feather', 'setembro-surdo', 'tons-de-pitanga',
+  'itau-hand-talk', 'lancamento-portfolio', 'link-festival-2026', 'vicente-designer',
+  'birds-of-a-feather', 'monique-barros', 'setembro-surdo', 'tons-de-pitanga',
   'link-festival-2025', 'leeches', 'instituto-cervantes-orgulho-2022',
   'mapa-tabaobi-smart-hotel', 'rihanna', 'sementes-comunicacao-2021',
   'light-shower', 'o-palestrante-capiva-criativa',

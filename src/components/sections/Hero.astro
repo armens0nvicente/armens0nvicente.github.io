@@ -80,8 +80,8 @@ const heroCopy = tr(lang, heroPt);
     display: flex; flex-direction: column; align-items: center;
   }
   .hero__who {
-    margin: 0 0 calc(10 * var(--u)); font-weight: var(--fw-medium); font-size: max(12px, calc(13 * var(--u)));
-    letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; color: var(--color-ink); opacity: 0.72;
+    margin: 0 0 calc(10 * var(--u)); font-weight: var(--fw-medium); font-size: clamp(14px, calc(13 * var(--u)), 18px);
+    letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.2; color: var(--color-text);
   }
   .hero__who { text-align: center; }
   .hero__who-s { margin: 0 0.6em; }
@@ -91,22 +91,27 @@ const heroCopy = tr(lang, heroPt);
     letter-spacing: 0.005em; line-height: 1;
   }
   .hero__l2 {
-    display: block; font-family: var(--font-script); font-size: calc(116 * var(--u));
-    line-height: 0.6; margin-top: calc(-2 * var(--u)); position: relative; left: calc(-1 * var(--u));
-  }
-  /* TESTE (pedido 09/12): palavras em destaque com Metropolis ExtraBold no lugar da Hunters */
-  .hero__l2 {
-    font-family: var(--font-sans); font-weight: 800; font-size: calc(var(--l2-size, 68) * var(--u)); /* 76 → 68 (11/12): o "A" de Acessibilidade e o "P" de Personalidade saem de trás da crista da onda */
+    display: block; position: relative; font-weight: var(--fw-extrabold); font-size: calc(var(--l2-size, 68) * var(--u)); /* 76 → 68 (11/12): o "A" de Acessibilidade e o "P" de Personalidade saem de trás da crista da onda */
     letter-spacing: -0.02em; line-height: 0.92; margin-top: calc(-2 * var(--u)); left: 0;
   }
   .hero__btn {
-    font-size: max(12px, calc(13 * var(--u)));
+    font-size: max(14px, calc(13 * var(--u)));
     margin-top: calc(12 * var(--u)); left: calc(2 * var(--u));
   }
 
 
 
   /* Durante a abertura o título começa invisível (a timeline faz o fade in). */
+
+  /* Tablets: os textos param no tamanho mínimo do manual; o conjunto sobe e aperta para o botão não entrar na onda */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hero__content { top: calc(12 * var(--u)); }
+    .hero__who { margin-bottom: 0; }
+    .hero__l1 { margin-top: calc(5 * var(--u)); }
+    .hero__btn { margin-top: calc(8 * var(--u)); padding-block: 0.4em; left: calc(26 * var(--u)); }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1199px) { .hero__btn { margin-top: calc(6 * var(--u)); left: calc(20 * var(--u)); } }
 
   /* ---------- Mobile (proposta para aprovação) ---------- */
   @media (max-width: 767px) {
@@ -115,7 +120,7 @@ const heroCopy = tr(lang, heroPt);
     .hero { height: auto; padding: 18px 16px 52px; overflow-x: clip; }
     .hero__frame {
       position: relative; left: auto; top: auto; width: 100%;
-      height: min(88vw, 390px);
+      height: clamp(320px, 88vw, 390px);
       /* Moldura estendida em CSS, alinhada às linhas laterais da arte */
       border: 1px solid var(--color-line);
       border-radius: calc((100vw - 32px) * 0.0804); /* mesmo raio da arte */
@@ -127,12 +132,11 @@ const heroCopy = tr(lang, heroPt);
     .hero__inner { inset: 4px; }
     .hero__waves { top: auto; bottom: -1px; left: -1px; width: calc(100% + 2px); clip-path: polygon(0 19.3%, 8.5% 1.9%, 91.5% 1.9%, 100% 19.3%, 100% 100%, 0 100%); /* remove a linha superior e os cantos de cima da arte, preservando a lua */ }
     .hero__content { top: 8%; padding-inline: 16px; }
-    .hero__who { font-size: 10.5px; letter-spacing: 0.06em; margin-bottom: 8px; line-height: 1.45; }
+    .hero__who { font-size: 14px; margin-bottom: 8px; line-height: 1.4; text-wrap: balance; }
     .hero__who-n, .hero__who-r { display: block; }
     .hero__who-s { display: none; }
     .hero__l1 { font-size: clamp(22px, 8.2vw, 38px); white-space: nowrap; }
-    .hero__l2 { font-size: clamp(46px, 16vw, 68px); margin-top: -4px; left: 0; }
     .hero__l2 { font-size: clamp(30px, 10.5vw, 44px); margin-top: 4px; }
-    .hero__btn { font-size: 13px; left: 0; margin-top: 16px; }
+    .hero__btn { font-size: 14px; left: 0; margin-top: 16px; }
   }
 </style>

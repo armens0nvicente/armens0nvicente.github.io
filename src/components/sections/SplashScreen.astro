@@ -46,8 +46,8 @@ const lang = langOf(Astro.url);
     position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px);
     min-height: 44px; padding: 0 18px;
     font: var(--fw-regular) 14px/1 var(--font-sans); letter-spacing: 0.02em;
-    color: rgb(255 255 255 / 0.72); background: transparent;
-    border: 1px solid rgb(255 255 255 / 0.28); border-radius: var(--radius-pill);
+    color: var(--color-paper); background: transparent;
+    border: var(--pill-line) solid rgb(255 255 255 / 0.3); border-radius: var(--radius-pill);
     cursor: pointer; transition: color 200ms, border-color 200ms;
   }
   .splash__skip:hover { color: #fff; border-color: rgb(255 255 255 / 0.6); }

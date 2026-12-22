@@ -235,3 +235,11 @@ Aprovação da Fase 07 → Fase 08 (recomendações). Pendente: posição do bot
 - Fonte facilitada: Atkinson Hyperlegible (OFL, @fontsource 5.3.1), baixada só quando ativada.
 - Pausar animações: evento av:motion → scripts/motion (disable/enable), opening (encerra), hero-ambient (para palavras e vídeo no 1º quadro). Preferência do sistema continua ignorada (decisão do Armenson, 11/12).
 - Correção estrutural: no celular as ondas alargavam a página em 18 px (dava para arrastar para o lado) → .hero overflow-x: clip.
+
+## 2026-12-22 — Site conforme o Manual de Identidade Visual (aguardando aprovação)
+- Tokens com a paleta oficial; Hunters e Vellago removidas (fontes e usos). Nome no Currículo em Metropolis Medium, como no Sobre.
+- Sobretítulos, títulos, textos e legendas nos tamanhos do manual; títulos do Currículo com ponto final.
+- Logomarca do menu a 160 px (menu com 88 px de altura); estrela de 8 pontas trocada pela de 4 pontas; divisória com três estrelas no centro.
+- Projetos em cards brancos (raio 18 px); recomendações com aspas no texto; pílulas com contorno de 1,5 px e sempre redondas.
+- Botão de contato do rodapé virou a pílula luminosa. Imagem de compartilhamento refeita com a logomarca (a anterior usava outra fonte).
+- Novo projeto `vicente-designer` (15 páginas do manual + 5 mockups).

@@ -2,7 +2,7 @@
 /**
  * Botão do portfólio — conversão em HTML/CSS do FlowButton (sem React/Tailwind/lucide).
  * Hover: um círculo cresce do centro e preenche o botão, o texto desliza para a direita,
- * a seta da direita sai e outra entra pela esquerda, e os cantos passam de cápsula para 12 px.
+ * a seta da direita sai e outra entra pela esquerda. Os cantos ficam sempre em cápsula (manual).
  * Entrada (briefing 10.2): o botão se abre a partir do centro, com o texto deslizando para a direita.
  */
 import { langOf, t } from '../../i18n';
@@ -41,25 +41,25 @@ const paths = {
     --fg: var(--color-ink);          /* texto e setas em repouso */
     --fg-hover: var(--color-white);  /* texto e setas no hover */
     --fill: var(--color-ink);        /* círculo que preenche */
-    --line: rgb(51 51 51 / 0.4);     /* borda 1.5 px, #333 a 40% */
+    --line: var(--color-ink);        /* contorno de 1,5 px do manual */
     position: relative; display: inline-flex; align-items: center; gap: 4px;
     overflow: hidden; isolation: isolate;
     padding: 0.857em 2.286em;        /* py-3 px-8 sobre 14 px */
-    border: 1.5px solid var(--line); border-radius: 100px;
+    border: var(--pill-line) solid var(--line); border-radius: var(--radius-pill);
     background: transparent; color: var(--fg); text-decoration: none; cursor: pointer;
     font-family: var(--font-sans); font-weight: var(--fw-bold); font-size: 14px; line-height: 1.43;
     white-space: nowrap; text-transform: none; letter-spacing: normal; -webkit-tap-highlight-color: transparent;
-    transition-property: border-color, color, border-radius, transform;
-    transition-duration: 220ms, 200ms, 380ms, 380ms;
-    transition-timing-function: ease, ease, cubic-bezier(0.23, 1, 0.32, 1), cubic-bezier(0.23, 1, 0.32, 1);
+    transition-property: border-color, color, transform;
+    transition-duration: 220ms, 200ms, 380ms;
+    transition-timing-function: ease, ease, cubic-bezier(0.23, 1, 0.32, 1);
   }
   .fbtn--light {
     --fg: var(--color-white); --fg-hover: var(--color-ink); --fill: var(--color-white);
-    --line: rgb(255 255 255 / 0.4);
+    --line: var(--color-white);
   }
   .fbtn:hover, .fbtn:focus-visible {
-    border-color: transparent; color: var(--fg-hover); border-radius: 12px;
-    transition-delay: 0ms, 90ms, 200ms, 0ms; /* borda, cor, cantos (depois do preenchimento), escala */
+    border-color: transparent; color: var(--fg-hover);
+    transition-delay: 0ms, 90ms, 0ms; /* borda, cor, escala */
   }
   .fbtn:active { transform: scale(0.95); }
   .fbtn:focus-visible { outline: 2px solid var(--fill); outline-offset: 4px; }

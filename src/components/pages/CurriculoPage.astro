@@ -84,7 +84,7 @@ const mobileRows = rowsFor(20.5, 2);
     <div class="cv-cols">
       <div class="cv-col">
         <section class="cv-sec" aria-labelledby="cv-contatos">
-          <h2 id="cv-contatos" class="cv-sec__title">{t(lang, 'Contatos')}</h2>
+          <h2 id="cv-contatos" class="cv-sec__title">{t(lang, 'Contatos')}.</h2>
           <span class="cv-sec__line" aria-hidden="true"></span>
           <ul class="cv-contacts">
             <li><a class="cv-contacts__a" href={contact.mailto}>
@@ -103,7 +103,7 @@ const mobileRows = rowsFor(20.5, 2);
         </section>
 
         <section class="cv-sec" aria-labelledby="cv-edu">
-          <h2 id="cv-edu" class="cv-sec__title">{t(lang, 'Educação')}</h2>
+          <h2 id="cv-edu" class="cv-sec__title">{t(lang, 'Educação')}.</h2>
           <span class="cv-sec__line" aria-hidden="true"></span>
           <ul class="cv-list">
             {cv.education.map((e) => (
@@ -120,7 +120,7 @@ const mobileRows = rowsFor(20.5, 2);
         </section>
 
         <section class="cv-sec" aria-labelledby="cv-idiomas">
-          <h2 id="cv-idiomas" class="cv-sec__title">{t(lang, 'Idiomas')}</h2>
+          <h2 id="cv-idiomas" class="cv-sec__title">{t(lang, 'Idiomas')}.</h2>
           <span class="cv-sec__line" aria-hidden="true"></span>
           <ul class="cv-list">
             {cv.languages.map((l) => (
@@ -136,7 +136,7 @@ const mobileRows = rowsFor(20.5, 2);
         </section>
 
         <section class="cv-sec" aria-labelledby="cv-ferr">
-          <h2 id="cv-ferr" class="cv-sec__title">{t(lang, 'Ferramentas')}</h2>
+          <h2 id="cv-ferr" class="cv-sec__title">{t(lang, 'Ferramentas')}.</h2>
           <span class="cv-sec__line" aria-hidden="true"></span>
           <ul class="tools">
             {cv.tools.map((t) => (
@@ -151,7 +151,7 @@ const mobileRows = rowsFor(20.5, 2);
 
       <div class="cv-col">
         <section class="cv-sec" aria-labelledby="cv-exp">
-          <h2 id="cv-exp" class="cv-sec__title">{t(lang, 'Experiências')}</h2>
+          <h2 id="cv-exp" class="cv-sec__title">{t(lang, 'Experiências')}.</h2>
           <span class="cv-sec__line" aria-hidden="true"></span>
           <ol class="cv-list">
             {cv.experience.map((x) => (
@@ -169,7 +169,7 @@ const mobileRows = rowsFor(20.5, 2);
         </section>
 
         <section class="cv-sec" aria-labelledby="cv-hab">
-          <h2 id="cv-hab" class="cv-sec__title">{t(lang, 'Habilidades')}</h2>
+          <h2 id="cv-hab" class="cv-sec__title">{t(lang, 'Habilidades')}.</h2>
           <span class="cv-sec__line" aria-hidden="true"></span>
           {[{ rows: deskRows, cls: 'sk--desk' }, { rows: mobileRows, cls: 'sk--mob' }].map(({ rows, cls }) => (
             <div class:list={['sk', cls]} role="list">
@@ -243,21 +243,21 @@ const mobileRows = rowsFor(20.5, 2);
   .cv-intro__text { padding-top: calc(10 * var(--u)); }
   .cv-intro__over { margin: 0 0 0 calc(8 * var(--u)); font-weight: var(--fw-light); font-size: calc(24.5 * var(--u)); line-height: 1; }
   .cv-intro__name {
-    margin: calc(7.5 * var(--u)) 0 0; font-family: var(--font-serif); font-weight: 400;
+    margin: calc(7.5 * var(--u)) 0 0; font-weight: var(--fw-medium); letter-spacing: -0.01em;
     font-size: calc(66 * var(--u)); line-height: 1; white-space: nowrap;
   }
   .cv-intro__rb { position: relative; margin-top: calc(12 * var(--u)); }
   /* "Designer" logo depois da estrela (pedido de 09/12) */
-  .cv-intro__role { margin: 0; text-align: left; font-weight: var(--fw-light); font-size: calc(24 * var(--u)); line-height: 1; padding-left: calc(296 * var(--u)); }
+  .cv-intro__role { color: var(--color-text); margin: 0; text-align: left; font-weight: var(--fw-light); font-size: calc(24 * var(--u)); line-height: 1; padding-left: calc(296 * var(--u)); }
   .cv-intro__lines { position: absolute; left: calc(-2 * var(--u)); top: calc(12 * var(--u)); bottom: 0; width: calc(274 * var(--u)); pointer-events: none; }
   .cv-intro__lines::before, .cv-intro__lines::after { content: ''; position: absolute; left: 0; top: 0; background: var(--color-line-soft); }
   .cv-intro__lines::before { right: 0; height: 1px; transform-origin: left center; scale: var(--lx) 1; }
   .cv-intro__lines::after { bottom: 0; width: 1px; transform-origin: center top; scale: 1 var(--ly); }
   .cv-intro__star { position: absolute; right: calc(-15.5 * var(--u)); top: calc(-17.5 * var(--u)); width: calc(31 * var(--u)); height: auto; }
   .cv-intro__bio { margin: calc(27.3 * var(--u)) 0 0 calc(41 * var(--u)); }
-  .cv-intro__bio p { margin: 0; font-size: max(15px, calc(18.5 * var(--u))); line-height: 1.38; }
+  .cv-intro__bio p { margin: 0; font-size: clamp(16px, calc(17.5 * var(--u)), 24px); line-height: 1.5; color: var(--color-text); }
   .cv-intro__bio p + p { margin-top: 0.8em; }
-  .cv-intro__dl { margin: calc(26 * var(--u)) 0 0 calc(41 * var(--u)); font-size: max(12px, calc(13 * var(--u))); }
+  .cv-intro__dl { margin: calc(26 * var(--u)) 0 0 calc(41 * var(--u)); font-size: max(14px, calc(13 * var(--u))); }
 
   /* ---------- Colunas ---------- */
   .cv-cols {
@@ -286,10 +286,10 @@ const mobileRows = rowsFor(20.5, 2);
     position: absolute; left: calc(-30 * var(--u) - max(9px, calc(13 * var(--u)))); top: calc(14 * var(--u));
     width: max(18px, calc(26 * var(--u))); height: auto;
   }
-  .cv-item__meta { margin: 0 0 calc(4 * var(--u)); font-weight: var(--fw-light); font-size: max(13px, calc(15 * var(--u))); line-height: 1.35; }
-  .cv-item__name { margin: 0; font-weight: var(--fw-bold); font-size: max(16px, calc(19.5 * var(--u))); line-height: 1.25; }
-  .cv-item__detail { margin: calc(3 * var(--u)) 0 0; font-weight: var(--fw-light); font-size: max(14px, calc(16 * var(--u))); line-height: 1.35; }
-  .cv-item__desc { margin: calc(12 * var(--u)) 0 0; font-size: max(14px, calc(15.5 * var(--u))); line-height: 1.5; }
+  .cv-item__meta { margin: 0 0 calc(4 * var(--u)); color: var(--color-text); font-size: max(14px, calc(14 * var(--u))); line-height: 1.4; }
+  .cv-item__name { margin: 0; font-weight: var(--fw-bold); font-size: max(18px, calc(19.5 * var(--u))); line-height: 1.25; }
+  .cv-item__detail { margin: calc(3 * var(--u)) 0 0; color: var(--color-text); font-size: max(16px, calc(16 * var(--u))); line-height: 1.4; }
+  .cv-item__desc { margin: calc(12 * var(--u)) 0 0; font-size: max(16px, calc(15.5 * var(--u))); line-height: 1.5; color: var(--color-text); }
   .cv-item__bullets { margin: calc(10 * var(--u)) 0 0; padding: 0; list-style: none; font-size: max(14px, calc(15.5 * var(--u))); line-height: 1.45; }
   .cv-item__bullets li { position: relative; padding-left: 1.1em; }
   .cv-item__bullets li + li { margin-top: 0.35em; }
@@ -299,7 +299,7 @@ const mobileRows = rowsFor(20.5, 2);
   .cv-contacts { list-style: none; margin: 0; padding: calc(22 * var(--u)) 0 calc(4 * var(--u)) calc(4 * var(--u)); display: grid; gap: calc(12 * var(--u)); }
   .cv-contacts__a {
     display: inline-flex; align-items: center; gap: calc(14 * var(--u)); min-height: 32px;
-    font-weight: var(--fw-regular); font-size: max(14px, calc(16 * var(--u))); line-height: 1.2; text-decoration: none; color: inherit;
+    font-weight: var(--fw-regular); font-size: max(16px, calc(16 * var(--u))); line-height: 1.2; text-decoration: none; color: inherit;
   }
   a.cv-contacts__a .cv-contacts__t { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 300ms var(--ease-standard); }
   a.cv-contacts__a:hover .cv-contacts__t, a.cv-contacts__a:focus-visible .cv-contacts__t { background-size: 100% 1px; }
@@ -322,7 +322,7 @@ const mobileRows = rowsFor(20.5, 2);
   .sk__row + .sk__row { margin-top: var(--gap); }
   .sk__pill {
     flex: none; display: inline-flex; align-items: center; height: var(--rh); padding: 0 calc(16 * var(--u));
-    border: 1px solid var(--color-ink); border-radius: var(--radius-pill); background: transparent;
+    border: var(--pill-line) solid var(--color-ink); border-radius: var(--radius-pill); background: transparent;
     font-weight: var(--fw-medium); font-size: max(13px, calc(14 * var(--u))); line-height: 1; white-space: nowrap;
   }
   .sk__link, .sk__cap { position: relative; height: 1px; background: var(--color-line); }
@@ -350,7 +350,7 @@ const mobileRows = rowsFor(20.5, 2);
   .tools__item { position: relative; display: flex; flex-direction: column; align-items: center; }
   .tools__tile {
     display: grid; place-items: center; width: max(44px, calc(50 * var(--u))); aspect-ratio: 1;
-    border: 1px solid var(--color-ink); border-radius: calc(12 * var(--u)); color: var(--color-ink);
+    border: 1px solid var(--color-ink); border-radius: var(--radius-card-sm); color: var(--color-ink);
     transition: background-color 200ms, color 200ms;
   }
   .tools__tile :global(svg) { width: 52%; height: 52%; }
@@ -402,7 +402,8 @@ const mobileRows = rowsFor(20.5, 2);
     .cv-list { padding-top: 20px; }
     .cv-item + .cv-item { margin-top: 22px; }
     .cv-item__star { left: calc(-22px - 9px); top: 12px; width: 18px; }
-    .cv-item__desc, .cv-item__bullets { font-size: 15px; }
+    .cv-item__desc { margin-top: 8px; }
+    .cv-item__bullets { font-size: 16px; }
     .cv-contacts { padding-top: 18px; gap: 6px; }
     .cv-contacts__a { gap: 12px; min-height: 44px; }
 
