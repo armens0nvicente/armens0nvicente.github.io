@@ -631,6 +631,34 @@ export default {
     "La narrativa sigue un recorrido por el sitio: la dirección, la página de inicio, los proyectos de ilustración e identidad visual y los recursos de accesibilidad.",
   "Quadro do vídeo: página inicial do portfólio em perspectiva, com o título O design deve ter Acessibilidade sobre a ilustração das ondas.":
     "Fotograma del video: la página de inicio del portafolio en perspectiva, con el título O design deve ter Acessibilidade (El diseño debe tener Accesibilidad) sobre la ilustración de las olas.",
+  "Social media":
+    "Redes sociales",
+  "Ygona Moura — Soul":
+    "Ygona Moura — Soul",
+  "Ilustração de Ygona Moura inspirada no universo visual da animação Soul, da Pixar.":
+    "Ilustración de Ygona Moura inspirada en el universo visual de la película animada Soul, de Pixar.",
+  "Desenvolvida no Photoshop, integra meu repertório de experimentações em ilustração digital.":
+    "Desarrollada en Photoshop, forma parte de mi repertorio de experimentos en ilustración digital.",
+  "Ilustração Ygona Moura no estilo de Soul: personagem azul-turquesa de cabelo longo fazendo o sinal de paz com a mão, sobre fundo azul-escuro.":
+    "Ilustración Ygona Moura al estilo de Soul: personaje turquesa de pelo largo haciendo el signo de paz con la mano, sobre fondo azul oscuro.",
+  "Ilustração Ygona Moura no estilo de Soul: personagem azul-turquesa de cabelo longo, sobrancelhas marcadas e óculos de natação na cabeça, sorrindo e fazendo o sinal de paz com a mão, sobre fundo azul-escuro com reflexo no chão.":
+    "Ilustración Ygona Moura al estilo de Soul: personaje turquesa de pelo largo, cejas marcadas y gafas de natación en la cabeza, sonriendo y haciendo el signo de paz con la mano, sobre fondo azul oscuro con reflejo en el suelo.",
+  "Social media — Açaí":
+    "Redes sociales — Açaí",
+  "Design para redes sociais":
+    "Diseño para redes sociales",
+  "Social media / Design para comunicação digital":
+    "Redes sociales / Diseño para comunicación digital",
+  "Posts criados para as redes sociais de uma açaiteria: um anúncio de divulgação e o cardápio com os tamanhos, os preços e as combinações da casa.":
+    "Publicaciones creadas para las redes sociales de una tienda de açaí: un anuncio de difusión y el menú con los tamaños, los precios y las combinaciones de la casa.",
+  "As peças foram desenvolvidas no Photoshop.":
+    "Las piezas se desarrollaron en Photoshop.",
+  "Post Açaí hoje!: dois copos de açaí com frutas e complementos sobre fundo roxo, com folhas de palmeira e o WhatsApp para pedidos.":
+    "Publicación Açaí hoje! (¡Açaí hoy!): dos vasos de açaí con frutas y complementos sobre fondo morado, con hojas de palmera y el WhatsApp para pedidos.",
+  "Post Açaí hoje!: título em amarelo e branco com um emoji no Ç, dois copos de açaí com morango, banana, granola e cereal de chocolate, sobre fundo roxo com folhas de palmeira e o número de WhatsApp.":
+    "Publicación Açaí hoje! (¡Açaí hoy!): título en amarillo y blanco con un emoji en la Ç, dos vasos de açaí con fresa, plátano, granola y cereal de chocolate, sobre fondo morado con hojas de palmera y el número de WhatsApp.",
+  "Cardápio de copos de açaí: tamanhos de 300, 400 e 500 ml por R$ 5, R$ 8 e R$ 10, e as combinações Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca e Sua escolha, ao redor de dois copos de açaí sobre fundo roxo.":
+    "Menú de vasos de açaí: tamaños de 300, 400 y 500 ml por R$ 5, R$ 8 y R$ 10, y las combinaciones Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca y Sua escolha, alrededor de dos vasos de açaí sobre fondo morado.",
   "Mapa — Tabaobi Smart Hotel":
     "Mapa — Tabaobi Smart Hotel",
   "Tabaobi Smart Hotel":

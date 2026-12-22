@@ -76,6 +76,7 @@ export const filters = [
   { id: 'campanhas', label: 'Campanhas' },
   { id: 'eventos', label: 'Eventos' },
   { id: 'motion', label: 'Motion' },
+  { id: 'social-media', label: 'Social media' },
 ] as const;
 export type FilterId = (typeof filters)[number]['id'];
 
@@ -453,6 +454,43 @@ export const projects: Project[] = [
     coverPosition: 'center',
     contentBlocks: [
       { type: 'video', title: 'Vídeo de lançamento do portfólio', src: '/assets/projects/lancamento-portfolio/video.mp4', poster: '/assets/projects/lancamento-portfolio/capa.webp' },
+    ],
+  },
+  {
+    id: 'ygona-moura-soul',
+    title: 'Ygona Moura — Soul',
+    date: '2021-07-07',
+    role: 'Ilustração',
+    category: 'Ilustração digital / Projeto autoral',
+    filters: ['ilustracao'],
+    tools: ['Adobe Photoshop'],
+    description: [
+      'Ilustração de Ygona Moura inspirada no universo visual da animação Soul, da Pixar.',
+      'Desenvolvida no Photoshop, integra meu repertório de experimentações em ilustração digital.',
+    ],
+    cover: { src: '/assets/projects/ygona-moura-soul/capa.webp', alt: 'Ilustração Ygona Moura no estilo de Soul: personagem azul-turquesa de cabelo longo fazendo o sinal de paz com a mão, sobre fundo azul-escuro.', width: 1200, height: 1200 },
+    coverPosition: 'center',
+    gallery: [
+      { src: '/assets/projects/ygona-moura-soul/ilustracao.webp', sm: '/assets/projects/ygona-moura-soul/ilustracao-1400.webp', alt: 'Ilustração Ygona Moura no estilo de Soul: personagem azul-turquesa de cabelo longo, sobrancelhas marcadas e óculos de natação na cabeça, sorrindo e fazendo o sinal de paz com a mão, sobre fundo azul-escuro com reflexo no chão.', width: 1667, height: 1667 },
+    ],
+  },
+  {
+    id: 'social-media-acai-2021',
+    title: 'Social media — Açaí',
+    date: '2021-07-07',
+    role: 'Design para redes sociais',
+    category: 'Social media / Design para comunicação digital',
+    filters: ['social-media'],
+    tools: ['Adobe Photoshop'],
+    description: [
+      'Posts criados para as redes sociais de uma açaiteria: um anúncio de divulgação e o cardápio com os tamanhos, os preços e as combinações da casa.',
+      'As peças foram desenvolvidas no Photoshop.',
+    ],
+    cover: { src: '/assets/projects/social-media-acai-2021/capa.webp', alt: 'Post Açaí hoje!: dois copos de açaí com frutas e complementos sobre fundo roxo, com folhas de palmeira e o WhatsApp para pedidos.', width: 1200, height: 1200 },
+    coverPosition: 'center',
+    gallery: [
+      { src: '/assets/projects/social-media-acai-2021/post.webp', sm: '/assets/projects/social-media-acai-2021/post-1400.webp', alt: 'Post Açaí hoje!: título em amarelo e branco com um emoji no Ç, dois copos de açaí com morango, banana, granola e cereal de chocolate, sobre fundo roxo com folhas de palmeira e o número de WhatsApp.', width: 2000, height: 2000 },
+      { src: '/assets/projects/social-media-acai-2021/cardapio.webp', sm: '/assets/projects/social-media-acai-2021/cardapio-1400.webp', alt: 'Cardápio de copos de açaí: tamanhos de 300, 400 e 500 ml por R$ 5, R$ 8 e R$ 10, e as combinações Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca e Sua escolha, ao redor de dois copos de açaí sobre fundo roxo.', width: 2000, height: 2166 },
     ],
   },
 ];
