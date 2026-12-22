@@ -122,8 +122,7 @@ function render(p: Item) {
   q('[data-pm-title]').textContent = p.title;
   q('[data-pm-desc]').innerHTML = p.description.map((t) => `<p>${esc(t)}</p>`).join('');
   const meta: string[] = [];
-  if (p.client) meta.push(`<div><dt>${ui().client}</dt><dd>${esc(p.client)}</dd></div>`);
-  // "Minha atuação" não aparece mais na ficha (pedido do Armenson, 22/12): a atuação já costuma estar no texto. O dado continua em projects.ts.
+  // "Cliente" e "Minha atuação" não aparecem mais na ficha (pedido do Armenson, 22/12): já costumam estar no texto. Os dados continuam em projects.ts.
   meta.push(`<div><dt>${ui().category}</dt><dd>${esc(p.category)}</dd></div>`);
   if (p.tools?.length) meta.push(`<div><dt>${p.tools.length > 1 ? ui().tools : ui().tool}</dt><dd>${esc(p.tools.join(', ').replace(/, ([^,]*)$/, `${ui().and}$1`))}</dd></div>`);
   q('[data-pm-meta]').innerHTML = meta.join('');
