@@ -2,6 +2,7 @@ import type { Project, ContentBlock, Media } from '../data/projects';
 import type { InfoPage } from '../data/legal';
 import { ui } from '../i18n/client';
 import { contact } from '../config/contact';
+import { openShare } from './share-modal';
 
 /**
  * Modal dos projetos: abre pelo card (clique, toque, Enter/Espaço), fecha pelo X, ESC ou clique fora.
@@ -9,12 +10,13 @@ import { contact } from '../config/contact';
  * Enquanto aberto, a página de fundo não rola e mantém a posição; ao fechar, o foco volta ao card.
  * O conteúdo interno é montado na abertura: imagens internas só são baixadas nessa hora (e em sequência, com lazy).
  */
-type Item = Project & { dateLabel: string };
+type Item = Project & { dateLabel: string; url: string };
 
 const DURATION = 300;
 let dialog: HTMLDialogElement | null = null;
 let opener: HTMLElement | null = null;
 let closing = 0;
+let shown: Item | null = null;
 let projects: Item[] = [];
 let infoPages: InfoPage[] = [];
 
@@ -198,10 +200,21 @@ function lockPage(on: boolean) {
   }
 }
 
+/**
+ * Endereço da barra do navegador: com o projeto aberto, é o link dele; ao fechar, volta ao da página inicial.
+ * (A prévia de aprovação retira data-pm-home: lá os arquivos são soltos e o endereço não pode mudar.)
+ */
+function setAddress(p: Item | null) {
+  const home = dialog!.dataset.pmHome;
+  if (home) history.replaceState(history.state, '', p ? new URL(p.url).pathname : home);
+}
+
 export function openProject(id: string, from?: HTMLElement) {
   const p = projects.find((x) => x.id === id);
   if (!dialog || !p) return;
   render(p);
+  shown = p;
+  setAddress(p);
   show(from);
 }
 
@@ -269,6 +282,8 @@ function onClosed() {
   // para qualquer vídeo que esteja tocando
   dialog!.querySelectorAll('.pb-video iframe, .pb-video video').forEach((v) => v.remove());
   lockPage(false);
+  if (shown) setAddress(null);
+  shown = null;
   opener?.focus({ preventScroll: true });
   opener = null;
 }
@@ -288,6 +303,9 @@ export function initProjectModal() {
     card.addEventListener('focus', pre);
   });
   dialog.querySelector('[data-pm-close]')?.addEventListener('click', closeProject);
+  dialog.querySelector<HTMLElement>('[data-pm-share]')?.addEventListener('click', (e) => {
+    if (shown) openShare({ title: shown.title, url: shown.url }, e.currentTarget as HTMLElement);
+  });
   dialog.addEventListener('close', onClosed);
   // largura do texto mudou (fonte carregou, tela girou): refaz as ligações das pílulas
   let metaW = 0;
@@ -316,4 +334,14 @@ export function initProjectModal() {
     btn.replaceWith(f);
     f.focus();
   });
+  // Endereço próprio do projeto (/projetos/<id>/): já abre com ele. Ao fechar, a pessoa fica na galeria, no card dele.
+  const first = dialog.dataset.pmOpen;
+  if (first) {
+    const card = document.querySelector<HTMLElement>(`[data-project="${first}"]`);
+    openProject(first, card ?? undefined);
+    dialog.addEventListener('close', () => {
+      const target = card?.offsetParent ? card : document.getElementById('projetos');
+      target?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: target === card ? 'center' : 'start' });
+    }, { once: true });
+  }
 }
