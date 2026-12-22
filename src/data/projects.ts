@@ -153,11 +153,12 @@ export const projects: Project[] = [
       'Ilustração criada como homenagem a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.',
       'Feita no Procreate, a peça transforma o reconhecimento ao convidado em uma homenagem visual personalizada, mostrando a ilustração como linguagem também em contextos institucionais e culturais.',
     ],
-    // arquivo recebido em 906 × 1280: usado como capa e no modal, sem conversão
-    cover: { src: '/assets/projects/o-palestrante/ilustracao.jpg', alt: 'Ilustração O palestrante: homem de barba e cabelo escuros, camiseta preta, sentado, sobre fundo verde-água, com a marca Capiva Criativa.', width: 906, height: 1280 },
+    // arquivo recebido em 904 × 1280 (versão nova, 22/12): usado como capa e no modal, sem conversão
+    cover: { src: '/assets/projects/o-palestrante/ilustracao.jpg', alt: 'Ilustração O palestrante: homem de barba e cabelo escuros, camiseta preta, sentado, sobre fundo verde-água, com a marca Capiva Criativa.', width: 904, height: 1280 },
     coverPosition: 'center 15%',
-    gallery: [
-      { src: '/assets/projects/o-palestrante/ilustracao.jpg', alt: 'Ilustração O palestrante: homem de barba e cabelo escuros, camiseta preta, sentado com o braço apoiado no joelho, sobre fundo verde-água de pinceladas soltas, com a marca Capiva Criativa no canto superior direito.', width: 906, height: 1280 },
+    contentBlocks: [
+      { type: 'image', image: { src: '/assets/projects/o-palestrante/ilustracao.jpg', alt: 'Ilustração O palestrante: homem de barba e cabelo escuros, camiseta preta, sentado com o braço apoiado no joelho, sobre fundo verde-água de pinceladas soltas, com a marca Capiva Criativa no canto superior direito.', width: 904, height: 1280 } },
+      { type: 'video', title: 'Timelapse da ilustração O palestrante', src: '/assets/projects/o-palestrante/timelapse.mp4', poster: '/assets/projects/o-palestrante/timelapse-capa.webp', width: 576, height: 816, bg: '#171717' },
     ],
   },
   {
@@ -210,8 +211,9 @@ export const projects: Project[] = [
     cover: { src: '/assets/projects/rihanna/capa.webp', alt: 'Ilustração Rihanna: retrato em close do rosto, com cabelo preto liso, olhos castanhos, batom preto brilhante e fundo preto.', width: 1200, height: 1200 },
     coverPosition: 'center 40%',
     // obra original, sem recorte nem conversão (2048 × 2048)
-    gallery: [
-      { src: '/assets/projects/rihanna/ilustracao.jpg', alt: 'Ilustração Rihanna: retrato em close do rosto entre mechas de cabelo preto liso, com sobrancelhas marcadas, olhos castanhos com sombra rosada, batom preto brilhante e gola escura de textura lustrosa, sobre fundo preto.', width: 2048, height: 2048 },
+    contentBlocks: [
+      { type: 'image', image: { src: '/assets/projects/rihanna/ilustracao.jpg', alt: 'Ilustração Rihanna: retrato em close do rosto entre mechas de cabelo preto liso, com sobrancelhas marcadas, olhos castanhos com sombra rosada, batom preto brilhante e gola escura de textura lustrosa, sobre fundo preto.', width: 2048, height: 2048 } },
+      { type: 'video', title: 'Timelapse da ilustração Rihanna', src: '/assets/projects/rihanna/timelapse.mp4', poster: '/assets/projects/rihanna/timelapse-capa.webp', width: 576, height: 576, bg: '#171717' },
     ],
   },
   {

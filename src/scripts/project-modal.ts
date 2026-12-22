@@ -95,7 +95,8 @@ function block(p: Item, b: ContentBlock): string {
         const tall = (b.height ?? 9) > (b.width ?? 16);
         return `<div class="pb pb-video${tall ? ' pb-video--tall' : ''}"${style(p, b.bg)}><div class="pb-video__frame" style="--ar:${b.width ?? 16} / ${b.height ?? 9}">${frame}</div>${watch}</div>`;
       }
-      return `<div class="pb pb-video"><video controls playsinline preload="none"${b.poster ? ` poster="${esc(b.poster)}"` : ''} src="${esc(b.src ?? '')}" aria-label="${esc(b.title)}"></video></div>`;
+      // vídeo próprio; com width, fica no tamanho original e centralizado (timelapses de 576 px não esticam)
+      return `<div class="pb pb-video${b.width ? ' pb-video--fit' : ''}"${style(p, b.bg)}><video controls playsinline preload="none"${b.width ? ` style="--vw:${b.width}px"` : ''}${b.poster ? ` poster="${esc(b.poster)}"` : ''} src="${esc(b.src ?? '')}" aria-label="${esc(b.title)}"></video></div>`;
     case 'quote': {
       const card = b.card ? `;--q-card:${esc(color(p, b.card))}` : '';
       const acc = b.accent ? `;--q-acc:${esc(color(p, b.accent))}` : '';
