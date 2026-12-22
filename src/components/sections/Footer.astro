@@ -32,8 +32,9 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
       <p class="foot__sub" {...m('fade-up', { 'data-m-start': 'clamp(top 99%)', 'data-m-end': 'clamp(top 82%)' })}>{t(lang, 'Novos projetos, oportunidades e boas conexões.')}</p>
       <div {...m('fade-up', { 'data-m-end': 'clamp(top 84%)' })}>
         <a class="foot__btn" href={contact.mailto}>
+          <svg class="foot__btn-star" viewBox="0 0 96 107" aria-hidden="true" focusable="false"><path d="M48 0C53 34 62 46 96 53.5C62 61 53 73 48 107C43 73 34 61 0 53.5C34 46 43 34 48 0Z" /></svg>
           <span>{t(lang, 'Entre em contato')}</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
+          <span class="foot__btn-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M12 5l7 7-7 7" /></svg></span>
           <span class="visually-hidden">{t(lang, ' (abre as opções de contato)')}</span>
         </a>
       </div>
@@ -111,24 +112,35 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
   /* ---------- Chamada para contato ---------- */
   .foot__cta { text-align: center; scroll-margin-top: 80px; }
   .foot__title {
-    margin: 0; font-weight: var(--fw-bold); font-size: clamp(34px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.01em;
+    margin: 0; font-weight: var(--fw-bold); font-size: clamp(48px, 4.4vw, 88px); line-height: 1.05; letter-spacing: -0.01em;
   }
-  .foot__sub { margin: 16px 0 0; color: #bdbdbd; font-weight: var(--fw-light); font-size: clamp(16px, 1.35vw, 20px); line-height: 1.45; }
+  .foot__sub { margin: 16px 0 0; color: var(--color-paper); font-size: clamp(16px, 1.35vw, 24px); line-height: 1.5; }
+  /* Pílula luminosa (elemento assinatura do manual): só sobre Tinta e uma única vez na página.
+     Altura = --h; contorno de 1,5 px em Branco a 30% com reflexo no topo; halo branco desfocado em 70% da altura;
+     ponto de luz no terço superior; estrela, texto Light e botão circular Grafite com seta. */
   .foot__btn {
-    display: inline-flex; align-items: center; gap: 10px; margin-top: 32px;
-    height: 52px; padding: 0 26px; border: 1px solid rgb(255 255 255 / 0.85); border-radius: var(--radius-pill);
-    background: transparent; color: #fff; text-decoration: none;
-    font-family: var(--font-sans); font-weight: var(--fw-bold); font-size: 15px; line-height: 1;
-    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
-    -webkit-tap-highlight-color: transparent;
+    --h: 64px;
+    position: relative; display: inline-flex; align-items: center; gap: 16px; margin-top: 40px;
+    height: var(--h); padding: 0 11px 0 26px; border: var(--pill-line) solid rgb(255 255 255 / 0.3); border-radius: var(--radius-pill);
+    background: linear-gradient(rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+    box-shadow: 0 0 calc(var(--h) * 0.7) rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.3);
+    color: var(--color-white); text-decoration: none;
+    font-family: var(--font-sans); font-weight: var(--fw-light); font-size: 22px; line-height: 1;
+    transition: border-color 300ms ease; -webkit-tap-highlight-color: transparent;
   }
-  .foot__btn svg {
-    width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  .foot__btn-star { flex: none; width: 16px; height: 18px; fill: currentColor; }
+  .foot__btn-go {
+    flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-left: 20px; border-radius: 50%;
+    background: var(--color-graphite); color: var(--color-white); transition: background-color 300ms ease, color 300ms ease;
+  }
+  .foot__btn-go svg {
+    width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .foot__btn:hover, .foot__btn:focus-visible { background: #fff; color: #171717; border-color: #fff; }
-  .foot__btn:hover svg, .foot__btn:focus-visible svg { transform: translate(3px, -3px); }
-  .foot__btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .foot__btn:hover, .foot__btn:focus-visible { border-color: rgb(255 255 255 / 0.7); }
+  .foot__btn:hover .foot__btn-go, .foot__btn:focus-visible .foot__btn-go { background: var(--color-white); color: var(--color-ink); }
+  .foot__btn:hover .foot__btn-go svg, .foot__btn:focus-visible .foot__btn-go svg { transform: translateX(2px); }
+  .foot__btn:focus-visible { outline: 2px solid var(--color-white); outline-offset: 4px; border-radius: var(--radius-pill); }
 
   /* ---------- Linhas ---------- */
   .foot__rule { margin: clamp(64px, calc(80 * var(--u)), 104px) 0 clamp(44px, calc(56 * var(--u)), 72px); border: 0; border-top: 1px solid rgb(255 255 255 / 0.16); }
@@ -137,16 +149,16 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
   /* ---------- Três colunas ---------- */
   .foot__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
   .foot__logo { display: block; width: clamp(240px, calc(300 * var(--u)), 360px); height: auto; }
-  .foot__sign { margin: 18px 0 0; color: #bdbdbd; font-size: 14px; line-height: 1.5; max-width: 30ch; }
+  .foot__sign { margin: 18px 0 0; color: var(--color-paper); font-size: 16px; line-height: 1.5; max-width: 30ch; }
   .foot__h {
-    margin: 0 0 18px; color: #9a9a9a; font-weight: var(--fw-medium); font-size: 12px;
-    letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.2;
+    margin: 0 0 18px; color: var(--color-gray); font-weight: var(--fw-medium); font-size: 14px;
+    letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.2;
   }
   .foot__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .foot__list li { display: flex; }
   .foot__link {
     display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 0;
-    border: 0; background: none; color: #e6e6e6; text-decoration: none; cursor: pointer;
+    border: 0; background: none; color: var(--color-paper); text-decoration: none; cursor: pointer;
     font-family: var(--font-sans); font-size: 16px; line-height: 1.3; text-align: left;
     transition: color 260ms ease; -webkit-tap-highlight-color: transparent;
   }
@@ -161,19 +173,19 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
   .foot__link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 2px; }
   .foot__link svg, .foot__place svg {
     flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6;
-    stroke-linecap: round; stroke-linejoin: round; color: #9a9a9a; transition: color 260ms ease;
+    stroke-linecap: round; stroke-linejoin: round; color: var(--color-gray); transition: color 260ms ease;
   }
   .foot__link:hover svg, .foot__link:focus-visible svg { color: #fff; }
-  .foot__place { display: flex; align-items: center; gap: 10px; min-height: 36px; color: #bdbdbd; font-size: 16px; line-height: 1.3; }
+  .foot__place { display: flex; align-items: center; gap: 10px; min-height: 36px; color: var(--color-paper); font-size: 16px; line-height: 1.3; }
 
   /* ---------- Barra inferior ---------- */
   .foot__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
-  .foot__copy { margin: 0; color: #9a9a9a; font-size: 13px; line-height: 1.4; }
+  .foot__copy { margin: 0; color: var(--color-gray); font-size: 13px; line-height: 1.4; }
   .foot__legalid { display: flex; flex-direction: column; gap: 4px; }
   .foot__cnpj { font-variant-numeric: tabular-nums; }
   .foot__cnpj > span { white-space: nowrap; }
   .foot__legal { display: flex; align-items: center; gap: 8px 24px; flex-wrap: wrap; }
-  .foot__link--sm { font-size: 13px; color: #bdbdbd; min-height: 40px; }
+  .foot__link--sm { font-size: 13px; color: var(--color-paper); min-height: 40px; }
   .foot__top {
     flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-left: 4px;
     border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; color: #fff;
@@ -192,7 +204,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
   /* ---------- Celular: composição própria ---------- */
   @media (max-width: 767px) {
     .foot__wrap { width: auto; margin-inline: 16px; padding-top: 72px; padding-bottom: 20px; }
-    .foot__btn { height: 50px; }
+    .foot__btn { --h: 60px; font-size: 18px; }
     .foot__rule { margin: 56px 0 40px; }
     .foot__id { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 8px; }
     .foot__logo { width: 250px; }

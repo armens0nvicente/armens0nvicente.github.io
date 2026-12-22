@@ -6,9 +6,12 @@ Portfólio autoral, responsivo e acessível. O site deve reproduzir fielmente a 
 ## Regras permanentes
 - Nunca alterar identidade visual, textos aprovados ou ilustrações sem autorização.
 - Não inventar projetos, recomendações, contatos, métricas ou fotos.
-- Sem gradientes coloridos, neon, glassmorphism, sombras, cards genéricos, badges ou ícones extras.
-- Preto de fundos escuros: sempre `#171717`.
-- Fontes: usar só os arquivos originais (Metropolis 300/400/500/700, Hunters, Vellago). `font-synthesis: none`.
+- Referência visual: Manual de Identidade Visual Vicente Designer, versão 2026 (PDF em `assets-recebidos/identidade/` nos arquivos do projeto). Vale sobre regras visuais antigas.
+- Cores: só Tinta `#171717`, Grafite `#3F3F3F`, Cinza `#818181`, Papel `#F3F3F3`, Branco. Fundos escuros sempre `#171717`. Legenda em fundo claro usa Grafite (Cinza não chega a 4,5:1).
+- Fonte: só Metropolis (300/400/500/700/800). Stay With Me existe apenas dentro da logomarca. `font-synthesis: none`.
+- Sobretítulo: Medium, caixa alta, espaço 0.2em, 14–18 px. Título: Bold, 48–88 px, ponto final. Texto: Regular, 16–24 px, entrelinha 1.5, Grafite.
+- Logomarca horizontal com no mínimo 160 px. Pílulas sempre 100% arredondadas, contorno de 1,5 px. Cards: Branco, borda sutil de 1 px, raio 18 px (menores 12 px).
+- Pílula luminosa: só sobre Tinta e uma vez por página (botão de contato do rodapé). Fora ela: sem brilhos, sombras, gradientes coloridos, glassmorphism, badges ou ícones extras.
 - Placeholders sempre marcados como `[PLACEHOLDER]`.
 - Trabalhar por fases; cada fase aguarda aprovação.
 

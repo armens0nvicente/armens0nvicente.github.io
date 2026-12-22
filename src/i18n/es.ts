@@ -135,8 +135,8 @@ export default {
     "Experiencia",
   "Habilidades":
     "Habilidades",
-  "Portfolio — Armenson Vicente, com ondas desenhadas em traço.":
-    "Portfolio — Armenson Vicente, con olas dibujadas en trazo.",
+  "Logomarca Vicente Designer sobre papel, com ondas desenhadas em traço.":
+    "Logotipo Vicente Designer sobre papel, con olas dibujadas en línea.",
   "Controle de texto":
     "Control de texto",
   "Tamanho do texto":
@@ -853,4 +853,68 @@ export default {
     "Quienes ya trabajaron conmigo.",
   "Retrato de Armenson Vicente sorrindo, de óculos, com a mão apoiada no queixo.":
     "Retrato de Armenson Vicente sonriendo, con gafas y la mano apoyada en la barbilla.",
+  "Vicente Designer — Identidade visual":
+    "Vicente Designer — Identidad visual",
+  "Identidade visual":
+    "Identidad visual",
+  "Branding / Identidade visual / Projeto autoral":
+    "Branding / Identidad visual / Proyecto personal",
+  "Identidade visual da minha marca pessoal, Vicente Designer, reunida em um manual que orienta o uso da marca em aplicações digitais e impressas, incluindo este portfólio.":
+    "Identidad visual de mi marca personal, Vicente Designer, reunida en un manual que orienta el uso de la marca en aplicaciones digitales e impresas, incluido este portafolio.",
+  "O desafio foi equilibrar o lado humano e bem-humorado da ilustração com o rigor de quem pensa comunicação para marcas e instituições, em um sistema com contraste e leitura em qualquer meio.":
+    "El desafío fue equilibrar el lado humano y con buen humor de la ilustración con el rigor de quien piensa la comunicación para marcas e instituciones, en un sistema con contraste y legibilidad en cualquier medio.",
+  "Capa do manual de identidade visual: assinatura Vicente Designer em branco sobre foto em preto e branco do Recife, com rio, prédios e escultura.":
+    "Portada del manual de identidad visual: firma Vicente Designer en blanco sobre una foto en blanco y negro de Recife, con río, edificios y escultura.",
+  "Conceito da marca: estrela preta de quatro pontas com a frase design que inclui, ao lado do texto de apresentação.":
+    "Concepto de la marca: estrella negra de cuatro puntas con la frase “design que inclui” (diseño que incluye), junto al texto de presentación.",
+  "Assinatura Vicente Designer em duas versões: em branco sobre fundo preto e em preto sobre textura de papel.":
+    "Firma Vicente Designer en dos versiones: en blanco sobre fondo negro y en negro sobre textura de papel.",
+  "Construção da marca: assinatura sobre malha modular, com 18x de largura por 6x de altura.":
+    "Construcción de la marca: firma sobre una cuadrícula modular, con 18x de ancho por 6x de alto.",
+  "Versões da marca: horizontal, vertical e símbolo, com as reduções mínimas de cada uma.":
+    "Versiones de la marca: horizontal, vertical y símbolo, con la reducción mínima de cada una.",
+  "Paleta de cores: Tinta #171717, Grafite #3F3F3F, Cinza #818181, Papel #F3F3F3 e Branco #FFFFFF.":
+    "Paleta de colores: Tinta #171717, Grafite #3F3F3F, Cinza #818181, Papel #F3F3F3 y Branco #FFFFFF.",
+  "Tipografia: família Metropolis nos pesos Light, Regular, Medium, Bold e ExtraBold.":
+    "Tipografía: familia Metropolis en los pesos Light, Regular, Medium, Bold y ExtraBold.",
+  "Adesivo do retrato ilustrado sobre foto em preto e branco de uma rua histórica do Recife.":
+    "Pegatina del retrato ilustrado sobre una foto en blanco y negro de una calle histórica de Recife.",
+  "Adesivos de Saturno sorridente e de estrela sobre fotos em preto e branco de construções do Recife.":
+    "Pegatinas de un Saturno sonriente y de una estrella sobre fotos en blanco y negro de edificios de Recife.",
+  "Elementos de apoio: ilustração de ondas em traço, estrela de quatro pontas, adesivos e textura de papel.":
+    "Elementos de apoyo: ilustración de olas en línea, estrella de cuatro puntas, pegatinas y textura de papel.",
+  "Componentes: botões e tags em pílula, cards, linhas divisórias e padrão de título.":
+    "Componentes: botones y etiquetas en píldora, tarjetas, líneas divisorias y patrón de título.",
+  "Pílula luminosa: endereço www.souvicente.com.br em uma cápsula com brilho suave sobre fundo preto.":
+    "Píldora luminosa: la dirección www.souvicente.com.br en una cápsula con brillo suave sobre fondo negro.",
+  "Abertura das aplicações: notebook com a página inicial do portfólio.":
+    "Apertura de las aplicaciones: portátil con la página de inicio del portafolio.",
+  "Aplicações em redes sociais: dois posts e um story com a identidade Vicente.":
+    "Aplicaciones en redes sociales: dos publicaciones y una historia con la identidad Vicente.",
+  "Encerramento do manual: Obrigado, com o retrato ilustrado e o endereço do site.":
+    "Cierre del manual: “Obrigado” (gracias), con el retrato ilustrado y la dirección del sitio.",
+  "Sumário do manual, com as seções e os números das páginas.":
+    "Índice del manual, con las secciones y los números de página.",
+  "A essência da marca: assinatura Vicente Designer, texto de apresentação e retrato de Armenson Vicente em moldura oval.":
+    "La esencia de la marca: firma Vicente Designer, texto de presentación y retrato de Armenson Vicente en un marco ovalado.",
+  "Tom de voz: próximo, claro, criativo e inclusivo.":
+    "Tono de voz: cercano, claro, creativo e inclusivo.",
+  "Entendendo o logotipo: assinatura completa com símbolo, logotipo e tagline identificados.":
+    "Entender el logotipo: firma completa con el símbolo, el logotipo y el eslogan señalados.",
+  "Margem de segurança: área livre ao redor das versões horizontal, vertical e símbolo.":
+    "Margen de seguridad: área libre alrededor de las versiones horizontal, vertical y símbolo.",
+  "A marca em cores: combinações aprovadas da assinatura sobre fundos claros, escuros e foto.":
+    "La marca en colores: combinaciones aprobadas de la firma sobre fondos claros, oscuros y foto.",
+  "Uso incorreto das cores: exemplos da assinatura com baixo contraste ou fora da paleta.":
+    "Uso incorrecto de los colores: ejemplos de la firma con bajo contraste o fuera de la paleta.",
+  "Aplicações proibidas: exemplos da assinatura distorcida, rotacionada, espelhada e com efeitos.":
+    "Aplicaciones prohibidas: ejemplos de la firma distorsionada, rotada, reflejada y con efectos.",
+  "Hierarquia tipográfica: níveis de texto com pesos e tamanhos para digital e impresso.":
+    "Jerarquía tipográfica: niveles de texto con pesos y tamaños para digital e impreso.",
+  "Aplicação em papelaria: caderno claro com a assinatura e as ondas em traço, cartão de visita preto e caneta.":
+    "Aplicación en papelería: cuaderno claro con la firma y las olas en línea, tarjeta de visita negra y bolígrafo.",
+  "Aplicações em objetos: caneca preta com o retrato ilustrado e carimbo de madeira com o símbolo.":
+    "Aplicaciones en objetos: taza negra con el retrato ilustrado y sello de madera con el símbolo.",
+  "Aplicações em camisetas: retrato ilustrado no peito e ilustração das ondas nas costas.":
+    "Aplicaciones en camisetas: retrato ilustrado en el pecho e ilustración de las olas en la espalda.",
 } as Record<string, string>;
