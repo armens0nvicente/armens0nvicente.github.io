@@ -509,7 +509,7 @@ export const projects: Project[] = [
       'Identidade visual da minha marca pessoal, Vicente Designer, reunida em um manual que orienta o uso da marca em aplicações digitais e impressas, incluindo este portfólio.',
       'O desafio foi equilibrar o lado humano e bem-humorado da ilustração com o rigor de quem pensa comunicação para marcas e instituições, em um sistema com contraste e leitura em qualquer meio.',
     ],
-    cover: { src: '/assets/projects/vicente-designer/capa.webp', alt: 'Capa do manual de identidade visual: assinatura Vicente Designer em branco sobre foto em preto e branco do Recife, com rio, prédios e escultura.', width: 1400, height: 788 },
+    cover: { src: '/assets/projects/vicente-designer/capa.webp', alt: 'Adesivo do retrato ilustrado sobre foto em preto e branco de uma rua histórica do Recife.', width: 1400, height: 1027 },
     coverPosition: 'center',
     // manual completo (versão 2026): as 27 páginas, na ordem original (pedido do Armenson, 22/12)
     contentBlocks: [
