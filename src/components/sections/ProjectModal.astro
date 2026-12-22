@@ -7,7 +7,8 @@
  */
 import { visibleProjects } from '../../data/projects';
 import { infoPages } from '../../data/legal';
-import { langOf, t, tr, formatDate } from '../../i18n';
+import ShareModal from './ShareModal.astro';
+import { langOf, path, t, tr, formatDate } from '../../i18n';
 const lang = langOf(Astro.url);
 import { profile } from '../../data/profile';
 import { existsSync } from 'node:fs';
@@ -26,15 +27,18 @@ const withSmall = (v: unknown): unknown => {
   }
   return v;
 };
-interface Props { projects?: boolean; }
+interface Props { projects?: boolean; open?: string; }
 // projects={false}: páginas sem galeria (Currículo) usam o modal só para Privacidade/Acessibilidade
-const { projects: withProjects = true } = Astro.props;
-const data = tr(lang, withProjects ? visibleProjects() : []).map((p) => withSmall({ ...p, dateLabel: formatDate(p.date, lang) }));
+// open: projeto que já abre com a página (endereço próprio, /projetos/<id>/)
+const { projects: withProjects = true, open } = Astro.props;
+const projectUrl = (id: string) => new URL(path(lang, `/projetos/${id}/`), Astro.site).href;
+const data = tr(lang, withProjects ? visibleProjects() : []).map((p) => withSmall({ ...p, dateLabel: formatDate(p.date, lang), url: projectUrl(p.id) }));
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 // Política de Privacidade e Acessibilidade, já no idioma da página
 const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
 ---
-<dialog id="project-modal" class="pm" aria-labelledby="pm-title" data-pm data-star="/assets/illustrations/star.png">
+<dialog id="project-modal" class="pm" aria-labelledby="pm-title" data-pm data-star="/assets/illustrations/star.png"
+  data-pm-open={open} data-pm-home={withProjects ? path(lang, '/') : undefined}>
   <article class="pm__box" data-pm-box>
     <header class="pm__head">
       <img class="pm__avatar" src="/assets/images/avatar.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
@@ -42,6 +46,11 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
         <p class="pm__name">{profile.name}</p>
         <p class="pm__date"><time data-pm-date></time></p>
       </div>
+      {withProjects && (
+        <button type="button" class="pm__close pm__share" data-pm-share aria-haspopup="dialog" aria-label={t(lang, 'Compartilhar projeto')} title={t(lang, 'Compartilhar projeto')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7" /></svg>
+        </button>
+      )}
       <button type="button" class="pm__close" data-pm-close aria-label={t(lang, 'Fechar projeto')}>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
@@ -60,6 +69,7 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
     </div>
   </article>
 </dialog>
+{withProjects && <ShareModal />}
 <script is:inline type="application/json" id="project-data" set:html={json}></script>
 <script is:inline type="application/json" id="info-data" set:html={info}></script>
 
@@ -117,7 +127,9 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   }
   .pm__close:hover { background: rgb(23 23 23 / 0.07); }
   .pm__close:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
-  .pm__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .pm__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pm__share { margin-right: -12px; }
+  .pm--info .pm__share { display: none; }
 
   /* ---------- Área das imagens (4:5, rolagem vertical) ---------- */
   .pm__media { position: relative; min-width: 0; min-height: 0; background: #171717; }

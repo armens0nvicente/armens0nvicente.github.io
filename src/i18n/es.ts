@@ -917,4 +917,14 @@ export default {
     "Aplicaciones en objetos: taza negra con el retrato ilustrado y sello de madera con el símbolo.",
   "Aplicações em camisetas: retrato ilustrado no peito e ilustração das ondas nas costas.":
     "Aplicaciones en camisetas: retrato ilustrado en el pecho e ilustración de las olas en la espalda.",
+  "Compartilhar projeto":
+    "Compartir proyecto",
+  "Link copiado":
+    "Enlace copiado",
+  "Copiar link":
+    "Copiar enlace",
+  "Copia o link para você colar no Instagram":
+    "Copia el enlace para que lo pegues en Instagram",
+  "Mais opções":
+    "Más opciones",
 } as Record<string, string>;

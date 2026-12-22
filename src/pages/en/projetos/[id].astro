@@ -1,0 +1,7 @@
+---
+// Endereço próprio de cada projeto (en): abre a página inicial já com o projeto aberto (link de compartilhamento).
+import HomePage from '../../../components/pages/HomePage.astro';
+import { visibleProjects } from '../../../data/projects';
+export const getStaticPaths = () => visibleProjects().map((p) => ({ params: { id: p.id } }));
+---
+<HomePage project={Astro.params.id} />

@@ -4,6 +4,8 @@ import { existsSync } from 'node:fs';
 import { filters as filtersPt, visibleProjects, previewDemo } from '../../data/projects';
 import { langOf, t, tr } from '../../i18n';
 const lang = langOf(Astro.url);
+interface Props { project?: string; } // projeto que já abre com a página
+const { project } = Astro.props;
 const filters = tr(lang, filtersPt);
 // Versão leve da capa (640 px, "-640.webp" ao lado do arquivo): o card mostra no máximo ~620 px,
 // então o navegador baixa e decodifica bem menos durante a rolagem. Sem ela, usa só a capa original.
@@ -67,7 +69,7 @@ const usedFilters = filters.filter((f) => items.some((p) => p.filters.includes(f
       {[0, 1, 2].map(() => <img src="/assets/illustrations/star.png" alt="" width="96" height="107" loading="lazy" />)}
     </div>
   </div>
-  <ProjectModal />
+  <ProjectModal open={project} />
 </section>
 
 <style>

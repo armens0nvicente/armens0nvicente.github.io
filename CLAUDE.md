@@ -30,6 +30,7 @@ Astro + TypeScript + CSS próprio. GSAP só para a timeline da abertura e desenh
 - Projetos: `src/data/projects.ts` (ordem, categorias, capa, `published`, `route` só quando a página existir).
 - Sobre mim: `src/data/profile.ts`.
 - Idiomas (16/12): PT em `/`, EN em `/en/`, ES em `/es/`. Textos continuam em português nos arquivos de dados; traduções em `src/i18n/en.ts` e `es.ts` ("texto PT": "tradução"), textos dos scripts em `src/i18n/client.ts`. Mudou um texto PT? Atualize a chave nos dois arquivos (o build avisa "[i18n] sem tradução").
+- Links de projeto (22/12): cada projeto tem `/projetos/<id>/` (e `/en/`, `/es/`), que abre a página inicial com ele aberto; imagem da prévia do link gerada da capa em `src/pages/compartilhar/[id].jpg.ts`. Não mude o `id` de um projeto publicado: quebra links já compartilhados.
 
 ## Comandos
 `npm install` · `npm run dev` · `npm run build` (saída em `dist/`).

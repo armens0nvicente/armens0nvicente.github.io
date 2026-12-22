@@ -917,4 +917,14 @@ export default {
     "Object applications: black mug with the illustrated portrait and wooden stamp with the symbol.",
   "Aplicações em camisetas: retrato ilustrado no peito e ilustração das ondas nas costas.":
     "T-shirt applications: illustrated portrait on the chest and wave illustration on the back.",
+  "Compartilhar projeto":
+    "Share project",
+  "Link copiado":
+    "Link copied",
+  "Copiar link":
+    "Copy link",
+  "Copia o link para você colar no Instagram":
+    "Copies the link for you to paste on Instagram",
+  "Mais opções":
+    "More options",
 } as Record<string, string>;

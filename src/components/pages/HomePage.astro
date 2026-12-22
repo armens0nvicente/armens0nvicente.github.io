@@ -7,14 +7,22 @@ import ProjectsGallery from '../sections/ProjectsGallery.astro';
 import Testimonials from '../sections/Testimonials.astro';
 import Footer from '../sections/Footer.astro';
 import SiteNav from '../sections/SiteNav.astro';
-import { langOf, t } from '../../i18n';
+import { langOf, t, tr } from '../../i18n';
+import { projects } from '../../data/projects';
 const lang = langOf(Astro.url);
+// project: endereço próprio de um projeto (/projetos/<id>/). A página abre com ele na tela, sem a abertura,
+// e o título, o texto e a imagem da prévia do link (WhatsApp, LinkedIn...) são os do projeto.
+interface Props { project?: string; }
+const { project } = Astro.props;
+const found = projects.find((p) => p.id === project);
+const shared = found && tr(lang, found);
 
 ---
 <BaseLayout
-  title={t(lang, 'Armenson Vicente — Portfólio')}
-  description={t(lang, 'Portfólio de Armenson Vicente, designer gráfico e ilustrador.')}
-  intro
+  title={shared ? `${shared.title} | Armenson Vicente` : t(lang, 'Armenson Vicente — Portfólio')}
+  description={shared ? shared.description[0] : t(lang, 'Portfólio de Armenson Vicente, designer gráfico e ilustrador.')}
+  image={shared?.cover && { src: `/compartilhar/${shared.id}.jpg`, alt: shared.cover.alt }}
+  intro={!shared}
 >
   <SplashScreen />
   <a class="skip-link" href="#conteudo">{t(lang, 'Pular para o conteúdo principal')}</a>
@@ -22,7 +30,7 @@ const lang = langOf(Astro.url);
   <main id="conteudo" tabindex="-1">
     <Hero />
     <About />
-    <ProjectsGallery />
+    <ProjectsGallery project={project} />
     <Testimonials />
   </main>
   <Footer />
@@ -36,6 +44,7 @@ const lang = langOf(Astro.url);
   import { initMotion } from '../../scripts/motion';
   import { initHeroAmbient } from '../../scripts/hero-ambient';
   import { initProjectModal } from '../../scripts/project-modal';
+  import { initShareModal } from '../../scripts/share-modal';
   import { initTestimonials } from '../../scripts/testimonials';
   import { initFooter } from '../../scripts/footer';
   import { initSiteNav } from '../../scripts/site-nav';
@@ -43,6 +52,7 @@ const lang = langOf(Astro.url);
   initButtons();
   initAbout();
   initGallery();
+  initShareModal();
   initProjectModal();
   initTestimonials();
   initFooter();
