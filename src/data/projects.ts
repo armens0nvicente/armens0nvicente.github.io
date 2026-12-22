@@ -117,8 +117,9 @@ export const projects: Project[] = [
     cover: { src: '/assets/projects/leeches/capa.webp', alt: 'Ilustração LEECHES: duas flores brancas pendentes, como campânulas, em uma floresta de folhas grandes, toda em tons de azul profundo.', width: 1200, height: 1200 },
     coverPosition: 'center 45%',
     // obra original, sem recorte nem conversão (2048 × 2048)
-    gallery: [
-      { src: '/assets/projects/leeches/ilustracao.jpg', alt: 'Ilustração LEECHES: duas flores brancas pendentes nascem de uma pequena rocha cercada por água, entre folhas enormes de uma floresta noturna em tons de azul.', width: 2048, height: 2048 },
+    contentBlocks: [
+      { type: 'image', image: { src: '/assets/projects/leeches/ilustracao.jpg', alt: 'Ilustração LEECHES: duas flores brancas pendentes nascem de uma pequena rocha cercada por água, entre folhas enormes de uma floresta noturna em tons de azul.', width: 2048, height: 2048 } },
+      { type: 'video', title: 'Timelapse da ilustração LEECHES', src: '/assets/projects/leeches/timelapse.mp4', poster: '/assets/projects/leeches/timelapse-capa.webp', width: 576, height: 576, bg: '#171717' },
     ],
   },
   {

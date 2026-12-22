@@ -661,6 +661,8 @@ export default {
     "Publicación Açaí hoje! (¡Açaí hoy!): título en amarillo y blanco con un emoji en la Ç, dos vasos de açaí con fresa, plátano, granola y cereal de chocolate, sobre fondo morado con hojas de palmera y el número de WhatsApp.",
   "Cardápio de copos de açaí: tamanhos de 300, 400 e 500 ml por R$ 5, R$ 8 e R$ 10, e as combinações Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca e Sua escolha, ao redor de dois copos de açaí sobre fundo roxo.":
     "Menú de vasos de açaí: tamaños de 300, 400 y 500 ml por R$ 5, R$ 8 y R$ 10, y las combinaciones Granulado, Tradicional, Fit, Puro, Top Frutas, Tropical, Paçoca y Sua escolha, alrededor de dos vasos de açaí sobre fondo morado.",
+  "Timelapse da ilustração LEECHES":
+    "Timelapse de la ilustración LEECHES",
   "Timelapse da ilustração Rihanna":
     "Timelapse de la ilustración Rihanna",
   "Timelapse da ilustração O palestrante":
