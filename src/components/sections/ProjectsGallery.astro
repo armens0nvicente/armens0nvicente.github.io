@@ -13,7 +13,7 @@ const small = (src: string) => {
   const s = src.replace(/\.\w+$/, '-640.webp');
   return existsSync(`public${s}`) ? s : null;
 };
-const SIZES = '(max-width: 639px) calc(100vw - 32px), (max-width: 999px) 46vw, 30vw';
+const SIZES = '(max-width: 639px) calc(100vw - 32px), (max-width: 1249px) 42vw, (max-width: 1699px) 28vw, 400px';
 import ProjectModal from './ProjectModal.astro';
 const items = tr(lang, visibleProjects());
 const usedFilters = filters.filter((f) => items.some((p) => p.filters.includes(f.id)));
@@ -160,8 +160,13 @@ const usedFilters = filters.filter((f) => items.some((p) => p.filters.includes(f
   .gallery__end::after { margin-left: 10px; }
   .gallery__end img { width: 16px; height: auto; }
 
-  /* tablet: 2 por linha; celular: 1 */
-  @media (max-width: 999px) {
+  /* Projetos por linha acompanham o tamanho da tela e o zoom (o zoom muda a largura que o navegador informa):
+     até 639 px: 1 · até 1249: 2 · até 1699: 3 · 1700: 4 · 2250: 5 · 3000: 6.
+     Acima de 1920 px o conteúdo não alarga mais (--content-w), por isso só a quantidade aumenta. */
+  @media (min-width: 1700px) { .gallery__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 2250px) { .gallery__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 3000px) { .gallery__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (max-width: 1249px) {
     .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
