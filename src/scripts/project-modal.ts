@@ -160,9 +160,6 @@ function render(p: Item) {
   content.innerHTML = slides.map((sl) => `<div class="pm-slide${sl.media ? ' pm-slide--media' : ''}"${style(p, sl.bg)}>${sl.html}</div>`).join('');
   content.classList.toggle('is-single', slides.length < 2);
   q('[data-pm-media]').hidden = false;
-  content.scrollTop = 0;
-  q('[data-pm-intro]').scrollTop = 0;
-  q('[data-pm-scroll]').scrollTop = 0;
 }
 
 /**
@@ -242,8 +239,6 @@ export function openInfo(id: string, from?: HTMLElement) {
   content.removeAttribute('style');
   content.innerHTML = '';
   q('[data-pm-media]').hidden = true;
-  q('[data-pm-scroll]').scrollTop = 0;
-  q('[data-pm-intro]').scrollTop = 0;
   show(from);
 }
 
@@ -258,6 +253,9 @@ function show(from?: HTMLElement) {
     lockPage(true);
     dialog.showModal();
   }
+  // sempre no topo. Só funciona com o modal já visível: fechado (display: none), o navegador ignora
+  // o scrollTop e, ao reabrir, devolve a rolagem do projeto anterior
+  dialog.querySelectorAll('[data-pm-content], [data-pm-intro], [data-pm-scroll]').forEach((el) => { el.scrollTop = 0; });
   dialog.querySelector<HTMLElement>('[data-pm-close]')?.focus({ preventScroll: true });
   fixChips();
   requestAnimationFrame(() => requestAnimationFrame(() => dialog!.classList.add('is-open')));
