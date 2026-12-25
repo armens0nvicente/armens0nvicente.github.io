@@ -45,7 +45,7 @@ const usedFilters = filters.filter((f) => items.some((p) => p.filters.includes(f
             <button type="button" class="work__link" data-project={p.id} aria-haspopup="dialog" aria-controls="project-modal">
               <span class="work__media">
                 {p.cover
-                  ? <img src={p.cover.src} srcset={small(p.cover.src) ? `${small(p.cover.src)} 640w, ${p.cover.src} ${p.cover.width}w` : undefined}
+                  ? <img draggable="false" src={p.cover.src} srcset={small(p.cover.src) ? `${small(p.cover.src)} 640w, ${p.cover.src} ${p.cover.width}w` : undefined}
                       sizes={small(p.cover.src) ? SIZES : undefined}
                       alt={p.cover.alt} width={p.cover.width} height={p.cover.height} loading="lazy" decoding="async"
                       style={p.coverPosition ? `object-position: ${p.coverPosition}` : undefined} />
@@ -117,6 +117,8 @@ const usedFilters = filters.filter((f) => items.some((p) => p.filters.includes(f
     border: 1px solid var(--color-hairline); border-radius: var(--radius-card); background: var(--color-white);
     transition: border-color 260ms ease;
     color: inherit; font: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    /* mexer um pouco o mouse durante o clique não pode virar "arrastar a imagem": o projeto deixava de abrir */
+    user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
   }
   .work__link:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; border-radius: var(--radius-card); }
   .work__link:hover { border-color: rgb(23 23 23 / 0.4); }
