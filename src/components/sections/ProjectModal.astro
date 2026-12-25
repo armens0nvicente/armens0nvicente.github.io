@@ -1,7 +1,7 @@
 ---
 /**
  * Modal dos projetos (um só, reaproveitado por todos os cards).
- * Estrutura externa fixa (autor e X em cima, apresentação grande, texto embaixo) e conteúdo interno montado por
+ * Estrutura externa fixa (autor e X em cima, texto discreto, apresentação grande) e conteúdo interno montado por
  * scripts/project-modal.ts a partir de src/data/projects.ts, só quando o projeto é aberto
  * (as imagens internas não são baixadas com a página).
  */
@@ -57,15 +57,6 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
       </button>
     </header>
     <div class="pm__scroll" data-pm-scroll tabindex="0">
-      <section class="pm__media" data-pm-media aria-label={t(lang, 'Imagens do projeto')}>
-        <div class="pm__content" data-pm-content></div>
-        {withProjects && (
-          <button type="button" class="pm__zoom is-off" data-pm-zoom aria-haspopup="dialog" aria-label={t(lang, 'Ampliar imagem')}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.3 15.3 20.5 20.5M10.5 7.8v5.4M7.8 10.5h5.4" /></svg>
-            <span>{t(lang, 'Ampliar')}</span>
-          </button>
-        )}
-      </section>
       <div class="pm__intro" data-pm-intro>
         <div>
           <h2 id="pm-title" class="pm__title" data-pm-title></h2>
@@ -75,6 +66,15 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
         </div>
         <div class="pm__meta" data-pm-meta></div>
       </div>
+      <section class="pm__media" data-pm-media aria-label={t(lang, 'Imagens do projeto')}>
+        <div class="pm__content" data-pm-content></div>
+        {withProjects && (
+          <button type="button" class="pm__zoom is-off" data-pm-zoom aria-haspopup="dialog" aria-label={t(lang, 'Ampliar imagem')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.3 15.3 20.5 20.5M10.5 7.8v5.4M7.8 10.5h5.4" /></svg>
+            <span>{t(lang, 'Ampliar')}</span>
+          </button>
+        )}
+      </section>
     </div>
   </article>
 </dialog>
@@ -96,7 +96,7 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm.is-open::backdrop { opacity: 1; }
 
   /* Janela grande (pedido de 25/12, referência Behance): foto e nome em cima, sobre o fundo escuro;
-     a apresentação ocupa toda a largura e o texto vem discreto embaixo. A rolagem é uma só. */
+     logo abaixo o texto discreto, sem caixa, e depois a apresentação em toda a largura. A rolagem é uma só. */
   .pm:not(.pm--info) { --head: 72px; --w: min(1400px, calc(100vw - 160px)); padding: 0; }
   .pm__box {
     width: 100%; height: 100%; display: flex; flex-direction: column;
@@ -106,8 +106,8 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm.is-open .pm__box { opacity: 1; translate: 0 0; scale: 1; }
   .pm__scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable both-edges; scrollbar-color: rgb(255 255 255 / 0.4) transparent; }
   .pm__scroll:not(.is-auto):focus-visible { outline: 2px solid var(--color-white); outline-offset: -4px; }
-  /* faixa do topo opaca: o menu da página não aparece por trás do nome */
-  .pm:not(.pm--info) .pm__box { background: linear-gradient(#171717 var(--head), transparent 0); }
+  /* fundo sólido: o texto fica direto sobre ele, sem a página aparecendo por trás */
+  .pm:not(.pm--info)::backdrop { background: var(--color-ink); }
   .pm:not(.pm--info) .pm__scroll > * { width: var(--w); margin-inline: auto; }
   .pm:not(.pm--info) .pm__head { width: var(--w); height: var(--head); margin-inline: auto; padding: 0; border: 0; color: var(--color-white); }
   .pm:not(.pm--info) .pm__date { color: var(--color-white); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -144,7 +144,8 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm--info .pm__share { display: none; }
 
   /* ---------- Apresentação ---------- */
-  .pm__media { display: flow-root; overflow: clip; background: #171717; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  .pm__media { display: flow-root; overflow: clip; background: #171717; border-radius: var(--radius-card); }
+  .pm:not(.pm--info) .pm__media { margin-bottom: 40px; }
   .pm-slide { background: var(--b-bg, transparent); }
   /* imagem sozinha: ocupa a largura da janela, sem esticar muito além do tamanho original (--nw) */
   .pb.pb-image > img { width: min(100%, calc(var(--nw) * 1.35px)); margin-inline: auto; cursor: zoom-in; }
@@ -152,7 +153,7 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pb.pb-image--fit > img { width: min(100%, calc(var(--nw) * 1.35px), calc((100dvh - var(--head)) * var(--ar))); }
   .pb-images img, .pb-feature__img { cursor: zoom-in; }
 
-  /* Lupa: acompanha a rolagem na parte de baixo da apresentação e não passa por cima do texto */
+  /* Lupa: acompanha a rolagem na parte de baixo da apresentação */
   .pm__zoom {
     position: sticky; bottom: 24px; z-index: 2; width: fit-content; margin: -72px auto 24px;
     display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px;
@@ -166,11 +167,17 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm__zoom:focus-visible { outline: 2px solid var(--color-white); outline-offset: 3px; }
   .pm__zoom.is-off, .pm--info .pm__zoom { opacity: 0; visibility: hidden; }
 
-  /* ---------- Texto (discreto, abaixo da apresentação) ---------- */
+  /* ---------- Texto (discreto, entre o nome e a apresentação, direto sobre o fundo escuro) ---------- */
   .pm:not(.pm--info) .pm__intro {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: 72px; align-items: start;
-    margin-bottom: 40px; padding: 36px 44px 44px; background: var(--color-white); border-radius: 0 0 var(--radius-card) var(--radius-card);
+    padding: 12px 0 32px; color: var(--color-white);
   }
+  .pm:not(.pm--info) .pm__desc { margin-top: 0; color: var(--color-paper); }
+  .pm:not(.pm--info) .pm__time { color: var(--color-gray); }
+  .pm:not(.pm--info) .pm__links { margin-top: 20px; }
+  .pm:not(.pm--info) .pm-chips__pill { border-color: var(--color-white); }
+  .pm:not(.pm--info) .pm-chips__link i { background: var(--color-white); }
+  .pm:not(.pm--info) .pm-chips__link img { filter: invert(1); }
   .pm__title { margin: 0; font-weight: var(--fw-bold); font-size: 19px; line-height: 1.25; }
   .pm__desc { max-width: 68ch; }
   .pm__time { margin: 16px 0 0; font-size: 14px; line-height: 1.4; color: var(--color-text); }
@@ -202,7 +209,7 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
 
   @media (max-width: 1023px) {
     .pm:not(.pm--info) { --w: calc(100vw - 48px); }
-    .pm:not(.pm--info) .pm__intro { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding: 28px 28px 36px; }
+    .pm:not(.pm--info) .pm__intro { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
   }
   /* celular: a apresentação vai de borda a borda */
   @media (max-width: 639px) {
@@ -211,8 +218,8 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
     .pm:not(.pm--info) { --head: 64px; --w: 100%; }
     .pm:not(.pm--info) .pm__head { padding: 0 8px 0 16px; }
     .pm:not(.pm--info) .pm__scroll { scrollbar-gutter: auto; }
-    .pm__media { border-radius: 0; }
-    .pm:not(.pm--info) .pm__intro { margin-bottom: 0; padding: 24px 20px 40px; border-radius: 0; }
+    .pm:not(.pm--info) .pm__media { margin-bottom: 0; border-radius: 0; }
+    .pm:not(.pm--info) .pm__intro { padding: 8px 16px 24px; }
     .pm__zoom { bottom: 16px; margin: -64px auto 16px; }
   }
   html:not(.motion-on) .pm::backdrop, html:not(.motion-on) .pm__box { transition-duration: 1ms; }

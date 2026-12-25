@@ -124,7 +124,9 @@ function render(p: Item) {
   const time = q('[data-pm-time]');
   time.textContent = p.dateLabel;
   time.setAttribute('datetime', p.date);
+  // o título já aparece no topo, junto do nome; aqui fica só para leitores de tela
   q('[data-pm-title]').textContent = p.title;
+  q('[data-pm-title]').classList.add('visually-hidden');
   q('[data-pm-desc]').innerHTML = p.description.map((t) => `<p>${esc(t)}</p>`).join('');
   // Ferramentas e técnica (sem técnica informada, a categoria) em pílulas ligadas por linhas e estrelas, como as Habilidades do currículo.
   // "Cliente" e "Minha atuação" não aparecem mais na ficha (pedido do Armenson, 22/12): já costumam estar no texto.
@@ -141,7 +143,7 @@ function render(p: Item) {
   const linkList = [...(p.links ?? [])];
   for (const bl of blocks) if (bl.type === 'link' && !linkList.some((l) => l.href === bl.href)) linkList.push({ href: bl.href, label: bl.label });
   const links = q('[data-pm-links]');
-  links.innerHTML = linkList.map((l) => linkButton(l.href, l.label)).join('');
+  links.innerHTML = linkList.map((l) => linkButton(l.href, l.label, true)).join('');
   links.hidden = !linkList.length;
 
   // Área das imagens: um bloco por imagem/vídeo, um embaixo do outro; páginas soltas viram uma imagem cada; a faixa de frase acompanha o bloco anterior
@@ -261,6 +263,7 @@ export function openInfo(id: string, from?: HTMLElement) {
   const time = q('[data-pm-date]');
   time.textContent = page.updated;
   q('[data-pm-title]').textContent = page.title;
+  q('[data-pm-title]').classList.remove('visually-hidden');
   q('[data-pm-desc]').innerHTML = page.sections.map((sec) =>
     (sec.title ? `<h3>${esc(sec.title)}</h3>` : '')
     + (sec.paragraphs ?? []).map((t) => `<p>${esc(t)}</p>`).join('')
