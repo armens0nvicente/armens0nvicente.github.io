@@ -211,6 +211,16 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
     .pm:not(.pm--info) { --w: calc(100vw - 48px); }
     .pm:not(.pm--info) .pm__intro { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
   }
+  /* Projetos só com artes quadradas ou em pé (ilustrações): nome, texto e botões seguem a largura da arte,
+     com as mesmas bordas. --art = proporção da primeira imagem (scripts/project-modal.ts). */
+  @media (min-width: 640px) {
+    .pm.pm--art { --w: min(calc(100vw - 48px), max(680px, calc((100dvh - var(--head)) * var(--art)))); }
+    .pm.pm--art .pm__intro { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 40px; }
+    .pm--art .pb.pb-image--fit > img, .pm--art .pb-video--fit video { width: 100%; border-radius: var(--radius-card); }
+    .pm--art .pb-video--fit { padding: 0; }
+    .pm:not(.pm--info) [data-pm-close] { margin-right: -12px; } /* o X termina na borda da apresentação */
+    .pm--art .pm__content { display: grid; gap: 24px; }
+  }
   /* celular: a apresentação vai de borda a borda */
   @media (max-width: 639px) {
     .pm--info { padding: 8px; }

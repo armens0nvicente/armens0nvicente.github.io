@@ -22,6 +22,8 @@ let projects: Item[] = [];
 let infoPages: InfoPage[] = [];
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+/** Quadrada ou em pé: aparece inteira na altura da tela. */
+const isFit = (m: Media) => m.width / m.height < 1.2;
 const color = (p: Item, v?: string) => (!v ? '' : v in (p.palette ?? {}) ? `var(--p-${v})` : v);
 const style = (p: Item, bg?: string, c?: string) => {
   const s = [bg && `--b-bg:${esc(color(p, bg))}`, c && `--b-color:${esc(color(p, c))}`].filter(Boolean).join(';');
@@ -68,7 +70,7 @@ function linkButton(href: string, label: string, light = false, newTab = true) {
 function block(p: Item, b: ContentBlock): string {
   switch (b.type) {
     case 'image':
-      return `<figure class="pb pb-image${b.inset ? ' pb-image--inset' : ''}${!b.wide && b.image.width / b.image.height < 1.2 ? ' pb-image--fit' : ''}" style="--nw:${b.image.width};--ar:${b.image.width / b.image.height}${b.bg ? `;--b-bg:${esc(color(p, b.bg))}` : ''}">${img(b.image)}${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
+      return `<figure class="pb pb-image${b.inset ? ' pb-image--inset' : ''}${!b.wide && isFit(b.image) ? ' pb-image--fit' : ''}" style="--nw:${b.image.width};--ar:${b.image.width / b.image.height}${b.bg ? `;--b-bg:${esc(color(p, b.bg))}` : ''}">${img(b.image)}${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
     case 'images':
       return `<figure class="pb"${style(p, b.bg)}><div class="pb-images pb-images--${b.layout}">${b.images.map((m) => img(m)).join('')}</div>${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
     case 'shapes': {
@@ -162,6 +164,11 @@ function render(p: Item) {
   // Só na prévia de aprovação (projetos ainda sem material): aviso neutro em vez de imagens inventadas
   if (!slides.length) slides.push({ html: `<p class="pb-pending">${ui().pending}</p>`, media: false });
   content.innerHTML = slides.map((sl) => `<div class="pm-slide${sl.media ? ' pm-slide--media' : ''}"${style(p, sl.bg)}>${sl.html}</div>`).join('');
+  // só artes quadradas ou em pé (e timelapses): a janela acompanha a largura da arte
+  const art = blocks.every((bl) => (bl.type === 'image' && !bl.wide && isFit(bl.image)) || (bl.type === 'video' && !bl.embed && !!bl.width))
+    ? blocks.find((bl) => bl.type === 'image') : undefined;
+  dialog!.classList.toggle('pm--art', !!art);
+  if (art?.type === 'image') dialog!.style.setProperty('--art', String(art.image.width / art.image.height));
   q('[data-pm-media]').hidden = false;
 }
 
@@ -260,6 +267,7 @@ export function openInfo(id: string, from?: HTMLElement) {
   if (!dialog || !page) return;
   const q = (s: string) => dialog!.querySelector<HTMLElement>(s)!;
   dialog.classList.add('pm--info');
+  dialog.classList.remove('pm--art');
   const time = q('[data-pm-date]');
   time.textContent = page.updated;
   q('[data-pm-title]').textContent = page.title;
