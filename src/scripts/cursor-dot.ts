@@ -1,5 +1,5 @@
 /**
- * Bolinha preta no lugar da seta do mouse (TESTE).
+ * Bolinha preta no lugar da seta do mouse.
  * Para desligar: apague o <script> que importa este arquivo no BaseLayout.astro.
  *
  * - Só com mouse: no toque nada muda.
