@@ -11,7 +11,7 @@
  */
 import '../styles/cursor-dot.css';
 
-const CLICKABLE = 'a[href], button, [role="button"], label, summary, select, input';
+const CLICKABLE = 'a[href], button, [role="button"], label, summary, select, input, img[data-zoom]'; // imagem de projeto: clicar amplia
 const NATIVE = 'iframe, textarea, input:is([type="text"], [type="email"], [type="search"], [type="url"], [type="tel"], :not([type]))';
 
 /** A primeira cor de fundo sólida por trás do elemento é escura? */
@@ -20,6 +20,7 @@ function onDark(el: Element | null): boolean {
     if (n.matches('img, video') && !n.closest('.nav, .foot, .splash')) return false; // foto ou vídeo
     const [r, g, b, a = 1] = (getComputedStyle(n).backgroundColor.match(/[\d.]+/g) ?? []).map(Number);
     if (a > 0.5) return (r + g + b) / 3 < 90;
+    if (n instanceof HTMLDialogElement) return true; // atrás das janelas o fundo é sempre #171717
   }
   return false;
 }
