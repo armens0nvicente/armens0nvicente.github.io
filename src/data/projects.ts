@@ -29,7 +29,8 @@ export interface Palette {
  * Cada projeto monta a sua sequência; `bg`/`color` aceitam uma cor ou 'bg' | 'ink' | 'accent' | 'soft' da paleta.
  */
 export type ContentBlock =
-  | { type: 'image'; image: Media; caption?: string; inset?: boolean; bg?: string }
+  /** `wide`: imagem em pé que ocupa toda a largura da janela (sem isso, quadradas e em pé cabem inteiras na tela). */
+  | { type: 'image'; image: Media; caption?: string; inset?: boolean; wide?: boolean; bg?: string }
   | { type: 'images'; layout: 'duo' | 'trio' | 'grid'; images: Media[]; caption?: string; bg?: string }
   | { type: 'shapes'; images: Media[]; shapes: ('circle' | 'arch' | 'pill' | 'square' | 'rounded')[]; bg?: string; layout?: 'row' | 'collage'; positions?: string[]; label?: string; rings?: boolean; color?: string }
   /** Imagem isolada com título e descrição logo abaixo (página "design em contexto"). */
@@ -55,6 +56,8 @@ export interface Project {
   filters: FilterId[];
   description: string[];
   tools?: string[];
+  /** Técnica de design (janela do projeto): só o que o Armenson confirmou ou o que a própria peça mostra. Sem ela, aparece a categoria. */
+  techniques?: string[];
   /** Ficha técnica (modal): só dados confirmados pelo Armenson ou já presentes nos textos aprovados. */
   client?: string;
   role?: string;
@@ -90,6 +93,7 @@ export const projects: Project[] = [
     category: 'Ilustração digital / Projeto autoral',
     filters: ['ilustracao'],
     tools: ['Procreate'],
+    techniques: ['Ilustração digital'],
     description: [
       'Ilustração autoral criada a partir da canção Birds of a Feather, de Billie Eilish, como parte das minhas experimentações em traduzir música em imagem.',
       'O desafio foi dar forma a um sentimento abstrato, o vínculo afetivo de que a canção fala, em uma imagem que se entende à primeira vista.',
@@ -110,6 +114,7 @@ export const projects: Project[] = [
     category: 'Ilustração digital / Projeto autoral',
     filters: ['ilustracao'],
     tools: ['Procreate'],
+    techniques: ['Ilustração digital'],
     description: [
       'Ilustração autoral criada a partir de Leeches, de Melanie Martinez, dentro de uma série de experimentações que traduzem música em imagem.',
       'O desafio foi construir uma narrativa simbólica que conversasse com a música sem ilustrá-la de forma literal.',
@@ -131,6 +136,7 @@ export const projects: Project[] = [
     category: 'Ilustração digital / Projeto autoral',
     filters: ['ilustracao'],
     tools: ['Procreate'],
+    techniques: ['Ilustração digital'],
     description: [
       'Ilustração autoral criada a partir de Light Shower, de Melanie Martinez, na mesma série de experimentações entre música e imagem.',
       'O desafio foi levar para a ilustração os sentimentos que a música desperta, para que ela funcione como uma extensão da experiência de ouvir.',
@@ -150,6 +156,7 @@ export const projects: Project[] = [
     category: 'Ilustração digital / Projeto para evento',
     filters: ['ilustracao', 'eventos'],
     tools: ['Procreate'],
+    techniques: ['Ilustração digital'],
     description: [
       'Ilustração criada como homenagem a um dos palestrantes do MADE, evento realizado no Centro Universitário Maurício de Nassau, no Recife.',
       'A proposta foi trocar um agradecimento padrão por uma homenagem personalizada, levando a ilustração para um contexto institucional. O timelapse registra o processo de criação.',
@@ -205,6 +212,7 @@ export const projects: Project[] = [
     category: 'Ilustração digital / Projeto autoral',
     filters: ['ilustracao'],
     tools: ['Procreate'],
+    techniques: ['Ilustração digital'],
     description: [
       'Ilustração autoral criada como estudo de retrato de personalidades da cultura pop na arte digital.',
       'O desafio foi construir uma interpretação própria da artista sem perder o que a torna reconhecível. O timelapse registra o processo de criação.',
@@ -254,6 +262,7 @@ export const projects: Project[] = [
     category: 'Branding / Identidade visual',
     filters: ['branding'],
     tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    techniques: ['Construção geométrica do símbolo'],
     description: [
       'Identidade visual para Monique Barros, psicóloga recém-formada que decidiu investir na própria marca como primeiro passo para começar a atender seus pacientes.',
       'O desafio foi equilibrar credibilidade profissional e sensibilidade. Quatro pilares guiaram o projeto, da construção do símbolo às aplicações: modernidade, minimalismo, acessibilidade e afeto.',
@@ -285,6 +294,7 @@ export const projects: Project[] = [
     category: 'Design para comunicação / Apresentação de equipe',
     filters: ['ilustracao'], // pedido do Armenson (09/12): Sementes entra no filtro Ilustração
     tools: ['Adobe Photoshop'],
+    techniques: ['Ilustração digital'],
     description: [
       'Peça criada para apresentar a equipe da Sementes Comunicação na edição 2021.1.',
       'O desafio foi reunir todas as pessoas em uma única ilustração, com unidade gráfica e sem apagar a individualidade de cada integrante.',
@@ -331,6 +341,7 @@ export const projects: Project[] = [
     role: 'Ilustração do mapa',
     category: 'Ilustração digital / Mapa ilustrado',
     filters: ['ilustracao'],
+    techniques: ['Ilustração digital', 'Mapa ilustrado'],
     description: [
       'Mapa ilustrado criado para o Tabaobi Smart Hotel com um objetivo prático: mostrar aos hóspedes onde fica cada área de lazer.',
       'O desafio foi unir orientação e identidade: um mapa fácil de ler, que também funciona como peça visual do hotel.',
@@ -407,9 +418,9 @@ export const projects: Project[] = [
         body: ['A identidade revisada foi aplicada nos painéis, banners, crachás, camisetas e brindes do festival.'],
       },
       { type: 'band', text: 'Onde protagonismo, inovação e negócios se encontram.', gradient: ['#51FCC4', '#8991FC', '#5AB4EF', '#F9A23A', '#FABD03'], color: '#0B2740' },
-      { type: 'image', bg: 'bg', image: { src: '/assets/projects/link-festival-2026/pagina-palestras-brindes.webp', alt: 'Página com fotos do evento: painel no palco com três convidados, visitantes conversando num estande e uma participante mostrando a ecobag do festival.', width: 1179, height: 1437 } },
-      { type: 'image', bg: 'bg', image: { src: '/assets/projects/link-festival-2026/pagina-convidados-painel.webp', alt: 'Página com fotos do evento: três apresentadores no espaço do festival e participantes fazendo o sinal de "eu te amo" em Libras diante do painel do Link.', width: 1179, height: 1427 } },
-      { type: 'image', bg: 'bg', image: { src: '/assets/projects/link-festival-2026/pagina-palco.webp', alt: 'Página com fotos das palestras no palco do Link Festival, com telões mostrando as apresentações.', width: 1179, height: 1438 } },
+      { type: 'image', bg: 'bg', wide: true, image: { src: '/assets/projects/link-festival-2026/pagina-palestras-brindes.webp', alt: 'Página com fotos do evento: painel no palco com três convidados, visitantes conversando num estande e uma participante mostrando a ecobag do festival.', width: 1179, height: 1437 } },
+      { type: 'image', bg: 'bg', wide: true, image: { src: '/assets/projects/link-festival-2026/pagina-convidados-painel.webp', alt: 'Página com fotos do evento: três apresentadores no espaço do festival e participantes fazendo o sinal de "eu te amo" em Libras diante do painel do Link.', width: 1179, height: 1427 } },
+      { type: 'image', bg: 'bg', wide: true, image: { src: '/assets/projects/link-festival-2026/pagina-palco.webp', alt: 'Página com fotos das palestras no palco do Link Festival, com telões mostrando as apresentações.', width: 1179, height: 1438 } },
       { type: 'images', layout: 'duo', bg: 'bg', images: [
         { src: '/assets/projects/link-festival-2026/camiseta.webp', alt: 'Participante de costas vestindo a camiseta do evento com a frase "Conexões que transformam negócios".', width: 1179, height: 1437 },
         { src: '/assets/projects/link-festival-2026/placa-premiacao.webp', alt: 'Participante segurando a placa de premiação "Iniciativas Inclusivas", com texto em braile, usando o crachá do evento.', width: 1179, height: 1440 },
@@ -450,6 +461,7 @@ export const projects: Project[] = [
     category: 'Motion design / Projeto autoral',
     filters: ['motion'],
     tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Claude'],
+    techniques: ['Motion design', 'Edição com inteligência artificial'],
     description: [
       'Para o lançamento deste portfólio, decidi elaborar um vídeo profissional com a ajuda de inteligência artificial.',
       'Reuni todos os elementos da minha identidade visual, montei todas as telas no Photoshop e no Illustrator e usei o Claude para elaborar a edição do vídeo a partir desses elementos. O projeto também foi um teste para descobrir o que o Claude pode oferecer na criação de vídeos.',
@@ -469,6 +481,7 @@ export const projects: Project[] = [
     category: 'Ilustração digital / Projeto autoral',
     filters: ['ilustracao'],
     tools: ['Adobe Photoshop'],
+    techniques: ['Ilustração digital'],
     description: [
       'Ilustração de Ygona Moura inspirada no universo visual da animação Soul, da Pixar.',
       'O exercício foi adaptar uma pessoa real à linguagem de um filme de animação, mantendo os traços que a tornam reconhecível.',
@@ -505,6 +518,7 @@ export const projects: Project[] = [
     role: 'Identidade visual',
     category: 'Branding / Identidade visual / Projeto autoral',
     filters: ['branding'],
+    techniques: ['Construção em malha modular'],
     description: [
       'Identidade visual da minha marca pessoal, Vicente Designer, reunida em um manual que orienta o uso da marca em aplicações digitais e impressas, incluindo este portfólio.',
       'O desafio foi equilibrar o lado humano e bem-humorado da ilustração com o rigor de quem pensa comunicação para marcas e instituições, em um sistema com contraste e leitura em qualquer meio.',

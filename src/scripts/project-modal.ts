@@ -3,6 +3,7 @@ import type { InfoPage } from '../data/legal';
 import { ui } from '../i18n/client';
 import { contact } from '../config/contact';
 import { openShare } from './share-modal';
+import { initZoom, openZoom } from './zoom-viewer';
 
 /**
  * Modal dos projetos: abre pelo card (clique, toque, Enter/Espaço), fecha pelo X, ESC ou clique fora.
@@ -28,12 +29,12 @@ const style = (p: Item, bg?: string, c?: string) => {
 };
 // As 2 primeiras imagens de cada projeto carregam na hora e com prioridade; as demais, conforme a rolagem.
 let imgCount = 0;
-const SIZES = '(max-width: 639px) 100vw, 680px';
+const SIZES = '(max-width: 1560px) 100vw, 1400px';
 const img = (m: Media & { sm?: string }, cls = '', pos?: string) => {
   const first = imgCount++ < 2;
   const src = m.sm ?? m.src;
   const set = m.sm ? ` srcset="${esc(m.sm)} 1400w, ${esc(m.src)} ${m.width}w" sizes="${SIZES}"` : '';
-  return `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${set} alt="${esc(m.alt)}" width="${m.width}" height="${m.height}"`
+  return `<img data-zoom="${esc(m.src)}"${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${set} alt="${esc(m.alt)}" width="${m.width}" height="${m.height}"`
     + `${pos ? ` style="object-position:${esc(pos)}"` : ''} ${first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 };
 
@@ -67,7 +68,7 @@ function linkButton(href: string, label: string, light = false, newTab = true) {
 function block(p: Item, b: ContentBlock): string {
   switch (b.type) {
     case 'image':
-      return `<figure class="pb pb-image${b.inset ? ' pb-image--inset' : ''}"${style(p, b.bg)}>${img(b.image)}${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
+      return `<figure class="pb pb-image${b.inset ? ' pb-image--inset' : ''}${!b.wide && b.image.width / b.image.height < 1.2 ? ' pb-image--fit' : ''}" style="--nw:${b.image.width};--ar:${b.image.width / b.image.height}${b.bg ? `;--b-bg:${esc(color(p, b.bg))}` : ''}">${img(b.image)}${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
     case 'images':
       return `<figure class="pb"${style(p, b.bg)}><div class="pb-images pb-images--${b.layout}">${b.images.map((m) => img(m)).join('')}</div>${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
     case 'shapes': {
@@ -119,19 +120,20 @@ function render(p: Item) {
   dialog!.classList.remove('pm--info');
   dialog!.querySelector<HTMLElement>('[data-pm-meta]')!.hidden = false;
   const q = (s: string) => dialog!.querySelector<HTMLElement>(s)!;
-  const time = q('[data-pm-date]');
+  q('[data-pm-date]').textContent = p.title;
+  const time = q('[data-pm-time]');
   time.textContent = p.dateLabel;
   time.setAttribute('datetime', p.date);
   q('[data-pm-title]').textContent = p.title;
   q('[data-pm-desc]').innerHTML = p.description.map((t) => `<p>${esc(t)}</p>`).join('');
-  // Categoria e ferramentas em pílulas ligadas por linhas e estrelas, como as Habilidades do currículo.
+  // Ferramentas e técnica (sem técnica informada, a categoria) em pílulas ligadas por linhas e estrelas, como as Habilidades do currículo.
   // "Cliente" e "Minha atuação" não aparecem mais na ficha (pedido do Armenson, 22/12): já costumam estar no texto.
   const star = `<span class="pm-chips__link" aria-hidden="true"><i></i><img src="${esc(dialog!.dataset.star ?? '')}" alt="" width="96" height="107"></span>`;
   const chips = (items: string[]) => `<ul class="pm-chips">${items.map((t, i) => `<li>${i ? star : ''}<span class="pm-chips__pill">${esc(t)}</span></li>`).join('')}</ul>`;
   const meta: string[] = [];
-  const cats = p.category.split(/\s+\/\s+/).filter(Boolean);
-  meta.push(`<div class="pm-group"><p class="pm-group__t">${ui().category}</p>${chips(cats)}</div>`);
   if (p.tools?.length) meta.push(`<div class="pm-group"><p class="pm-group__t">${p.tools.length > 1 ? ui().tools : ui().tool}</p>${chips(p.tools)}</div>`);
+  const cats = p.techniques ?? p.category.split(/\s+\/\s+/).filter(Boolean);
+  meta.push(`<div class="pm-group"><p class="pm-group__t">${p.techniques ? ui().technique : ui().category}</p>${chips(cats)}</div>`);
   q('[data-pm-meta]').innerHTML = meta.join('');
 
   const blocks: ContentBlock[] = p.contentBlocks ?? (p.gallery ?? []).map((image) => ({ type: 'image', image }) as ContentBlock);
@@ -158,7 +160,6 @@ function render(p: Item) {
   // Só na prévia de aprovação (projetos ainda sem material): aviso neutro em vez de imagens inventadas
   if (!slides.length) slides.push({ html: `<p class="pb-pending">${ui().pending}</p>`, media: false });
   content.innerHTML = slides.map((sl) => `<div class="pm-slide${sl.media ? ' pm-slide--media' : ''}"${style(p, sl.bg)}>${sl.html}</div>`).join('');
-  content.classList.toggle('is-single', slides.length < 2);
   q('[data-pm-media]').hidden = false;
 }
 
@@ -185,13 +186,49 @@ function fixChips() {
   });
 }
 
+/** Imagem que mais ocupa a tela neste momento (é ela que a lupa amplia); null quando só o texto está à vista. */
+function imageInView(): HTMLImageElement | null {
+  const view = dialog!.querySelector<HTMLElement>('[data-pm-scroll]')!.getBoundingClientRect();
+  let best: HTMLImageElement | null = null;
+  let most = 0;
+  dialog!.querySelectorAll<HTMLImageElement>('img[data-zoom]').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    const h = Math.min(r.bottom, view.bottom) - Math.max(r.top, view.top);
+    if (h > 80 && h * r.width > most) { most = h * r.width; best = el; }
+  });
+  return best;
+}
+
+function updateZoomButton() {
+  dialog!.querySelector('[data-pm-zoom]')?.classList.toggle('is-off', !imageInView());
+}
+
+function initZoomButton() {
+  const btn = dialog!.querySelector<HTMLElement>('[data-pm-zoom]');
+  if (!btn) return;
+  initZoom();
+  const all = () => [...dialog!.querySelectorAll<HTMLImageElement>('img[data-zoom]')];
+  btn.addEventListener('click', () => { const el = imageInView(); if (el) openZoom(all(), el, btn); });
+  // clique na própria imagem: amplia no ponto clicado
+  dialog!.addEventListener('click', (e) => {
+    const el = e.target as HTMLElement;
+    if (el.matches('img[data-zoom]')) openZoom(all(), el as HTMLImageElement, btn, { x: e.clientX, y: e.clientY });
+  });
+  let frame = 0;
+  const later = () => { frame ||= requestAnimationFrame(() => { frame = 0; if (dialog!.open) updateZoomButton(); }); };
+  dialog!.querySelector('[data-pm-scroll]')!.addEventListener('scroll', later, { passive: true });
+  window.addEventListener('resize', later, { passive: true });
+}
+
 function lockPage(on: boolean) {
   const root = document.documentElement;
   if (on) {
     root.dataset.scrollY = String(window.scrollY);
+    root.style.background = '#171717'; // a faixa reservada para a barra de rolagem escurece junto
     root.style.overflow = 'hidden'; // a barra de rolagem mantém o espaço (scrollbar-gutter), nada se mexe
   } else {
     root.style.overflow = '';
+    root.style.background = '';
     const y = Number(root.dataset.scrollY ?? window.scrollY);
     if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
   }
@@ -223,7 +260,6 @@ export function openInfo(id: string, from?: HTMLElement) {
   dialog.classList.add('pm--info');
   const time = q('[data-pm-date]');
   time.textContent = page.updated;
-  time.removeAttribute('datetime');
   q('[data-pm-title]').textContent = page.title;
   q('[data-pm-desc]').innerHTML = page.sections.map((sec) =>
     (sec.title ? `<h3>${esc(sec.title)}</h3>` : '')
@@ -255,8 +291,13 @@ function show(from?: HTMLElement) {
   }
   // sempre no topo. Só funciona com o modal já visível: fechado (display: none), o navegador ignora
   // o scrollTop e, ao reabrir, devolve a rolagem do projeto anterior
-  dialog.querySelectorAll('[data-pm-content], [data-pm-intro], [data-pm-scroll]').forEach((el) => { el.scrollTop = 0; });
-  dialog.querySelector<HTMLElement>('[data-pm-close]')?.focus({ preventScroll: true });
+  const scroller = dialog.querySelector<HTMLElement>('[data-pm-scroll]')!;
+  scroller.scrollTop = 0;
+  // foco na área que rola: setas, espaço e Page Down já funcionam ao abrir
+  scroller.classList.add('is-auto'); // foco automático: sem contorno até a pessoa navegar
+  scroller.focus({ preventScroll: true });
+  scroller.addEventListener('blur', () => scroller.classList.remove('is-auto'), { once: true });
+  updateZoomButton();
   fixChips();
   requestAnimationFrame(() => requestAnimationFrame(() => dialog!.classList.add('is-open')));
 }
@@ -318,7 +359,12 @@ export function initProjectModal() {
   // ESC: fecha com a mesma animação
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeProject(); });
   // clique no fundo escuro (fora da caixa)
-  dialog.addEventListener('click', (e) => { if (e.target === dialog) closeProject(); });
+  dialog.addEventListener('click', (e) => {
+    const el = e.target as HTMLElement;
+    const side = el.matches('[data-pm-scroll]') && e.clientX < el.getBoundingClientRect().left + el.clientLeft + el.clientWidth; // fora da barra de rolagem
+    if (el === dialog || (side && !dialog!.classList.contains('pm--info'))) closeProject();
+  });
+  initZoomButton();
   // vídeo externo: troca a capa pelo player só depois do clique
   dialog.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.pb-video__play');

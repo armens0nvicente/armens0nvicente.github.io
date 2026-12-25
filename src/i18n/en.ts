@@ -927,4 +927,32 @@ export default {
     "Copies the link for you to paste on Instagram",
   "Mais opções":
     "More options",
+  "Ampliar":
+    "Zoom in",
+  "Ampliar imagem":
+    "Zoom in on image",
+  "Imagem ampliada":
+    "Enlarged image",
+  "Fechar imagem ampliada":
+    "Close enlarged image",
+  "Imagem anterior":
+    "Previous image",
+  "Próxima imagem":
+    "Next image",
+  "Diminuir zoom":
+    "Zoom out",
+  "Aumentar zoom":
+    "Zoom in",
+  "Ver imagem inteira":
+    "View whole image",
+  "Ilustração digital":
+    "Digital illustration",
+  "Mapa ilustrado":
+    "Illustrated map",
+  "Construção geométrica do símbolo":
+    "Geometric symbol construction",
+  "Construção em malha modular":
+    "Modular grid construction",
+  "Edição com inteligência artificial":
+    "AI-assisted editing",
 } as Record<string, string>;
