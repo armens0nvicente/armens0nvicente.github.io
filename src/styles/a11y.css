@@ -72,7 +72,8 @@ html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body [aria-pr
 html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body :is(a.fbtn, button):not(.a11y *, .splash *) {
   outline: 1.5px solid currentColor; outline-offset: -1.5px;
 }
-html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .fbtn__circle { opacity: 0 !important; }
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) :is(.fbtn, .lbtn, .rbtn, .cm__opt):not(.a11y *, .splash *) { box-shadow: none !important; }
+html[data-a11y-links] .fbtn__go { background: transparent !important; }
 html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .fbtn:is(:hover, :focus-visible) { text-decoration: underline; }
 html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .vfade { display: none !important; }
 /* Ilustrações em traço preto (ondas, estrelas) viram traço branco no contraste escuro */

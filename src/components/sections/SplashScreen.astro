@@ -12,7 +12,7 @@ const lang = langOf(Astro.url);
     <!-- pedido do Armenson (10/12): a cabeça da logomarca substitui a lua -->
     <img class="splash__moon" data-moon src="/assets/illustrations/splash-cabeca.webp" alt="" width="400" height="430" decoding="async" fetchpriority="high" />
   </div>
-  <button type="button" class="splash__skip" data-skip>{t(lang, 'Pular introdução')}</button>
+  <button type="button" class="splash__skip lbtn" data-skip>{t(lang, 'Pular introdução')}</button>
 </div>
 
 <style>
@@ -42,14 +42,5 @@ const lang = langOf(Astro.url);
     opacity: 0; transform: scale(0.65);
   }
 
-  .splash__skip {
-    position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px);
-    min-height: 44px; padding: 0 18px;
-    font: var(--fw-regular) 14px/1 var(--font-sans); letter-spacing: 0.02em;
-    color: var(--color-paper); background: transparent;
-    border: var(--pill-line) solid rgb(255 255 255 / 0.3); border-radius: var(--radius-pill);
-    cursor: pointer; transition: color 200ms, border-color 200ms;
-  }
-  .splash__skip:hover { color: #fff; border-color: rgb(255 255 255 / 0.6); }
-  .splash__skip:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .splash__skip { position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px); }
 </style>

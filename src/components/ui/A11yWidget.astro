@@ -75,7 +75,7 @@ const sizeSteps = FONT_SCALES.length - 1;
       <span class="a11y-grip" aria-hidden="true"></span>
       <img class="a11y-star" src="/assets/illustrations/star.png" alt="" width="96" height="107" aria-hidden="true" />
       <h2 id="a11y-title" class="a11y-title" tabindex="-1">{t(lang, 'Recursos assistivos')}</h2>
-      <button type="button" class="a11y-close" data-a11y-close>
+      <button type="button" class="a11y-close rbtn lum-dark" data-a11y-close>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
         <span class="visually-hidden">{t(lang, 'Fechar recursos assistivos')}</span>
       </button>
@@ -93,12 +93,12 @@ const sizeSteps = FONT_SCALES.length - 1;
                   <span class="a11y-card__icon" set:html={icon(f.icon)} />
                   <span id="a11y-size-label" class="a11y-card__label">{f.label}</span>
                   <div class="a11y-size">
-                    <button type="button" class="a11y-step" data-a11y-step="-1" aria-describedby="a11y-size-value">
+                    <button type="button" class="a11y-step rbtn lum-dark" data-a11y-step="-1" aria-describedby="a11y-size-value">
                       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12h12" /></svg>
                       <span class="visually-hidden">{t(lang, 'Diminuir texto')}</span>
                     </button>
                     <output id="a11y-size-value" class="a11y-size__value" data-a11y-size-value aria-live="off">100%</output>
-                    <button type="button" class="a11y-step" data-a11y-step="1" aria-describedby="a11y-size-value">
+                    <button type="button" class="a11y-step rbtn lum-dark" data-a11y-step="1" aria-describedby="a11y-size-value">
                       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12h12M12 6v12" /></svg>
                       <span class="visually-hidden">{t(lang, 'Aumentar texto')}</span>
                     </button>
@@ -155,7 +155,7 @@ const sizeSteps = FONT_SCALES.length - 1;
 
       <section class="a11y-cat" aria-labelledby="a11y-cat-config">
         <h3 id="a11y-cat-config" class="a11y-cat__title">{t(lang, 'Configurações')}</h3>
-        <button type="button" class="a11y-reset" data-a11y-reset>
+        <button type="button" class="a11y-reset lbtn lum-dark" data-a11y-reset>
           <span set:html={icon('reset')} />
           <span>{t(lang, 'Restaurar configurações originais')}</span>
         </button>
@@ -257,13 +257,7 @@ const sizeSteps = FONT_SCALES.length - 1;
   .a11y-title { flex: 1; margin: 0; font-weight: 700; font-size: 16px; line-height: 1.2; letter-spacing: 0; }
   .a11y-title:focus { outline: none; }
   .a11y-title:focus-visible { outline: 2px solid #171717; outline-offset: 4px; border-radius: 4px; }
-  .a11y-close {
-    flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
-    border: 0; border-radius: 50%; background: transparent; color: #171717; cursor: pointer;
-    transition: background-color 200ms ease;
-  }
-  .a11y-close:hover { background: rgb(23 23 23 / 0.08); }
-  .a11y-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .a11y-close.rbtn { --h: 40px; margin-right: 4px; }
   @media (min-width: 768px) and (hover: hover) {
     .a11y-head { cursor: grab; touch-action: none; user-select: none; }
     .a11y-panel.is-dragging .a11y-head { cursor: grabbing; }
@@ -337,20 +331,10 @@ const sizeSteps = FONT_SCALES.length - 1;
   .a11y-card--size.is-active { border-color: #171717; border-width: 2px; padding: 13px; }
   .a11y-size { display: flex; align-items: center; gap: 6px; }
   .a11y-size__value { min-width: 4.2ch; text-align: center; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
-  .a11y-step {
-    width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
-    background: #171717; color: #fff; border: 0; border-radius: 12px; cursor: pointer;
-  }
-  .a11y-step svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-  .a11y-step:disabled { background: #f3f3f3; color: #3f3f3f; cursor: not-allowed; }
+  .a11y-step.rbtn:disabled { border-color: rgb(23 23 23 / 0.14); box-shadow: none; background: #f3f3f3; color: #3f3f3f; cursor: not-allowed; }
   .a11y-panel .a11y-step:focus-visible { outline: 3px solid #171717; outline-offset: 2px; }
 
-  .a11y-reset {
-    width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 12px 16px; background: transparent; color: #171717; border: 1.5px solid #171717; border-radius: 999px;
-    font: 700 15px/1.2 'Metropolis', system-ui, sans-serif; cursor: pointer; transition: background-color 200ms ease, color 200ms ease;
-  }
-  .a11y-reset:hover { background: #171717; color: #fff; }
+  .a11y-reset.lbtn { --h: 52px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
   .a11y-reset .a11y-ico { width: 20px; height: 20px; }
 
   /* ---------- Celular: o painel sobe a partir da parte de baixo ---------- */
