@@ -17,6 +17,9 @@ const DURATION = 300;
 let dialog: HTMLDialogElement | null = null;
 let opener: HTMLElement | null = null;
 let closing = 0;
+let openedAt = 0;
+/** Tempo em que cliques dentro da janela recém-aberta são ignorados (o 2º clique de um clique duplo no card). */
+const SETTLE = 500;
 let shown: Item | null = null;
 let projects: Item[] = [];
 let infoPages: InfoPage[] = [];
@@ -32,10 +35,12 @@ const style = (p: Item, bg?: string, c?: string) => {
 // As 2 primeiras imagens de cada projeto carregam na hora e com prioridade; as demais, conforme a rolagem.
 let imgCount = 0;
 const SIZES = '(max-width: 1560px) 100vw, 1400px';
-const img = (m: Media & { sm?: string }, cls = '', pos?: string) => {
+/** Arte que cabe na altura da tela é exibida bem menor que a janela: com a medida certa, o navegador baixa a versão leve. */
+const sizesOf = (m: Media, fit: boolean) => (fit ? `min(100vw, max(680px, calc((100vh - 72px) * ${(m.width / m.height).toFixed(3)})))` : SIZES);
+const img = (m: Media & { sm?: string }, cls = '', pos?: string, fit = false) => {
   const first = imgCount++ < 2;
   const src = m.sm ?? m.src;
-  const set = m.sm ? ` srcset="${esc(m.sm)} 1400w, ${esc(m.src)} ${m.width}w" sizes="${SIZES}"` : '';
+  const set = m.sm ? ` srcset="${esc(m.sm)} 1400w, ${esc(m.src)} ${m.width}w" sizes="${sizesOf(m, fit)}"` : '';
   return `<img data-zoom="${esc(m.src)}"${cls ? ` class="${cls}"` : ''} src="${esc(src)}"${set} alt="${esc(m.alt)}" width="${m.width}" height="${m.height}"`
     + `${pos ? ` style="object-position:${esc(pos)}"` : ''} ${first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 };
@@ -45,16 +50,17 @@ const warmed = new Set<string>();
 function warm(p?: Item) {
   if (!p || warmed.has(p.id)) return;
   warmed.add(p.id);
-  const list: (Media & { sm?: string })[] = [];
-  const add = (m?: Media) => { if (m && list.length < 2) list.push(m); };
+  const list: (Media & { sm?: string; fit?: boolean })[] = [];
+  const add = (m?: Media, fit = false) => { if (m && list.length < 2) list.push({ ...m, fit }); };
   for (const b of p.contentBlocks ?? []) {
-    if (b.type === 'image' || b.type === 'feature') add(b.image);
-    else if (b.type === 'images' || b.type === 'shapes') b.images.forEach(add);
-    else if (b.type === 'pages') b.pages.forEach(add);
+    if (b.type === 'image') add(b.image, !b.wide && isFit(b.image));
+    else if (b.type === 'feature') add(b.image);
+    else if (b.type === 'images' || b.type === 'shapes') b.images.forEach((m) => add(m));
+    else if (b.type === 'pages') b.pages.forEach((m) => add(m, isFit(m)));
     else if (b.type === 'video' && b.poster) add({ src: b.poster, alt: '', width: 1, height: 1 });
   }
-  (p.contentBlocks ? [] : p.gallery ?? []).forEach(add);
-  for (const m of list) { const i = new Image(); i.decoding = 'async'; if (m.sm) { i.srcset = `${m.sm} 1400w, ${m.src} ${m.width}w`; i.sizes = SIZES; } i.src = m.sm ?? m.src; }
+  (p.contentBlocks ? [] : p.gallery ?? []).forEach((m) => add(m, isFit(m)));
+  for (const m of list) { const i = new Image(); i.decoding = 'async'; if (m.sm) { i.srcset = `${m.sm} 1400w, ${m.src} ${m.width}w`; i.sizes = sizesOf(m, !!m.fit); } i.src = m.sm ?? m.src; }
 }
 
 function linkButton(href: string, label: string, light = false, newTab = true) {
@@ -69,7 +75,7 @@ function linkButton(href: string, label: string, light = false, newTab = true) {
 function block(p: Item, b: ContentBlock): string {
   switch (b.type) {
     case 'image':
-      return `<figure class="pb pb-image${b.inset ? ' pb-image--inset' : ''}${!b.wide && isFit(b.image) ? ' pb-image--fit' : ''}" style="--nw:${b.image.width};--ar:${b.image.width / b.image.height}${b.bg ? `;--b-bg:${esc(color(p, b.bg))}` : ''}">${img(b.image)}${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
+      return `<figure class="pb pb-image${b.inset ? ' pb-image--inset' : ''}${!b.wide && isFit(b.image) ? ' pb-image--fit' : ''}" style="--nw:${b.image.width};--ar:${b.image.width / b.image.height}${b.bg ? `;--b-bg:${esc(color(p, b.bg))}` : ''}">${img(b.image, '', undefined, !b.wide && isFit(b.image))}${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
     case 'images':
       return `<figure class="pb"${style(p, b.bg)}><div class="pb-images pb-images--${b.layout}">${b.images.map((m) => img(m)).join('')}</div>${b.caption ? `<figcaption class="pb-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`;
     case 'shapes': {
@@ -298,6 +304,7 @@ function show(from?: HTMLElement) {
   if (!dialog.open) {
     lockPage(true);
     dialog.showModal();
+    openedAt = performance.now();
   }
   // sempre no topo. Só funciona com o modal já visível: fechado (display: none), o navegador ignora
   // o scrollTop e, ao reabrir, devolve a rolagem do projeto anterior
@@ -351,6 +358,25 @@ export function initProjectModal() {
     card.addEventListener('touchstart', pre, { passive: true });
     card.addEventListener('focus', pre);
   });
+  // Primeiro de todos os cliques da janela (fase de captura):
+  dialog.addEventListener('click', (e) => {
+    if (!e.detail) return; // teclado
+    if (dialog!.classList.contains('is-closing')) {
+      // a janela ainda está sumindo e o clique já foi em outro card: abre esse projeto em vez de perder o clique
+      e.preventDefault();
+      e.stopPropagation();
+      const top = document.querySelector('[data-nav]')?.getBoundingClientRect().bottom ?? 0;
+      const card = e.clientY > top && [...document.querySelectorAll<HTMLElement>('[data-project]')].find((c) => {
+        const r = c.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      });
+      if (card) { openedAt = performance.now(); openProject(card.dataset.project!, card); }
+    } else if (performance.now() - openedAt < SETTLE) {
+      // clique duplo no card: o 2º clique caía na janela e a fechava, ampliava a imagem ou abria um link
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
   dialog.querySelector('[data-pm-close]')?.addEventListener('click', closeProject);
   dialog.querySelector<HTMLElement>('[data-pm-share]')?.addEventListener('click', (e) => {
     if (shown) openShare({ title: shown.title, url: shown.url }, e.currentTarget as HTMLElement);
