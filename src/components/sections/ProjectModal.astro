@@ -48,11 +48,11 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
         <p class="pm__date" data-pm-date></p>
       </div>
       {withProjects && (
-        <button type="button" class="pm__close pm__share" data-pm-share aria-haspopup="dialog" aria-label={t(lang, 'Compartilhar projeto')} title={t(lang, 'Compartilhar projeto')}>
+        <button type="button" class="pm__close pm__share rbtn" data-pm-share aria-haspopup="dialog" aria-label={t(lang, 'Compartilhar projeto')} title={t(lang, 'Compartilhar projeto')}>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7" /></svg>
         </button>
       )}
-      <button type="button" class="pm__close" data-pm-close aria-label={t(lang, 'Fechar projeto')}>
+      <button type="button" class="pm__close rbtn" data-pm-close aria-label={t(lang, 'Fechar projeto')}>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </header>
@@ -69,7 +69,7 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
       <section class="pm__media" data-pm-media aria-label={t(lang, 'Imagens do projeto')}>
         <div class="pm__content" data-pm-content></div>
         {withProjects && (
-          <button type="button" class="pm__zoom is-off" data-pm-zoom aria-haspopup="dialog" aria-label={t(lang, 'Ampliar imagem')}>
+          <button type="button" class="pm__zoom lbtn lum-dark is-off" data-pm-zoom aria-haspopup="dialog" aria-label={t(lang, 'Ampliar imagem')}>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.3 15.3 20.5 20.5M10.5 7.8v5.4M7.8 10.5h5.4" /></svg>
             <span>{t(lang, 'Ampliar')}</span>
           </button>
@@ -131,16 +131,9 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm__who { flex: 1; min-width: 0; }
   .pm__name { margin: 0; font-weight: var(--fw-bold); font-size: 15px; line-height: 1.25; }
   .pm__date { margin: 2px 0 0; font-weight: var(--fw-medium); font-size: 14px; line-height: 1.3; color: var(--color-text); }
-  .pm__close {
-    flex: none; width: 44px; height: 44px; display: grid; place-items: center;
-    border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
-    transition: background-color 200ms ease;
-  }
-  .pm__close:hover { background: rgb(23 23 23 / 0.07); }
-  .pm:not(.pm--info) .pm__close:hover { background: rgb(255 255 255 / 0.16); }
-  .pm__close:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
-  .pm__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .pm__share { margin-right: -12px; }
+  /* visual em src/styles/buttons.css; nas janelas brancas (política, acessibilidade) o botão leva o fundo Tinta */
+  .pm--info .pm__close { --lum-base: var(--color-ink); --lum-halo: rgb(23 23 23 / 0.22); --lum-focus: var(--color-ink); }
+  .pm__share { margin-right: -4px; }
   .pm--info .pm__share { display: none; }
 
   /* ---------- Apresentação ---------- */
@@ -155,16 +148,12 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
 
   /* Lupa: acompanha a rolagem na parte de baixo da apresentação */
   .pm__zoom {
+    --h: 48px; --lum-focus: var(--color-white);
     position: sticky; bottom: 24px; z-index: 2; width: fit-content; margin: -72px auto 24px;
-    display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px;
-    border: var(--pill-line) solid var(--color-ink); border-radius: var(--radius-pill);
-    background: var(--color-white); color: var(--color-ink); cursor: pointer;
-    font-family: var(--font-sans); font-weight: var(--fw-bold); font-size: 14px; line-height: 1;
-    transition: opacity 200ms ease, visibility 200ms;
+    display: flex; align-items: center; gap: 10px; padding: 0 22px 0 18px;
+    transition: opacity 200ms ease, visibility 200ms, border-color 300ms ease;
   }
   .pm__zoom svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-  .pm__zoom:hover { background: var(--color-ink); color: var(--color-white); border-color: var(--color-white); }
-  .pm__zoom:focus-visible { outline: 2px solid var(--color-white); outline-offset: 3px; }
   .pm__zoom.is-off, .pm--info .pm__zoom { opacity: 0; visibility: hidden; }
 
   /* ---------- Texto (discreto, entre o nome e a apresentação, direto sobre o fundo escuro) ---------- */
@@ -297,9 +286,9 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pb-video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .pb-video__play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--color-ink); cursor: pointer; }
   .pb-video__play img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .pb-video__icon { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: rgb(23 23 23 / 0.82); transition: transform 0.2s ease, background-color 0.2s ease; }
-  .pb-video__icon::after { content: ''; position: absolute; left: 27px; top: 22px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent #fff; }
-  .pb-video__play:hover .pb-video__icon, .pb-video__play:focus-visible .pb-video__icon { transform: scale(1.08); background: #171717; }
+  .pb-video__icon { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; box-sizing: border-box; border: var(--pill-line) solid rgb(255 255 255 / 0.3); border-radius: 50%; background: linear-gradient(rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02)) border-box, var(--color-ink) border-box; box-shadow: 0 0 34px rgb(23 23 23 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.3); transition: transform 0.2s ease, border-color 0.3s ease; }
+  .pb-video__icon::after { content: ''; position: absolute; left: 25.5px; top: 20.5px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent #fff; }
+  .pb-video__play:hover .pb-video__icon, .pb-video__play:focus-visible .pb-video__icon { transform: scale(1.08); border-color: rgb(255 255 255 / 0.7); }
   .pb-video__play:focus-visible { outline: 2px solid #171717; outline-offset: -4px; }
   .pb-video--tall .pb-video__frame { width: min(100%, 380px); margin-inline: auto; aspect-ratio: 380 / 760; }
   .pb-video--tall { padding: 28px 16px 20px; }

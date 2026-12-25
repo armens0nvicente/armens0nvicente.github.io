@@ -9,10 +9,10 @@ const lang = langOf(Astro.url);
 ---
 <dialog class="zv" aria-label={t(lang, 'Imagem ampliada')} data-zv>
   <div class="zv__stage" data-zv-stage><img class="zv__img" alt="" draggable="false" data-zv-img /></div>
-  <button type="button" class="zv__btn zv__close" data-zv-close aria-label={t(lang, 'Fechar imagem ampliada')}>
+  <button type="button" class="zv__close rbtn lum-dark" data-zv-close aria-label={t(lang, 'Fechar imagem ampliada')}>
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
   </button>
-  <div class="zv__bar">
+  <div class="zv__bar lbtn lum-dark">
     <button type="button" class="zv__btn" data-zv-prev aria-label={t(lang, 'Imagem anterior')}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7" /></svg></button>
     <span class="zv__count" data-zv-count></span>
     <button type="button" class="zv__btn" data-zv-next aria-label={t(lang, 'Próxima imagem')}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" /></svg></button>
@@ -37,20 +37,20 @@ const lang = langOf(Astro.url);
   .zv__img.is-smooth { transition: transform 260ms cubic-bezier(0.2, 0, 0, 1); }
   .zv__btn {
     flex: none; min-width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: var(--radius-pill);
-    background: transparent; color: inherit; cursor: pointer; font-family: var(--font-sans); font-weight: var(--fw-bold); font-size: 14px; line-height: 1;
+    background: transparent; color: inherit; cursor: pointer; font-family: var(--font-sans); font-weight: var(--fw-regular); font-size: 14px; line-height: 1;
     transition: background-color 200ms ease;
   }
   .zv__btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .zv__btn:hover { background: rgb(23 23 23 / 0.08); }
-  .zv__btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -3px; }
+  .zv__btn:hover { background: var(--color-graphite); }
+  .zv__btn:focus-visible { outline: 2px solid var(--color-white); outline-offset: -3px; }
   .zv__btn[aria-disabled='true'] { opacity: 0.35; cursor: default; }
   .zv__level { min-width: 60px; font-variant-numeric: tabular-nums; }
-  .zv__close, .zv__bar { position: absolute; z-index: 1; background: var(--color-white); border: var(--pill-line) solid var(--color-ink); }
-  .zv__close { top: 16px; right: 16px; width: 48px; height: 48px; }
-  .zv__close:hover { background: var(--color-paper); }
-  .zv__bar { left: 50%; bottom: 24px; translate: -50% 0; display: flex; align-items: center; padding: 2px 6px; border-radius: var(--radius-pill); }
+  /* cápsulas da pílula luminosa (src/styles/buttons.css): o fundo Tinta garante leitura por cima da imagem ampliada */
+  .zv__close, .zv__bar { position: absolute; z-index: 1; --lum-focus: var(--color-white); --lum-halo: rgb(23 23 23 / 0.4); }
+  .zv__close { --h: 48px; top: 16px; right: 16px; }
+  .zv__bar { left: 50%; bottom: 24px; translate: -50% 0; display: flex; align-items: center; padding: 2px 6px; cursor: default; }
   .zv__count { min-width: 56px; text-align: center; font-weight: var(--fw-medium); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .zv__sep { width: 1px; height: 24px; margin: 0 6px; background: rgb(23 23 23 / 0.2); }
+  .zv__sep { width: 1px; height: 24px; margin: 0 6px; background: rgb(255 255 255 / 0.3); }
   .zv.is-one :is([data-zv-prev], [data-zv-next], .zv__count, .zv__sep) { display: none; }
   @media (max-width: 639px) { .zv__bar { bottom: 16px; } .zv__sep { margin: 0 2px; } }
   html:not(.motion-on) :is(.zv, .zv__img.is-smooth) { transition-duration: 1ms; }

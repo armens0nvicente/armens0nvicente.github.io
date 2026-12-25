@@ -1,0 +1,67 @@
+/* Botões do site (pedido do Armenson, 25/12): todos seguem a "pílula luminosa" do manual,
+   a mesma do botão de contato do rodapé. O manual a reserva para fundo Tinta, uma vez por página;
+   este pedido vale sobre essa regra.
+
+   .fbtn             pílula completa: estrela, texto Light e círculo com seta (ver AnimatedButton.astro)
+   .fbtn--dark       sobre fundo claro: a cápsula leva o próprio fundo Tinta e o halo vira Tinta suave
+   .fbtn--light      sobre Tinta ou fundo escuro: cápsula translúcida com halo Branco
+   .lbtn             a mesma cápsula sem estrela nem seta, para botões de apoio
+   .rbtn             versão redonda, só com ícone (fechar, voltar ao topo)
+   .lum-dark dá o fundo Tinta a .lbtn e .rbtn sobre fundo claro. Medidas em em: acompanham o tamanho do texto. */
+
+.fbtn, .lbtn, .rbtn {
+  --lum-line: rgb(255 255 255 / 0.3);
+  --lum-line-hover: rgb(255 255 255 / 0.7);
+  --lum-halo: rgb(255 255 255 / 0.1);
+  --lum-base: transparent;
+  --lum-focus: var(--color-white);
+  box-sizing: border-box; border: var(--pill-line) solid var(--lum-line); border-radius: var(--radius-pill);
+  /* o fundo chega até a borda externa: o contorno translúcido se mistura com a Tinta, não com o papel */
+  background: linear-gradient(rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02)) border-box, var(--lum-base) border-box;
+  box-shadow: 0 0 calc(var(--h) * 0.7) var(--lum-halo), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  color: var(--color-white); text-decoration: none; cursor: pointer;
+  font-family: var(--font-sans); font-weight: var(--fw-light); line-height: 1; letter-spacing: normal;
+  transition: border-color 300ms ease; -webkit-tap-highlight-color: transparent;
+}
+.fbtn--dark, .lum-dark {
+  --lum-base: var(--color-ink); --lum-halo: rgb(23 23 23 / 0.22); --lum-focus: var(--color-ink);
+}
+:is(.fbtn, .lbtn, .rbtn):is(:hover, :focus-visible) { border-color: var(--lum-line-hover); }
+:is(.fbtn, .lbtn, .rbtn):focus-visible { outline: 2px solid var(--lum-focus); outline-offset: 4px; border-radius: var(--radius-pill); }
+
+/* ---------- Pílula completa ---------- */
+.fbtn {
+  --h: 2.909em; --go: 1.818em; --gap: 0.727em; --go-gap: 0.5em;
+  position: relative; display: inline-flex; align-items: center; gap: var(--gap);
+  min-height: var(--h); padding: 0 0.5em 0 1.182em; font-size: 17px; white-space: nowrap;
+}
+.fbtn__star { flex: none; width: 0.727em; height: 0.818em; fill: currentColor; }
+.fbtn__go {
+  flex: none; display: grid; place-items: center; width: var(--go); height: var(--go); margin-left: var(--go-gap); border-radius: 50%;
+  background: var(--color-graphite); color: var(--color-white); transition: background-color 300ms ease, color 300ms ease;
+}
+.fbtn__go svg {
+  width: 45%; height: 45%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fbtn:is(:hover, :focus-visible) .fbtn__go { background: var(--color-white); color: var(--color-ink); }
+.fbtn:is(:hover, :focus-visible) .fbtn__go svg { transform: translate(var(--go-x, 2px), var(--go-y, 0)); }
+.fbtn[data-icon='download'] { --go-x: 0; --go-y: 2px; }
+.fbtn[data-icon='external'] { --go-x: 1.5px; --go-y: -1.5px; }
+
+/* ---------- Pílula de apoio e botão redondo ---------- */
+.lbtn { --h: 44px; min-height: var(--h); padding: 0 22px; font-size: 16px; }
+.rbtn { --h: 44px; flex: none; display: grid; place-items: center; width: var(--h); height: var(--h); padding: 0; }
+.rbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Entrada (só com JS; sem JS o botão já aparece pronto) ----------
+   O recorte final fica 60 px para fora, para não cortar o halo. */
+.fbtn[data-enter]:not(.is-done) { clip-path: inset(-60px round 100px); transition: clip-path 750ms cubic-bezier(0.65, 0, 0.35, 1); }
+.fbtn__label { transition: transform 750ms cubic-bezier(0.65, 0, 0.35, 1); }
+html.js .fbtn[data-enter]:not(.is-in) { clip-path: inset(0 50% 0 50% round 100px); pointer-events: none; }
+html.js .fbtn[data-enter]:not(.is-in) .fbtn__label { transform: translateX(-45%); }
+html.anim-failsafe .fbtn[data-enter] { clip-path: none; pointer-events: auto; }
+html.anim-failsafe .fbtn[data-enter] .fbtn__label { transform: none; }
+
+/* sem transições só quando o visitante desliga as animações no próprio site */
+html:not(.motion-on) :is(.fbtn, .fbtn__label, .fbtn__go, .fbtn__go svg, .lbtn, .rbtn) { transition: none; }

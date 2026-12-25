@@ -57,13 +57,12 @@ function warm(p?: Item) {
   for (const m of list) { const i = new Image(); i.decoding = 'async'; if (m.sm) { i.srcset = `${m.sm} 1400w, ${m.src} ${m.width}w`; i.sizes = SIZES; } i.src = m.sm ?? m.src; }
 }
 
-const arrow = (d: string) => `<svg class="fbtn__arr %" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
 function linkButton(href: string, label: string, light = false, newTab = true) {
-  const d = 'M7 17 17 7M7 7h10v10';
-  return `<a class="fbtn fbtn--${light ? 'light' : 'dark'} is-in is-done" href="${esc(href)}"${newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>`
-    + arrow(d).replace('%', 'fbtn__arr--in')
-    + `<span class="fbtn__lw"><span class="fbtn__label">${esc(label)}</span></span><span class="fbtn__circle" aria-hidden="true"></span>`
-    + arrow(d).replace('%', 'fbtn__arr--out')
+  // mesmo HTML de components/ui/AnimatedButton.astro
+  return `<a class="fbtn fbtn--${light ? 'light' : 'dark'}" data-icon="external" href="${esc(href)}"${newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>`
+    + '<svg class="fbtn__star" viewBox="0 0 96 107" aria-hidden="true" focusable="false"><path d="M48 0C53 34 62 46 96 53.5C62 61 53 73 48 107C43 73 34 61 0 53.5C34 46 43 34 48 0Z"/></svg>'
+    + `<span class="fbtn__label">${esc(label)}</span>`
+    + '<span class="fbtn__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span>'
     + `<span class="visually-hidden">${newTab ? ui().newTab : ui().contactOpts}</span></a>`;
 }
 
