@@ -57,12 +57,13 @@ html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body :not(.a1
   background-color: transparent !important; background-image: none !important; color: var(--a11y-fg) !important;
   -webkit-text-fill-color: currentColor !important; border-color: var(--a11y-line) !important;
 }
-html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) :is(.nav, .nav__menu, .pm__box, .cm__box, dialog[open] .pm__head, .pm__zoom, .zv, .zv__bar, .zv__close) {
+html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) :is(#project-modal .pm__box, .nav, .nav__menu, .pm__box, .cm__box, dialog[open] .pm__head, .pm__zoom, .zv, .zv__bar, .zv__close) {
   background-color: var(--a11y-bg) !important;
 }
 html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .pm__box, html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .cm__box {
   outline: 2px solid var(--a11y-fg);
 }
+/* (o #project-modal no seletor acima dá a ele peso maior que o da regra que deixa tudo transparente) */
 /* elementos desenhados com fundo (traços do menu) e itens selecionados (filtro ativo, menu atual) */
 html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) .nav__burger i { background-color: var(--a11y-fg) !important; }
 html:is([data-a11y-contrast='dark'], [data-a11y-contrast='light']) body [aria-pressed='true']:not(.a11y *) {
