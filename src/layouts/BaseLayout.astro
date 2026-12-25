@@ -122,5 +122,7 @@ const shareAlt = image?.alt ?? t(lang, 'Logomarca Vicente Designer sobre papel, 
     <A11yWidget />
     <slot />
     <!-- Desfoque da borda inferior da janela removido a pedido do Armenson (19/12). -->
+    <!-- Bolinha preta no lugar da seta do mouse. Apague esta linha para voltar ao cursor normal. -->
+    <script>import '../scripts/cursor-dot';</script>
   </body>
 </html>

@@ -1,20 +1,21 @@
 ---
 /**
  * Modal dos projetos (um só, reaproveitado por todos os cards).
- * Estrutura externa fixa (inspirada numa publicação: autor, data, X) e conteúdo interno montado por
+ * Estrutura externa fixa (autor e X em cima, texto discreto, apresentação grande) e conteúdo interno montado por
  * scripts/project-modal.ts a partir de src/data/projects.ts, só quando o projeto é aberto
  * (as imagens internas não são baixadas com a página).
  */
 import { visibleProjects } from '../../data/projects';
 import { infoPages } from '../../data/legal';
 import ShareModal from './ShareModal.astro';
+import ZoomViewer from './ZoomViewer.astro';
 import { langOf, path, t, tr, formatDate } from '../../i18n';
 const lang = langOf(Astro.url);
 import { profile } from '../../data/profile';
 import { existsSync } from 'node:fs';
 
 // Imagens com mais de 1400 px ganham uma versão de 1400 px (arquivo "-1400.webp" ao lado do original):
-// o modal tem no máximo 680 px de largura, então a versão menor basta até em telas retina e abre bem mais rápido.
+// a apresentação tem no máximo 1400 px de largura; a original fica para telas retina e para a lupa.
 const withSmall = (v: unknown): unknown => {
   if (Array.isArray(v)) return v.map(withSmall);
   if (v && typeof v === 'object') {
@@ -44,7 +45,7 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
       <img class="pm__avatar" src="/assets/images/avatar.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
       <div class="pm__who">
         <p class="pm__name">{profile.name}</p>
-        <p class="pm__date"><time data-pm-date></time></p>
+        <p class="pm__date" data-pm-date></p>
       </div>
       {withProjects && (
         <button type="button" class="pm__close pm__share" data-pm-share aria-haspopup="dialog" aria-label={t(lang, 'Compartilhar projeto')} title={t(lang, 'Compartilhar projeto')}>
@@ -55,21 +56,30 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </header>
-    <div class="pm__scroll" data-pm-scroll>
-      <!-- Teste 22/12: área das imagens em 4:5 (feed do Instagram, 1080x1350), com rolagem vertical como uma apresentação -->
-      <section class="pm__media" data-pm-media aria-label={t(lang, 'Imagens do projeto')}>
-        <div class="pm__track" data-pm-content tabindex="0"></div>
-      </section>
+    <div class="pm__scroll" data-pm-scroll tabindex="0">
       <div class="pm__intro" data-pm-intro>
-        <h2 id="pm-title" class="pm__title" data-pm-title></h2>
-        <div class="pm__desc" data-pm-desc></div>
+        <div>
+          <h2 id="pm-title" class="pm__title" data-pm-title></h2>
+          <div class="pm__desc" data-pm-desc></div>
+          <p class="pm__time"><time data-pm-time></time></p>
+          <div class="pm__links" data-pm-links hidden></div>
+        </div>
         <div class="pm__meta" data-pm-meta></div>
-        <div class="pm__links" data-pm-links hidden></div>
       </div>
+      <section class="pm__media" data-pm-media aria-label={t(lang, 'Imagens do projeto')}>
+        <div class="pm__content" data-pm-content></div>
+        {withProjects && (
+          <button type="button" class="pm__zoom is-off" data-pm-zoom aria-haspopup="dialog" aria-label={t(lang, 'Ampliar imagem')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.3 15.3 20.5 20.5M10.5 7.8v5.4M7.8 10.5h5.4" /></svg>
+            <span>{t(lang, 'Ampliar')}</span>
+          </button>
+        )}
+      </section>
     </div>
   </article>
 </dialog>
 {withProjects && <ShareModal />}
+{withProjects && <ZoomViewer />}
 <script is:inline type="application/json" id="project-data" set:html={json}></script>
 <script is:inline type="application/json" id="info-data" set:html={info}></script>
 
@@ -82,29 +92,30 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
     display: none; align-items: center; justify-content: center; overscroll-behavior: contain;
   }
   .pm[open] { display: flex; }
-  .pm::backdrop { background: rgb(23 23 23 / 0.88); opacity: 0; transition: opacity 300ms ease; }
+  .pm::backdrop { background: rgb(23 23 23 / 0.94); opacity: 0; transition: opacity 300ms ease; }
   .pm.is-open::backdrop { opacity: 1; }
 
-  /* Teste 22/12 (estilo publicação do Instagram): no computador, imagens à esquerda numa área 4:5 (1080x1350)
-     que rola na vertical, e texto à direita; no celular, cabeçalho, texto e imagens um embaixo do outro. */
+  /* Janela grande (pedido de 25/12, referência Behance): foto e nome em cima, sobre o fundo escuro;
+     logo abaixo o texto discreto, sem caixa, e depois a apresentação em toda a largura. A rolagem é uma só. */
+  .pm:not(.pm--info) { --head: 72px; --w: min(1400px, calc(100vw - 160px)); padding: 0; }
   .pm__box {
-    --panel: 400px; --h: min(900px, calc(100dvh - 48px));
-    width: min(calc(var(--h) * 0.8 + var(--panel)), calc(100vw - 48px)); height: var(--h);
-    display: grid; grid-template-columns: minmax(0, calc(var(--h) * 0.8)) var(--panel); grid-template-rows: auto minmax(0, 1fr);
-    overflow: hidden; background: var(--color-white); border-radius: var(--radius-card);
+    width: 100%; height: 100%; display: flex; flex-direction: column;
     opacity: 0; translate: 0 14px; scale: 0.985;
     transition: opacity 300ms ease, translate 300ms cubic-bezier(0.2, 0, 0, 1), scale 300ms cubic-bezier(0.2, 0, 0, 1);
   }
   .pm.is-open .pm__box { opacity: 1; translate: 0 0; scale: 1; }
-  .pm__head { grid-column: 2; grid-row: 1; }
-  .pm__scroll { display: contents; }
-  .pm__media { grid-column: 1; grid-row: 1 / -1; }
-  .pm__intro { grid-column: 2; grid-row: 2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .pm__scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable both-edges; scrollbar-color: rgb(255 255 255 / 0.4) transparent; }
+  .pm__scroll:not(.is-auto):focus-visible { outline: 2px solid var(--color-white); outline-offset: -4px; }
+  /* fundo sólido: o texto fica direto sobre ele, sem a página aparecendo por trás */
+  .pm:not(.pm--info)::backdrop { background: var(--color-ink); }
+  .pm:not(.pm--info) .pm__scroll > * { width: var(--w); margin-inline: auto; }
+  .pm:not(.pm--info) .pm__head { width: var(--w); height: var(--head); margin-inline: auto; padding: 0; border: 0; color: var(--color-white); }
+  .pm:not(.pm--info) .pm__date { color: var(--color-white); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* Modais de texto (Privacidade, Acessibilidade): coluna única, altura acompanha o conteúdo */
-  .pm--info .pm__box { width: min(680px, calc(100vw - 48px)); height: auto; max-height: calc(100dvh - 48px); display: flex; flex-direction: column; }
-  .pm--info .pm__scroll { display: block; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  .pm--info .pm__intro { overflow: visible; padding: 24px 24px 28px; }
+  .pm--info .pm__box { width: min(680px, calc(100vw - 48px)); height: auto; max-height: calc(100dvh - 48px); overflow: hidden; background: var(--color-white); border-radius: var(--radius-card); }
+  .pm--info .pm__scroll { scrollbar-gutter: auto; scrollbar-color: auto; }
+  .pm--info .pm__intro { padding: 24px 24px 28px; }
   .pm__media[hidden] { display: none; }
   .pm--info .pm__title { font-size: 22px; }
   .pm--info .pm__desc h3 { margin: 22px 0 6px; font-weight: var(--fw-bold); font-size: 17px; line-height: 1.3; color: var(--color-ink); }
@@ -122,35 +133,62 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm__date { margin: 2px 0 0; font-weight: var(--fw-medium); font-size: 14px; line-height: 1.3; color: var(--color-text); }
   .pm__close {
     flex: none; width: 44px; height: 44px; display: grid; place-items: center;
-    border: 0; border-radius: 50%; background: transparent; color: var(--color-ink); cursor: pointer;
+    border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
     transition: background-color 200ms ease;
   }
   .pm__close:hover { background: rgb(23 23 23 / 0.07); }
-  .pm__close:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  .pm:not(.pm--info) .pm__close:hover { background: rgb(255 255 255 / 0.16); }
+  .pm__close:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
   .pm__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .pm__share { margin-right: -12px; }
   .pm--info .pm__share { display: none; }
 
-  /* ---------- Área das imagens (4:5, rolagem vertical) ---------- */
-  .pm__media { position: relative; min-width: 0; min-height: 0; background: #171717; }
-  .pm__track { height: 100%; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.35) transparent; }
-  .pm__track:focus-visible { outline: 2px solid #ffffff; outline-offset: -4px; }
+  /* ---------- Apresentação ---------- */
+  .pm__media { display: flow-root; overflow: clip; background: #171717; border-radius: var(--radius-card); }
+  .pm:not(.pm--info) .pm__media { margin-bottom: 40px; }
   .pm-slide { background: var(--b-bg, transparent); }
-  /* projeto de uma imagem só: centralizada na área */
-  .pm__track.is-single { display: flex; flex-direction: column; justify-content: safe center; }
-  .pm__track.is-single > .pm-slide--media img { max-height: var(--h); object-fit: contain; }
+  /* imagem sozinha: ocupa a largura da janela, sem esticar muito além do tamanho original (--nw) */
+  .pb.pb-image > img { width: min(100%, calc(var(--nw) * 1.35px)); margin-inline: auto; cursor: zoom-in; }
+  /* quadrada ou em pé: cabe inteira na altura da tela; para ver de perto, a lupa */
+  .pb.pb-image--fit > img { width: min(100%, calc(var(--nw) * 1.35px), calc((100dvh - var(--head)) * var(--ar))); }
+  .pb-images img, .pb-feature__img { cursor: zoom-in; }
 
-  /* ---------- Texto ---------- */
-  .pm__intro { padding: 20px 22px 28px; }
-  .pm__intro:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -2px; }
+  /* Lupa: acompanha a rolagem na parte de baixo da apresentação */
+  .pm__zoom {
+    position: sticky; bottom: 24px; z-index: 2; width: fit-content; margin: -72px auto 24px;
+    display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px;
+    border: var(--pill-line) solid var(--color-ink); border-radius: var(--radius-pill);
+    background: var(--color-white); color: var(--color-ink); cursor: pointer;
+    font-family: var(--font-sans); font-weight: var(--fw-bold); font-size: 14px; line-height: 1;
+    transition: opacity 200ms ease, visibility 200ms;
+  }
+  .pm__zoom svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .pm__zoom:hover { background: var(--color-ink); color: var(--color-white); border-color: var(--color-white); }
+  .pm__zoom:focus-visible { outline: 2px solid var(--color-white); outline-offset: 3px; }
+  .pm__zoom.is-off, .pm--info .pm__zoom { opacity: 0; visibility: hidden; }
+
+  /* ---------- Texto (discreto, entre o nome e a apresentação, direto sobre o fundo escuro) ---------- */
+  .pm:not(.pm--info) .pm__intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: 72px; align-items: start;
+    padding: 12px 0 32px; color: var(--color-white);
+  }
+  .pm:not(.pm--info) .pm__desc { margin-top: 0; color: var(--color-paper); }
+  .pm:not(.pm--info) .pm__time { color: var(--color-gray); }
+  .pm:not(.pm--info) .pm__links { margin-top: 20px; }
+  .pm:not(.pm--info) .pm-chips__pill { border-color: var(--color-white); }
+  .pm:not(.pm--info) .pm-chips__link i { background: var(--color-white); }
+  .pm:not(.pm--info) .pm-chips__link img { filter: invert(1); }
   .pm__title { margin: 0; font-weight: var(--fw-bold); font-size: 19px; line-height: 1.25; }
+  .pm__desc { max-width: 68ch; }
+  .pm__time { margin: 16px 0 0; font-size: 14px; line-height: 1.4; color: var(--color-text); }
+  .pm--info .pm__time { display: none; }
   .pm__desc { margin-top: 10px; }
   .pm__desc { color: var(--color-text); }
   .pm__desc p { margin: 0; font-size: 16px; line-height: 1.5; }
   .pm__desc p + p { margin-top: 0.75em; }
 
   /* Categoria e ferramentas: pílulas de contorno fino ligadas por linha e estrela (como em Habilidades, no currículo) */
-  .pm__meta { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid rgb(23 23 23 / 0.12); display: grid; gap: 16px; }
+  .pm__meta { display: grid; gap: 20px; }
   .pm__meta[hidden] { display: none; }
   .pm-group__t { margin: 0 0 9px; font-weight: var(--fw-bold); font-size: 14px; line-height: 1.3; }
   .pm-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; margin-top: -10px; }
@@ -169,24 +207,35 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pm__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .pm__links[hidden] { display: none; }
 
-  /* telas médias: painel de texto um pouco mais estreito */
-  @media (max-width: 1100px) { .pm__box { --panel: 340px; } }
-
-  /* celular e tablet em pé: tudo numa coluna, como no app */
-  @media (max-width: 859px) {
-    .pm { padding: 8px; }
-    .pm__box { width: 100%; height: 100%; display: flex; flex-direction: column; border-radius: 16px; }
-    .pm__scroll { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-    /* no celular a rolagem é uma só: texto primeiro, imagens logo abaixo */
-    .pm__scroll > * { flex: none; }
-    .pm__intro { order: -1; }
-    .pm__track { height: auto; overflow: visible; }
-    .pm__intro { overflow: visible; padding: 16px 16px 24px; }
+  @media (max-width: 1023px) {
+    .pm:not(.pm--info) { --w: calc(100vw - 48px); }
+    .pm:not(.pm--info) .pm__intro { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  }
+  /* Projetos só com artes quadradas ou em pé (ilustrações): nome, texto e botões seguem a largura da arte,
+     com as mesmas bordas. --art = proporção da primeira imagem (scripts/project-modal.ts). */
+  @media (min-width: 640px) {
+    .pm.pm--art { --w: min(calc(100vw - 48px), max(680px, calc((100dvh - var(--head)) * var(--art)))); }
+    .pm.pm--art .pm__intro { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 40px; }
+    .pm--art .pb.pb-image--fit > img, .pm--art .pb-video--fit video { width: 100%; border-radius: var(--radius-card); }
+    .pm--art .pb-video--fit { padding: 0; }
+    .pm:not(.pm--info) [data-pm-close] { margin-right: -12px; } /* o X termina na borda da apresentação */
+    .pm--art .pm__content { display: grid; gap: 24px; }
+  }
+  /* celular: a apresentação vai de borda a borda */
+  @media (max-width: 639px) {
+    .pm--info { padding: 8px; }
+    .pm--info .pm__box { width: 100%; max-height: 100%; border-radius: 16px; }
+    .pm:not(.pm--info) { --head: 64px; --w: 100%; }
+    .pm:not(.pm--info) .pm__head { padding: 0 8px 0 16px; }
+    .pm:not(.pm--info) .pm__scroll { scrollbar-gutter: auto; }
+    .pm:not(.pm--info) .pm__media { margin-bottom: 0; border-radius: 0; }
+    .pm:not(.pm--info) .pm__intro { padding: 8px 16px 24px; }
+    .pm__zoom { bottom: 16px; margin: -64px auto 16px; }
   }
   html:not(.motion-on) .pm::backdrop, html:not(.motion-on) .pm__box { transition-duration: 1ms; }
 
   /* ---------- Blocos da apresentação interna (cores de cada projeto via --p-*) ---------- */
-  .pm__track { --p-bg: #ffffff; --p-ink: #171717; --p-accent: #171717; --p-soft: #f3f3f3; }
+  .pm__content { --p-bg: #ffffff; --p-ink: #171717; --p-accent: #171717; --p-soft: #f3f3f3; }
   .pb { margin: 0; background: var(--b-bg, transparent); color: var(--b-color, var(--p-ink)); }
   .pb img, .pb video { display: block; width: 100%; height: auto; }
   .pb-image--inset { padding: 24px; }
@@ -278,6 +327,18 @@ const info = JSON.stringify(tr(lang, infoPages)).replace(/</g, '\\u003c');
   .pb-pending {
     margin: 0 20px 24px; padding: 28px 20px; border: 1px dashed rgb(23 23 23 / 0.3); border-radius: 12px;
     text-align: center; font-size: 13px; line-height: 1.5; color: var(--color-text);
+  }
+  @media (min-width: 1024px) {
+    .pb-feature--split { gap: 64px; align-items: center; padding: 64px; }
+    .pb-feature--split h3 { font-size: 40px; }
+    .pb-feature p { font-size: 18px; line-height: 1.5; }
+    .pb-text { padding: 64px 15%; }
+    .pb-text h3 { font-size: 28px; }
+    .pb-text p { font-size: 18px; line-height: 1.5; }
+    .pb-highlight { padding: 80px 15%; font-size: 40px; }
+    .pb-band { padding: 18px 24px; font-size: 18px; }
+    .pb-shapes--collage { gap: 28px; padding: 64px 15%; }
+    .pb-images--duo { gap: 24px; padding: 48px; }
   }
   @media (max-width: 639px) {
     .pb-shapes { gap: 8px; padding: 24px 12px; }
