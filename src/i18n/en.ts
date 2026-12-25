@@ -118,7 +118,7 @@ export default {
   "Pular para o conteúdo principal":
     "Skip to main content",
   "Baixar currículo":
-    "Download résumé",
+    "Download CV",
   "Contatos":
     "Contact",
   " (abre as opções de contato)":
