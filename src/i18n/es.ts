@@ -927,4 +927,32 @@ export default {
     "Copia el enlace para que lo pegues en Instagram",
   "Mais opções":
     "Más opciones",
+  "Ampliar":
+    "Ampliar",
+  "Ampliar imagem":
+    "Ampliar imagen",
+  "Imagem ampliada":
+    "Imagen ampliada",
+  "Fechar imagem ampliada":
+    "Cerrar imagen ampliada",
+  "Imagem anterior":
+    "Imagen anterior",
+  "Próxima imagem":
+    "Imagen siguiente",
+  "Diminuir zoom":
+    "Alejar",
+  "Aumentar zoom":
+    "Acercar",
+  "Ver imagem inteira":
+    "Ver la imagen completa",
+  "Ilustração digital":
+    "Ilustración digital",
+  "Mapa ilustrado":
+    "Mapa ilustrado",
+  "Construção geométrica do símbolo":
+    "Construcción geométrica del símbolo",
+  "Construção em malha modular":
+    "Construcción en malla modular",
+  "Edição com inteligência artificial":
+    "Edición con inteligencia artificial",
 } as Record<string, string>;
